@@ -1,0 +1,187 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Blog;
+use App\Models\BlogCategory;
+use Carbon\Carbon;
+use App\Models\Log;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class BlogController extends Controller
+{
+    public function index()
+    {
+        $blogs = Blog::orderByDesc('updated_at')->get();
+        return view('admin.blog.index', compact('blogs'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+        $blogcategories = BlogCategory::all();
+        return view('admin.blog.create', compact('blogcategories'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $this->validate($request, [
+            'blog_title' => 'required',
+            'description' => 'required',
+            'blog_image.*' => 'required|mimes:jpeg,jpg,bmp,png,svg',
+            'link_video' => 'nullable|url',
+            'blog_category_id' => 'required',
+
+        ]);
+        $images = [];
+        if ($request->hasfile('blog_image')) {
+            foreach ($request->file('blog_image') as $file) {
+                $imageName = uniqid() . '.' . $file->getClientOriginalName();
+                $file->move(public_path('uploads/Blog'), $imageName);
+                $images[] = $imageName;
+            }
+        } else {
+            $images = "default.png";
+        }
+
+        $blog = Blog::create([
+            'blog_title' => $request->blog_title,
+            'blog_slug' => Str::slug($request->blog_title),
+            'description' => $request->description,
+            'blog_image' => $imageName,
+            'posted_by' => Auth::user()->id,
+            'link_video' => $request->link_video,
+            'blog_category_id' => $request->blog_category_id,
+        ]);
+        $blog->save();
+
+        $log = new Log();
+        $log->action = "A New Blog Created";
+        $log->user_id = Auth::user()->id;
+        $log->save();
+        return redirect()->route('admin.blogs')->with('successMsg', 'Blog Successfully Saved!');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+        $blogcategories = BlogCategory::all();
+        $blog = Blog::find($id);
+        return view('admin.blog.edit', compact('blog', 'blogcategories'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $this->validate($request, [
+            'blog_title' => 'required',
+            'description' => 'required',
+            'blog_image.*' => 'required|mimes:jpeg,jpg,bmp,png,svg',
+            'link_video' => 'nullable|url',
+            'blog_category_id' => 'required',
+
+        ]);
+        $blog = Blog::find($id);
+
+        $images = [];
+        if ($request->hasfile('blog_image')) {
+            foreach ($request->file('blog_image') as $file) {
+                $slug = Str::slug($request->title);
+                $currentDate = Carbon::now()->toDateString();
+                $imageName = $slug . '-' . $currentDate . '-' . uniqid() . '.' . $file->getClientOriginalName();
+                $file->move(public_path('uploads/Blog'), $imageName);
+                $images[] = $imageName;
+            }
+            $blog->blog_image = $images;
+        }
+        $blog->blog_title = $request->blog_title;
+        $blog->description = $request->description;
+        $blog->link_video = $request->link_video;
+        $blog->posted_by = Auth::user()->id;
+        $blog->blog_category_id = $request->blog_category_id;
+        $blog->blog_slug = Str::slug($request->blog_title);
+        $blog->save();
+
+        $log = new Log();
+        $log->action = "A blog information updated";
+        $log->user_id = Auth::user()->id;
+        $log->save();
+        return redirect()->route('admin.blogs')->with('successMsg', 'Blog Updated!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function restore(int $id)
+    {
+        $blog = Blog::onlyTrashed()->findOrFail($id);
+        $blog->restore();
+        return redirect()->back()->with('successMsg', 'Blog Restored!');
+    }
+    public function onlyTrashed()
+    {
+        $posts = Blog::onlyTrashed()->get();
+        return view('admin.blog.trashed', compact('posts'));
+    }
+    public function permanent(Request $request, $id)
+    {
+        Blog::onlyTrashed()->find($id)->forceDelete();
+
+        $log = new Log();
+        $log->action = " An Blog permanently deleted";
+        $log->user_id = Auth::user()->id;
+        $log->save();
+        return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
+    }
+    public function delete(Request $request, $id)
+    {
+        $blog = Blog::find($id);
+        $blog->delete();
+
+        $log = new Log();
+        $log->action = "A Blog deleted";
+        $log->user_id = Auth::user()->id;
+        $log->save();
+
+        return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
+    }
+}

@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Log;
+use App\Models\User;
+use Illuminate\Http\Request;
+
+class LogController extends Controller
+{
+    public function index()
+    {
+        $logs = Log::orderByDesc('created_at')->get();
+        return view('admin.log.index', compact('logs'));
+    }
+    public function userLog($id)
+    {
+        $uLogs = Log::where('user_id', $id)->get();
+        $user = User::find($id);
+        return view('admin.log.ulog', compact('uLogs', 'user'));
+    }
+}

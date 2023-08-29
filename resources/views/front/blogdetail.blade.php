@@ -1,0 +1,135 @@
+@extends('layouts.user')
+@section('title', $setting->siteTitle .' | News')
+@section('description', $setting->sitedescription)
+@section('view', $setting->sitedescription)
+@section('author', $setting->siteTitle)
+@section('keywords', $setting->keywords)
+@section('image', env('APP_URL') . '/uploads/Setting/' . $setting->logo_white)
+@section('content')
+<header class="pageMainHead d-flex position-relative bgCover w-100 text-white" style="background-image: url(/Smart/Front/images/img86.jpg);">
+    <div class="alignHolder d-flex w-100 align-items-center">
+        <div class="align w-100 position-relative">
+            <div class="container">
+                <h1 class="text-white mb-2">{{ Str::limit($blog->blog_title, 30) }}</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.blogs') }}">News</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ Str::limit($blog->blog_title, 30) }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+<article class="newsSingleWrap pt-7 pb-2 pt-md-9 pb-md-4 pt-lg-14 pb-lg-8 pt-xl-22 pb-xl-13">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-8 col-xl-9 mb-6">
+                <div class="pr-xl-14">
+                    <div class="imgHolder mb-4 mb-md-8 position-relative">
+                        <div class="nrcImageSlider">
+                            @if(is_array($blog->blog_image) || is_object($blog->blog_image))
+                            {{$blog->blog_image}}
+                            @foreach($blog->blog_image as $key=>$image)
+                            <div>
+                                <div class="imgWrap">
+                                    <img src="{{ asset('uploads/Blog/'.$blog->blog_image[$key]) }}" class="img-fluid w-100" alt="image description">
+                                </div>
+                            </div>
+                            @endforeach
+                            @else
+                            <div>
+                                <div class="imgWrap">
+                                    <img src="{{ asset('uploads/Blog/'.$blog->blog_image) }}" class="img-fluid w-100" alt="image description">
+                                </div>
+                            </div>
+                            @endif
+                        </div>
+                    </div>
+                    <header class="nrcHead">
+                        <strong class="d-block fwMedium title mb-1">
+                            <i class="fa-solid fa-clock"></i>
+                            <time datetime="2011-01-12">{{ Carbon\Carbon::parse($blog->created_at)->format('F d, Y') }}</time>
+                            - In
+                            <a href="javascript:void(0);" class="text-lDark">{{ $blog->blogcategory->name ?? 'Uncategorized' }}</a>
+                            &nbsp;&nbsp;
+                            <i class="fa-solid fa-comments"></i> {{ $blog->comments->count() ?? 0 }}
+                        </strong>
+                        <h2 class="h2vii fwSemiBold mb-5">{{ $blog->blog_title }}</h2>
+                    </header>
+
+                    {!! $blog->description !!}
+
+
+                    <div class="commentFormWrap">
+                        <h2 class="fwSemiBold h2vii mb-6">Leave your Comments</h2>
+                        <form action="#" class="commentForm">
+                            <div class="row mx-n2">
+                                <div class="col-12 px-2">
+                                    <div class="form-group">
+                                        <textarea class="form-control w-100 d-block" placeholder="Write your comment&hellip;"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12 px-2">
+                                    <div class="form-group">
+                                        <input class="form-control w-100 d-block" placeholder="Website">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 px-2">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control d-block w-100" placeholder="Name">
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 px-2">
+                                    <div class="form-group">
+                                        <input type="email" class="form-control d-block w-100" placeholder="Email">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-2 btnWidthSmall" data-hover="Post Now">
+                                <span class="d-block btnText">Post Comment</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4 col-xl-3 mb-6">
+                <aside class="dscSidebar pt-1 ml-xl-n5">
+                    <aside class="sidebar">
+                        <section class="widget widgetSearch mb-6 mb-lg-10">
+                            <form action="{{ route('blogs.search') }}" method="post" class="searchForm">
+                                @csrf
+                                <div class="input-group">
+                                    <input type="search" name="search" class="form-control" placeholder="Search Here…">
+                                    <div class="input-group-append">
+                                        <button class="btn btnTheme btnNoOver d-flex align-items-center justify-content-center" type="submit">
+                                            <i class="fa-solid fa-magnifying-glass"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                        <nav class="widget widgetArchiveList mb-6 mb-lg-10">
+                            <h3 class="fwMedium mb-5">Categories</h3>
+                            <ul class="list-unstyled pl-0">
+                                @forelse($categories as $key => $category)
+                                <li>
+                                    <a href="{{ route('blog.category', $category->name) }}">{{ $category->name }}</a>
+                                </li>
+                                @empty
+                                <p>Nothing was found.</p>
+                                @endforelse
+                            </ul>
+                        </nav>
+                    </aside>
+                </aside>
+            </div>
+        </div>
+    </div>
+</article>
+@section('script')
+
+@stop
+
+@endsection('section')
