@@ -7,6 +7,7 @@ use App\Models\Blog;
 use App\Models\BlogCategory;
 use App\Models\Contact;
 use App\Models\Department;
+use App\Models\Directorate;
 use App\Models\Event;
 use App\Models\EventCategory;
 use App\Models\Faq;
@@ -27,13 +28,15 @@ class UserHomeController extends Controller
     {
         $banners = Banner::all();
         $departments = Department::all();
+        $services = Service::latest()->take(14)->get();
+        $directorates = Directorate::all();
         $events = Event::latest()->take(5)->get();
         $galleries = Gallery::latest()->take(5)->get();
         $publications = Publication::latest()->take(5)->get();
         $blogs = Blog::latest()->take(3)->get();
         $setting = Setting::find(1);
         $head_message = HeadMessage::find(1);
-        return view('welcome', compact('banners', 'setting', 'events', 'galleries', 'blogs', 'departments', 'head_message', 'publications'));
+        return view('welcome', compact('banners', 'setting', 'events', 'galleries', 'blogs', 'departments', 'head_message', 'publications', 'directorates', 'services'));
     }
     public function events()
     {
@@ -92,6 +95,34 @@ class UserHomeController extends Controller
         $services = Service::where('directorate_id', $department->id)->get();
         $setting = Setting::find(1);
         return view('front.departmentdetail', compact('setting', 'department', 'services', 'departments'));
+    }
+    public function directorates()
+    {
+        $directorates = Directorate::latest()->take(500)->get();
+        $setting = Setting::find(1);
+        return view('front.directorates', compact('setting', 'directorates'));
+    }
+    public function directorateDetail ($slug)
+    {
+        $directorate = Directorate::where('slug', $slug)->first();
+        $directorates = Directorate::latest()->take(500)->get();
+        $services = Service::where('directorate_id', $directorate->id)->get();
+        $setting = Setting::find(1);
+        return view('front.directoratedetail', compact('setting', 'directorate', 'services', 'directorates'));
+    }
+    
+    public function serviceDetail ($id)
+    {
+        $service = Service::find($id);
+        $services = Service::where('directorate_id', $service->directorate_id)->get();
+        $setting = Setting::find(1);
+        return view('front.servicedetail', compact('setting', 'services', 'service'));
+    }
+    public function services ()
+    {
+        $services = Service::all();
+        $setting = Setting::find(1);
+        return view('front.services', compact('setting', 'services'));
     }
     public function eventCategory($name)
     {

@@ -50,7 +50,7 @@
 .ui-widget.ui-slider.ui-slider-horizontal .ui-widget-header,
 .vssDropdownList li,
 .newsSingleWrap .dropCap {
-	background-color: #ff3514;
+	background-color: #0c645b;
 }
 
 .btnTheme.btnNoOver:hover,
@@ -113,7 +113,7 @@
 .newsSingleWrap .tagList a.active,
 .widget h3,
 .widget .h3 {
-	color: #ff3514;
+	color: #0c645b;
 }
 
 .btnTheme.btnNoOver,
@@ -135,5 +135,5 @@
 .btnLinkShare:hover,
 .arddColumnSlider .slick-arrow:hover,
 .nwssHolder .vssOpener.hover {
-	border-color: #ff3514;
+	border-color: #0c645b;
 }

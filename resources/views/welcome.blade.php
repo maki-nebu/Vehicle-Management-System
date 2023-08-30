@@ -9,7 +9,7 @@
 
 @include('layouts.user.home._banner')
 @include('layouts.user.home._departments')
-@include('layouts.user.home._services')
+@include('layouts.user.home._directorates')
 @include('layouts.user.home._head_message')
 @include('layouts.user.home._counter')
 @include('layouts.user.home._events')

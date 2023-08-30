@@ -81,10 +81,13 @@
                                             <a class="nav-link dropdown-toggle" href="/">Home</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.blogs') }}">Services</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.departments') }}">Departments</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.departments') }}">Directorates</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.directorates') }}">Directorates</a>
+                                        </li>
+                                        <li class="nav-item dropdown ddohOpener">
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.services') }}">Services</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
                                             <a class="nav-link dropdown-toggle" href="{{ route('front.events') }}">Events</a>
@@ -460,14 +463,14 @@
                             </address>
                         </div>
                         @php
-                        $departments = App\Models\Department::latest()->take(5)->get();
+                        $directorates = App\Models\Directorate::latest()->take(5)->get();
                         @endphp
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3 col-xlwd-2 mb-6">
                             <h3 class="ftHeading text-white mb-4">Directorates</h3>
                             <ul class="list-unstyled ftsrLinksList mb-0">
-                                @foreach($departments as $department)
+                                @foreach($directorates as $directorate)
                                 <li>
-                                    <a href="{{ route('front.department.detail', $department->slug) }}">{{ $department->getAcronymAttribute($department->department_name) }}</a>
+                                    <a href="{{ route('front.directorate.detail', $directorate->slug) }}">{{ $directorate->getAcronymAttribute($directorate->name) }}</a>
                                 </li>
                                 @endforeach
                             </ul>

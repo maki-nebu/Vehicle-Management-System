@@ -3,7 +3,7 @@
 		<button class="btn-menu ls-toggle-btn" type="button">
 			<i class="zmdi zmdi-menu"></i>
 		</button>
-		<a href="/" target="_blank"><img src="/Smart/Admin/assets/images/logo.svg" width="25" alt="Smart" /><span class="m-l-10">Smart</span></a>
+		<a href="/" target="_blank"><img src="/uploads/Setting/logo_footer.png" width="25" alt="Smart" /><span class="m-l-10">ITDB</span></a>
 	</div>
 	<div class="menu">
 		<ul class="list">
@@ -95,10 +95,11 @@
 				<a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-settings"></i><span>CMS</span></a>
 				<ul class="ml-menu">
 					<li><a href="{{ route('admin.site.settings') }}">Site Settings</a></li>
+					<li><a href="{{ route('admin.users') }}">User Management</a></li>
 					<li><a href="{{ route('admin.testimonies') }}">Testimonials</a></li>
 					<li><a href="{{ route('admin.banners') }}">Banner</a></li>
 					<li><a href="{{ route('admin.teams') }}">Teams</a></li>
-					<li><a href="{{ route('admin.partners') }}">Clients</a></li>
+					<li><a href="{{ route('admin.partners') }}">Stake Holders</a></li>
 					<li><a href="{{ route('admin.faqs') }}">Help Center</a></li>
 					<li><a href="{{ route('admin.logs') }}">System Logs</a></li>
 					<li><a href="{{ route('admin.profile') }}">Manage Profile</a></li>

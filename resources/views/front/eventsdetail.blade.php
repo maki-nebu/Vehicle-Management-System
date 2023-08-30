@@ -7,7 +7,7 @@
 @section('image', env('APP_URL') . '/uploads/Setting/' . $setting->logo_white)
 @section('content')
 
-<header class="pageMainHead d-flex position-relative bgCover w-100 text-white" style="background-image: url(/Smart/Front/images/img50.jpg);">
+<header class="pageMainHead d-flex position-relative bgCover w-100 text-white" style="background-image: url(/Smart/Front/images/aa.jpg);">
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">

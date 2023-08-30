@@ -25,25 +25,24 @@ use Illuminate\Http\Request;
 class DashboardController extends Controller
 {
     public function index() {
-        // $counts = [
-        //     'Banner' => Banner::count(),
-        //     'Blog' => Blog::count(),
-        //     'BlogCategory' => BlogCategory::count(),
-        //     'Contact' => Contact::count(),
-        //     'Department' => Department::count(),
-        //     'Event' => Event::count(),
-        //     'EventCategory' => EventCategory::count(),
-        //     'Faq' => Faq::count(),
-        //     'Gallery' => Gallery::count(),
-        //     'GalleryCategory' => GalleryCategory::count(),
-        //     'History' => History::count(),
-        //     'Publication' => Publication::count(),
-        //     'PublicationCategory' => PublicationCategory::count(),
-        //     'Service' => Service::count(),
-        //     'Team' => Team::count(),
-        //     'User' => User::count(),
-        // ];
-        // return view('admin.dashboard', compact('counts'));
-        return view('admin.dashboard');
+        $counts = [
+            'Banner' => Banner::count(),
+            'Blog' => Blog::count(),
+            'BlogCategory' => BlogCategory::count(),
+            'Contact' => Contact::count(),
+            'Department' => Department::count(),
+            'Event' => Event::count(),
+            'EventCategory' => EventCategory::count(),
+            'Faq' => Faq::count(),
+            'Gallery' => Gallery::count(),
+            // 'History' => History::count(),
+            'Publication' => Publication::count(),
+            'PublicationCategory' => PublicationCategory::count(),
+            'Service' => Service::count(),
+            // 'Team' => Team::count(),
+            'User' => User::count(),
+        ];
+        return view('admin.dashboard', compact('counts'));
+        
     }
 }

@@ -102,8 +102,14 @@ Route::group(['middleware' => 'lang'], function () {
     Route::get('/publications/detail/{slug}', [UserHomeController::class, 'publicationDetail'])->name('single.publication.detail');
     Route::post('/publications/search', [UserHomeController::class, 'publicationSearch'])->name('publications.search');
     
-    Route::get('/directorates', [UserHomeController::class, 'departments'])->name('front.departments');
-    Route::get('/directorates/{slug}', [UserHomeController::class, 'departmentDetail'])->name('front.department.detail');
+    Route::get('/directorates', [UserHomeController::class, 'directorates'])->name('front.directorates');
+    Route::get('/directorates/{slug}', [UserHomeController::class, 'directorateDetail'])->name('front.directorate.detail');
+    Route::get('/directorates/services/detail/{slug}', [UserHomeController::class, 'serviceDetail'])->name('front.service.detail');
+    
+    Route::get('/services', [UserHomeController::class, 'services'])->name('front.services');
+
+    Route::get('/departments', [UserHomeController::class, 'departments'])->name('front.departments');
+    Route::get('/departments/{slug}', [UserHomeController::class, 'departmentDetail'])->name('front.department.detail');
 
     Route::post('/subscribe/new/save', [ContactController::class, 'subscribe'])->name('contact.subscribe');
 

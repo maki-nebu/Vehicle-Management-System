@@ -51,7 +51,7 @@ class DirectorateController extends Controller
 
         $directorate = Directorate::create([
             'name' => $request->name,
-            'slug' => Str::slug($request->department_name),
+            'slug' => Str::slug($request->name),
             'department_id' => $request->department_id,
             'description' => $request->description,
             'message' => $request->message,
@@ -79,18 +79,16 @@ class DirectorateController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'department_name' => 'required',
+            'name' => 'required',
+            'department_id' => 'required',
             'description' => 'required',
+            'message' => 'required',
             'director_name' => 'required',
             'director_photo' => 'nullable|mimes:jpeg,jpg,bmp,png,svg',
-            'department_photo' => 'required|mimes:jpeg,jpg,bmp,png,svg',
-            'vice_director' => 'required',
-            'icon' => 'required',
-            'vice_director_photo' => 'nullable|mimes:jpeg,jpg,bmp,png,svg',
         ]);
 
         $directorate = Directorate::find($id);
-        $slug = Str::slug($request->director_name);
+        $slug = Str::slug($request->name);
 
         if ($request->hasFile('director_photo')) {
             $image1 = $request->file('director_photo');
@@ -105,39 +103,13 @@ class DirectorateController extends Controller
         } else {
             $imagename1 = "default.png";
         }
-        if ($request->hasFile('department_photo')) {
-            $image2 = $request->file('department_photo');
-            $currentDate = Carbon::now()->toDateString();
-            $imagename2 = $slug . '-' . $currentDate . '-' . uniqid() . '.' . $image2->getClientOriginalExtension();
-
-            if (!file_exists('uploads/Directorate')) {
-                mkdir('uploads/Directorate', 0777, true);
-            }
-            $image2->move('uploads/Directorate', $imagename2);
-            $directorate->department_photo = $imagename2;
-        } else {
-            $imagename2 = "default.png";
-        }
-        
-        if ($request->hasFile('vice_director_photo')) {
-            $image2 = $request->file('vice_director_photo');
-            $slug = Str::slug($request->vice_director);
-            $currentDate = Carbon::now()->toDateString();
-            $imagename2 = $slug . '-' . $currentDate . '-' . uniqid() . '.' . $image2->getClientOriginalExtension();
-            
-            if (!file_exists('uploads/Directorate')) {
-                mkdir('uploads/Directorate', 0777, true);
-            }
-            $image2->move('uploads/Directorate', $imagename2);
-            $directorate->vice_director_photo = $imagename2;
-        } else {
-            $imagename2 = "default.png";
-        }
-        $directorate->department_name = $request->department_name;
-        $directorate->slug = Str::slug($request->department_name);
+    
+        $directorate->name = $request->name;
+        $directorate->department_id = $request->department_id;
         $directorate->description = $request->description;
+        $directorate->message = $request->message;
         $directorate->director_name = $request->director_name;
-        $directorate->vice_director = $request->vice_director;
+        $directorate->slug = Str::slug($request->name);
         $directorate->save();
 
         $log = new Log();
@@ -145,7 +117,7 @@ class DirectorateController extends Controller
         $log->user_id = Auth::user()->id;
         $log->save();
 
-        return redirect()->route('admin.directorate')->with('successMsg', 'Directorate Successfully Updated');
+        return redirect()->route('admin.directorates')->with('successMsg', 'Directorate Successfully Updated');
     }
 
     public function destroy(Directorate $directorate)

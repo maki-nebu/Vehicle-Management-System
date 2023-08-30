@@ -486,6 +486,12 @@ $tab = '';
 <script src="/Smart/Admin/assets/bundles/c3.bundle.js"></script>
 <script src="/Smart/Admin/assets/bundles/mainscripts.bundle.js"></script>
 <script src="/Smart/Admin/assets/js/pages/index.js"></script>
+<script src="//cdn.ckeditor.com/4.14.1/standard/ckeditor.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('.ckeditor').ckeditor();
+    });
+</script>
 <script>
     function readURL(input) {
         if (input.files && input.files[0]) {
