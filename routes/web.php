@@ -95,6 +95,7 @@ Route::group(['middleware' => 'lang'], function () {
     Route::get('/blogs', [UserHomeController::class, 'blogs'])->name('front.blogs');
     Route::get('/blogs/category/{name}', [UserHomeController::class, 'blogCategory'])->name('blog.category');
     Route::get('/blogs/detail/{slug}', [UserHomeController::class, 'blogDetail'])->name('single.blog.detail');
+    Route::post('/blogs/detail/addcomment/{slug}', [UserHomeController::class, 'addComment'])->name('single.blog.comment');
     Route::post('/blogs/search', [UserHomeController::class, 'blogSearch'])->name('blogs.search');
     
     Route::get('/publications', [UserHomeController::class, 'publications'])->name('front.publications');

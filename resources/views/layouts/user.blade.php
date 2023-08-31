@@ -99,10 +99,12 @@
                                             <a class="nav-link dropdown-toggle" href="{{ route('front.contactus') }}">Contact Us</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.aboutus') }}">About Us</a>
+                                        </li>
+                                        <li class="nav-item dropdown ddohOpener">
                                             <a class="nav-link dropdown-toggle dropIcn" href="javascript:void(0);" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">More</a>
                                             <div class="dropdown-menu hdMainDropdown desktopDropOnHover">
                                                 <ul class="list-unstyled mb-0 hdDropdownList">
-                                                    <li><a class="dropdown-item" href="{{ route('front.aboutus') }}">About Us</a></li>
                                                     <li><a class="dropdown-item" href="{{ route('front.faqs') }}">FAQs</a></li>
                                                     <li><a class="dropdown-item" href="{{ route('front.gallery') }}">Gallery</a></li>
                                                 </ul>
@@ -439,13 +441,13 @@
                             <address class="mb-0 ftPlace">
 
                                 <p class="mb-2"><strong class="font-weight-normal">@if(session()->get("lang_code") == "en")
-                                        {{ $setting->footer_note }}
+                                        {!! $setting->footer_note !!}
                                         @elseif(session()->get("lang_code") == "am")
-                                        {{ $setting->footer_note_am }}
+                                        {!! $setting->footer_note_am !!}
                                         @elseif(session()->get("lang_code") == "or")
-                                        {{ $setting->footer_note_or }}
+                                        {!! $setting->footer_note_or !!}
                                         @else
-                                        {{ $setting->footer_note }}
+                                        {!! $setting->footer_note !!}
                                         @endif
                                     </strong></p>
                                 <ul class="list-unstyled ftpScheduleList mb-0">
@@ -496,6 +498,9 @@
                                     </li>
                                     <li>
                                         <a href="{{ route('front.faqs') }}">FAQs</a>
+                                    </li>
+                                    <li>
+                                        <a href="{{ route('front.publications') }}">Publications</a>
                                     </li>
                                 </ul>
                             </div>

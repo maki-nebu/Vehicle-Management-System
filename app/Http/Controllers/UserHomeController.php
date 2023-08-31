@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Banner;
 use App\Models\Blog;
 use App\Models\BlogCategory;
+use App\Models\Comment;
 use App\Models\Contact;
 use App\Models\Department;
 use App\Models\Directorate;
@@ -26,7 +27,7 @@ class UserHomeController extends Controller
 {
     public function index()
     {
-        $banners = Banner::all();
+        $banners = Banner::latest()->take(14)->get();
         $departments = Department::all();
         $services = Service::latest()->take(14)->get();
         $directorates = Directorate::all();
@@ -138,6 +139,25 @@ class UserHomeController extends Controller
         $categories = BlogCategory::orderByDesc('updated_at')->get();
         $setting = Setting::find(1);
         return view('front.blogdetail', compact('setting', 'blog', 'categories'));
+    }
+    public function addComment(Request $request, $slug)
+    {
+        $blog = Blog::where('blog_slug', $slug)->first();
+        $this->validate($request, [
+            'name' => 'string|max:255',
+            'email' => 'required|email',
+            'content' => 'required',
+        ]);
+        // dd($request->all());
+        Comment::Create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'content' => $request->content,
+            'blog_id' => $blog->id,
+
+        ]);
+        Alert::success('Success', 'Your Message Successfully Delivered');
+        return redirect()->back();
     }
     public function blogCategory($name)
     {

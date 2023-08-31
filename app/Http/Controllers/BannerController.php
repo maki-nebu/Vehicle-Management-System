@@ -93,8 +93,12 @@ class BannerController extends Controller
                 $banner->image = $imagename;
             }
         }
-        $banner->title = $request->title;
-        $banner->subtitle = $request->subtitle;
+        $banner->title_en = $request->title_en;
+        $banner->subtitle_en = $request->subtitle_en;
+        $banner->title_am = $request->title_am;
+        $banner->subtitle_am = $request->subtitle_am;
+        $banner->title_or = $request->title_or;
+        $banner->subtitle_or = $request->subtitle_or;
         $banner->save();
 
         $log = new Log();

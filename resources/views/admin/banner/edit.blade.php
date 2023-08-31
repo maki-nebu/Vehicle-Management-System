@@ -27,11 +27,26 @@
                             <form action="{{ route('admin.updateBanner', $banner->id) }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-group form-float">
-                                    <input type="text" class="form-control" value="{{ $banner->title }}" placeholder="Title" name="title" required>
+                                    <input type="text" class="form-control" value="{{ $banner->title_en }}" placeholder="Title in English" name="title_en" required>
                                 </div>
                                 <div class="form-group form-float">
-                                    <label class="clearfix">Subtitle</label>
-                                    <input type="text" class="form-control" value="{{ $banner->subtitle }}" placeholder="Subtitle" name="subtitle" required>
+                                    <input type="text" class="form-control" value="{{ $banner->subtitle_en }}" placeholder="Subtitle in English" name="subtitle_en" required>
+                                </div>
+                                <div class="form-group form-float">
+                                    <input type="text" class="form-control" value="{{ $banner->title_am }}" placeholder="ርዕስ በአማርኛ" name="title_am" required>
+                                </div>
+                                <div class="form-group form-float">
+                                    <input type="text" class="form-control" value="{{ $banner->subtitle_am }}" placeholder="የግርጌ ጽሑፍ በአማርኛ" name="subtitle_am" required>
+                                </div>
+                                <div class="form-group form-float">
+                                    <input type="text" class="form-control" value="{{ $banner->title_or }}" placeholder="Mata duree Afaan Oromoo" name="title_or" required>
+                                </div>
+                                <div class="form-group form-float">
+                                    <input type="text" class="form-control" value="{{ $banner->subtitle_or }}" placeholder="Mata duree xiqqaa Afaan Oromootiin" name="subtitle_or" required>
+                                </div>
+                                <div class="form-group form-float">
+                                    <label class="clearfix">Image</label>
+                                    <input type="file" class="form-control" placeholder="" accept="image/jpeg, image/jpg, image/bmp, image/png, image/svg+xml, image/webp" name="image" required>
                                 </div>
                                 <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
                             </form>

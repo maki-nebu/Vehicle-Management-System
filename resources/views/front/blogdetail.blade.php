@@ -61,38 +61,44 @@
 
                     {!! $blog->description !!}
 
-
+                    @if(!is_null($blog->comments))
+                    @forelse($blog->comments as $comment)
+                    <ul >
+                        <li>{{ $comment->content }}
+                        </li>
+                    </ul>
+                    @empty
+                    <p>Nothing was found</p>
+                    @endforelse
+                    @endif
                     <div class="commentFormWrap">
                         <h2 class="fwSemiBold h2vii mb-6">Leave your Comments</h2>
-                        <form action="#" class="commentForm">
+                        <form action="{{ route('single.blog.comment', $blog->blog_slug) }}" method="post" class="commentForm">
+                            @csrf
                             <div class="row mx-n2">
                                 <div class="col-12 px-2">
                                     <div class="form-group">
-                                        <textarea class="form-control w-100 d-block" placeholder="Write your comment&hellip;"></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-12 px-2">
-                                    <div class="form-group">
-                                        <input class="form-control w-100 d-block" placeholder="Website">
+                                        <textarea class="form-control w-100 d-block" name="content" required placeholder="Write your comment&hellip;"></textarea>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 px-2">
                                     <div class="form-group">
-                                        <input type="text" class="form-control d-block w-100" placeholder="Name">
+                                        <input type="text" class="form-control d-block w-100" placeholder="Name" name="name" required>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 px-2">
                                     <div class="form-group">
-                                        <input type="email" class="form-control d-block w-100" placeholder="Email">
+                                        <input type="email" class="form-control d-block w-100" placeholder="Email" name="email" required>
                                     </div>
                                 </div>
                             </div>
-                            <button type="button" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-2 btnWidthSmall" data-hover="Post Now">
+                            <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-2 btnWidthSmall" data-hover="Post Now">
                                 <span class="d-block btnText">Post Comment</span>
                             </button>
                         </form>
                     </div>
                 </div>
+
             </div>
             <div class="col-12 col-lg-4 col-xl-3 mb-6">
                 <aside class="dscSidebar pt-1 ml-xl-n5">

@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('comments', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('name')->nullable();
-            $table->unsignedBigInteger('email')->nullable();
+            $table->string('name')->nullable();
+            $table->string('email')->nullable();
             $table->longText('content')->nullable();
             $table->unsignedBigInteger('blog_id')->nullable();
             $table->timestamps();

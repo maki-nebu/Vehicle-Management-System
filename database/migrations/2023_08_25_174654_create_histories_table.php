@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('histories', function (Blueprint $table) {
             $table->id();
+            $table->longText('title')->nullable();
+            $table->string('year')->nullable();
+            $table->longText('description')->nullable();
             $table->timestamps();
         });
     }
