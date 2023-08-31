@@ -14,6 +14,7 @@ class BlogCategory extends Model
     protected $fillable = [
         'name',
         'image',
+        'status'
     ];
 
     public function blogs()

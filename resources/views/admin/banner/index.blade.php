@@ -52,18 +52,19 @@
                                                 <a href="{{ route('admin.editBanner',$banner->id) }}" class="btn btn-success btn-sm">
                                                     <i class="zmdi zmdi-edit"></i>
                                                 </a>
-                                                @if($banners->count() > 1)
-                                                <form id="delete-form-{{ $banner->id }}" action="{{ route('admin.deleteBanner',$banner->id) }}" style="display: none;" method="POST">
+                                                <form class="form-update" method="post" action="{{ route('admin.statusBanner', $banner->id) }}">
+                                                    @method('post')
                                                     @csrf
-                                                    @method('DELETE')
+                                                    @if($banner->status == 1)
+                                                    <button type="submit" onclick="this.form.submit()" class="btn btn-success btn-circle">
+                                                        <i class="zmdi zmdi-power"></i>
+                                                    </button>
+                                                    @else
+                                                    <button type="submit" onclick="this.form.submit()" class="btn btn-danger btn-circle">
+                                                        <i class="zmdi zmdi-power"></i>
+                                                    </button>
+                                                    @endif
                                                 </form>
-                                                <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Are you sure? You want to delete this?')){
-                                                    event.preventDefault();
-                                                    document.getElementById('delete-form-{{ $banner->id }}').submit();
-                                                }else {
-                                                    event.preventDefault();
-                                                        }"><i class="zmdi zmdi-delete"></i></button>
-                                                @endif
                                             </td>
                                         </tr>
                                         @endforeach

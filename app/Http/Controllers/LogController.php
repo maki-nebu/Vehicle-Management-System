@@ -10,13 +10,21 @@ class LogController extends Controller
 {
     public function index()
     {
-        $logs = Log::orderByDesc('created_at')->get();
-        return view('admin.log.index', compact('logs'));
+        try {
+            $logs = Log::orderByDesc('created_at')->get();
+            return view('admin.log.index', compact('logs'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function userLog($id)
     {
-        $uLogs = Log::where('user_id', $id)->get();
-        $user = User::find($id);
-        return view('admin.log.ulog', compact('uLogs', 'user'));
+        try {
+            $uLogs = Log::where('user_id', $id)->get();
+            $user = User::find($id);
+            return view('admin.log.ulog', compact('uLogs', 'user'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
 }

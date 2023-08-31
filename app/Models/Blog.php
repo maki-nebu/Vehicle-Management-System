@@ -20,6 +20,7 @@ class Blog extends Model
         'posted_by',
         'link_video',
         'views',
+        'status',
     ];
     protected $casts = [
         'blog_image' => 'array',

@@ -24,18 +24,30 @@ class UserController extends Controller
 
     public function index()
     {
-        $users = User::orderByDesc('updated_at')->get();
-        return view('admin.user.index', compact('users'));
+        try {
+            $users = User::orderByDesc('updated_at')->get();
+            return view('admin.user.index', compact('users'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function edit(Request $request, $id)
     {
-        $user = User::find($id);
-        return view('admin.user.edit', compact('user'));
+        try {
+            $user = User::find($id);
+            return view('admin.user.edit', compact('user'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
 
     public function create()
     {
-        return view('admin.user.create');
+        try {
+            return view('admin.user.create');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public static function VerifyPhone($phone)
     {
@@ -57,89 +69,113 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
-        $this->validate($request, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => 'required|string|email|max:255|unique:users',
-            'phone' => array('required', 'regex:/^(\+?251|0)?9(\d\d\d\d\d\d\d\d)$/u', 'unique:users', 'min:10'),
-        ]);
+        try {
+            $this->validate($request, [
+                'name' => ['required', 'string', 'max:255'],
+                'email' => 'required|string|email|max:255|unique:users',
+                'phone' => array('required', 'regex:/^(\+?251|0)?9(\d\d\d\d\d\d\d\d)$/u', 'unique:users', 'min:10'),
+            ]);
 
 
-        $user = new User();
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->phone = $request->phone;
-        $user->role = $request->role;
-        $user->password = Hash::make($request->password);
-        $user->save();
+            $user = new User();
+            $user->name = $request->name;
+            $user->email = $request->email;
+            $user->phone = $request->phone;
+            $user->role = $request->role;
+            $user->password = Hash::make($request->password);
+            $user->save();
 
-        $log = new Log();
-        $log->action = "A new user created";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return redirect()->route('admin.users')->with('successMsg', 'User\'s registered!');
+            $log = new Log();
+            $log->action = "A new user created";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->route('admin.users')->with('successMsg', 'User\'s registered!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function update(Request $request, $id)
     {
-        $user = User::find($id);
-        $this->validate($request, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => 'required|string|email|unique:users,email,' . $id,
-            'phone' => 'required|numeric|unique:users,phone,' . $id,
-        ]);
+        try {
+            $user = User::find($id);
+            $this->validate($request, [
+                'name' => ['required', 'string', 'max:255'],
+                'email' => 'required|string|email|unique:users,email,' . $id,
+                'phone' => 'required|numeric|unique:users,phone,' . $id,
+            ]);
 
 
-        $user->name = $request->name;
-        $user->email = $request->email;
-        $user->phone = $request->phone;
-        $user->role = $request->role;
-        $user->password = Hash::make($request->password);
-        $user->save();
+            $user->name = $request->name;
+            $user->email = $request->email;
+            $user->phone = $request->phone;
+            $user->role = $request->role;
+            $user->password = Hash::make($request->password);
+            $user->save();
 
-        // $user->roles()->attach($request->roles);
-        // $item->ingredients()->attach($request->ingredients);
-        $log = new Log();
-        $log->action = "A user infromation upated";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return redirect()->route('admin.users')->with('successMsg', 'User\'s Info Successfully updated!');
+            // $user->roles()->attach($request->roles);
+            // $item->ingredients()->attach($request->ingredients);
+            $log = new Log();
+            $log->action = "A user infromation upated";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->route('admin.users')->with('successMsg', 'User\'s Info Successfully updated!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
 
     public function admin($id)
     {
-        $user = User::find($id);
+        try {
+            $user = User::find($id);
 
-        if ($user->role == 'admin') {
-            $user->role = 'user';
-        } else {
-            $user->role = 'admin';
+            if ($user->role == 'admin') {
+                $user->role = 'user';
+            } else {
+                $user->role = 'admin';
+            }
+            $user->save();
+            $log = new Log();
+            $log->action = "A user's role changed";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'User\'s Role Successfully updated!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
         }
-        $user->save();
-        $log = new Log();
-        $log->action = "A user's role changed";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return redirect()->back()->with('successMsg', 'User\'s Role Successfully updated!');
     }
 
     public function onlyTrashed()
     {
-        $users = User::onlyTrashed()->get();
-        return view('admin.post.index', compact('users'));
+        try {
+            $users = User::onlyTrashed()->get();
+            return view('admin.post.index', compact('users'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
 
     public function destroy(Request $request, $id)
     {
-        $user = User::find($id);
-        $user->delete();
-        $log = new Log();
-        $log->action = "A user trashed";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return redirect()->back()->with('successMsg', 'User successfully Deleted');
+        try {
+            $user = User::find($id);
+            $user->delete();
+            $log = new Log();
+            $log->action = "A user trashed";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'User successfully Deleted');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function trashed()
     {
-        $users = User::onlyTrashed()->get();
-        return view('admin.user.trashed')->with('users', $users);
+        try {
+            $users = User::onlyTrashed()->get();
+            return view('admin.user.trashed')->with('users', $users);
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
 }

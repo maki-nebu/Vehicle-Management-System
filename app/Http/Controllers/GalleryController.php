@@ -15,37 +15,53 @@ class GalleryController extends Controller
 {
     public function index()
     {
-        $galleries = Gallery::orderByDesc('updated_at')->get();
-        return view('admin.gallery.index', compact('galleries'));
+        try {
+            $galleries = Gallery::orderByDesc('updated_at')->get();
+            return view('admin.gallery.index', compact('galleries'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function create()
     {
-        return view('admin.gallery.create');
+        try {
+            return view('admin.gallery.create');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function store(Request $request)
     {
-        $image = $request->file('file');
-        $imageName = $image->getClientOriginalName();
-        $image->move(public_path('Gallery'),$imageName);
-        
-        $imageUpload = new Gallery();
-        $imageUpload->image = $imageName;
-        $imageUpload->save();
-        $log = new Log();
-        $log->action = "A gallery added";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return response()->json(['success'=>$imageName]);
+        try {
+            $image = $request->file('file');
+            $imageName = $image->getClientOriginalName();
+            $image->move(public_path('Gallery'), $imageName);
+
+            $imageUpload = new Gallery();
+            $imageUpload->image = $imageName;
+            $imageUpload->save();
+            $log = new Log();
+            $log->action = "A gallery added";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return response()->json(['success' => $imageName]);
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
-    
+
     public function delete($id)
     {
-        $gallery = Gallery::find($id);
-        $gallery->delete();
-        $log = new Log();
-        $log->action = "A gallery deleted";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return redirect()->back()->with('successMsg', 'Gallery Successfully Deleted!');
+        try {
+            $gallery = Gallery::find($id);
+            $gallery->delete();
+            $log = new Log();
+            $log->action = "A gallery deleted";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'Gallery Successfully Deleted!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
 }

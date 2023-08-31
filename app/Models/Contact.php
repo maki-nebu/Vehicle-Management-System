@@ -18,6 +18,7 @@ class Contact extends Model
         'name',
         'email',
         'phone',
-        'message'
+        'message',
+        'status'
     ];
 }

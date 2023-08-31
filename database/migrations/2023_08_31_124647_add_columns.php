@@ -57,23 +57,26 @@ return new class extends Migration
         //     $table->boolean('status')->default(1);
         // });
 
-        Schema::table('logs', function(Blueprint $table) {
-            $table->boolean('status')->default(1);
-        });
-        Schema::table('partners', function(Blueprint $table) {
-            $table->boolean('status')->default(1);
-        });
+        // Schema::table('logs', function(Blueprint $table) {
+        //     $table->boolean('status')->default(1);
+        // });
+        // Schema::table('partners', function(Blueprint $table) {
+        //     $table->boolean('status')->default(1);
+        // });
 
-        Schema::table('directorates', function(Blueprint $table) {
-            $table->boolean('status')->default(1);
-        });
-        Schema::table('services', function(Blueprint $table) {
-            $table->boolean('status')->default(1);
-        });
+        // Schema::table('directorates', function(Blueprint $table) {
+        //     $table->boolean('status')->default(1);
+        // });
+        // Schema::table('services', function(Blueprint $table) {
+        //     $table->boolean('status')->default(1);
+        // });
 
-        Schema::table('head_messages', function(Blueprint $table) {
-            $table->boolean('status')->default(1);
-        });
+        // Schema::table('head_messages', function(Blueprint $table) {
+        //     $table->boolean('status')->default(1);
+        // });
+        // Schema::table('blogs', function(Blueprint $table) {
+        //     $table->boolean('status')->default(1);
+        // });
 
     }
 

@@ -11,83 +11,119 @@ class FaqController extends Controller
 {
     public function index()
     {
-        $faqs = Faq::orderByDesc('updated_at')->get();
-        return view('admin.faq.index', compact('faqs'));
+        try {
+            $faqs = Faq::orderByDesc('updated_at')->get();
+            return view('admin.faq.index', compact('faqs'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function create()
     {
-        return view('admin.faq.create');
+        try {
+            return view('admin.faq.create');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function store(Request $request)
     {
-        $this->validate($request, [
-            'answer' => 'required',
-            'question' => 'required',
-        ]);
+        try {
+            $this->validate($request, [
+                'answer' => 'required',
+                'question' => 'required',
+            ]);
 
-        $faq = Faq::create([
-            'answer' => $request->answer,
-            'question' => $request->question,
-        ]);
-        $faq->save();
+            $faq = Faq::create([
+                'answer' => $request->answer,
+                'question' => $request->question,
+            ]);
+            $faq->save();
 
-        $log = new Log();
-        $log->action = "A New Faq Created";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return redirect()->route('admin.faqs')->with('successMsg', 'Faq Successfully Saved!');
+            $log = new Log();
+            $log->action = "A New Faq Created";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->route('admin.faqs')->with('successMsg', 'Faq Successfully Saved!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function edit($id)
     {
-        $faq = Faq::find($id);
-        return view('admin.faq.edit', compact('faq'));
+        try {
+            $faq = Faq::find($id);
+            return view('admin.faq.edit', compact('faq'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function update(Request $request, $id)
     {
+        try {
+            $faq = Faq::find($id);
+
+            $faq->answer = $request->answer;
+            $faq->question = $request->question;
+            $faq->save();
+
+            $log = new Log();
+            $log->action = "A faq information updated";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->route('admin.faqs')->with('successMsg', 'Faq Updated!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
         $this->validate($request, [
             'answer' => 'required',
             'question' => 'required',
         ]);
-        $faq = Faq::find($id);
-
-        $faq->answer = $request->answer;
-        $faq->question = $request->question;
-        $faq->save();
-
-        $log = new Log();
-        $log->action = "A faq information updated";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return redirect()->route('admin.faqs')->with('successMsg', 'Faq Updated!');
     }
     public function restore(int $id)
     {
-        $faq = Faq::onlyTrashed()->findOrFail($id);
-        $faq->restore();
-        return redirect()->back()->with('successMsg', 'Faq Restored!');
+        try {
+            $faq = Faq::onlyTrashed()->findOrFail($id);
+            $faq->restore();
+            return redirect()->back()->with('successMsg', 'Faq Restored!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function onlyTrashed()
     {
-        $faqs = Faq::onlyTrashed()->get();
-        return view('admin.faq.trashed', compact('faqs'));
+        try {
+            $faqs = Faq::onlyTrashed()->get();
+            return view('admin.faq.trashed', compact('faqs'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function permanent(Request $request, $id)
     {
-        Faq::onlyTrashed()->find($id)->forceDelete();
-        $log = new Log();
-        $log->action = " A Faq deleted";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
+        try {
+            Faq::onlyTrashed()->find($id)->forceDelete();
+            $log = new Log();
+            $log->action = " A Faq deleted";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
     public function delete(Request $request, $id)
     {
-        $event = Faq::find($id);
-        $event->delete();
-        $log = new Log();
-        $log->action = "A Faq deleted";
-        $log->user_id = Auth::user()->id;
-        $log->save();
-        return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
+        try {
+            $faq = Faq::find($id);
+            $faq->delete();
+            $log = new Log();
+            $log->action = "A Faq deleted";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
     }
 }

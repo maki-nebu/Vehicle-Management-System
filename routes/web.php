@@ -128,18 +128,6 @@ Route::group(['middleware' => 'lang'], function () {
         Route::get('importExportView', [ImportExportController::class, 'importExportView'])->name('admin.importexport');
         Route::post('import', [ImportExportController::class, 'import'])->name('import');
 
-        // Slider
-        Route::get('/attachments', [AttachmentController::class, 'index'])->name('admin.attachments');
-        Route::get('/attachment/new', [AttachmentController::class, 'create'])->name('admin.attachment.create');
-        Route::post('/attachment/new/save', [AttachmentController::class, 'store'])->name('admin.createAttachment');
-        Route::get('/attachment/edit/{id}', [AttachmentController::class, 'edit'])->name('admin.editAttachment');
-        Route::post('/attachment/update/{id}', [AttachmentController::class, 'bannerupdate'])->name('admin.updateAttachment');
-        Route::delete('/attachment/delete/{id}', [AttachmentController::class, 'delete'])->name('admin.deleteAttachment');
-        Route::get('/attachment/trashed', [AttachmentController::class, 'onlyTrashed'])->name('admin.trashedAttachment');
-        Route::patch('/attachment/trashed/restore/{id}', [AttachmentController::class, 'restore'])->name('admin.restoreAttachment');
-        Route::delete('/attachments/trashed/delete/{id}', [AttachmentController::class, 'permanent'])->name('admin.deleteAttachmentPermanent');
-
-
         // Category ALL
         Route::get('/gallerycategory', [GalleryCategoryController::class, 'index'])->name('admin.gallerycategories');
         Route::get('/gallerycategory/new', [GalleryCategoryController::class, 'create'])->name('admin.gallerycategory.create');
@@ -158,6 +146,7 @@ Route::group(['middleware' => 'lang'], function () {
         Route::post('/blogcategories/new/save', [BlogCategoryController::class, 'store'])->name('admin.createBlogCategory');
         Route::get('/blogcategories/edit/{id}', [BlogCategoryController::class, 'edit'])->name('admin.editBlogCategory');
         Route::post('/blogcategories/edit/{id}', [BlogCategoryController::class, 'update'])->name('admin.updateBlogCategory');
+        Route::post('/blogcategories/update/status/{id}', [BlogCategoryController::class, 'status'])->name('admin.statusBlogCategory');
         Route::delete('/blogcategories/delete/{id}', [BlogCategoryController::class, 'delete'])->name('admin.deleteBlogCategory');
         Route::get('/blogcategories/trashed', [BlogCategoryController::class, 'onlyTrashed'])->name('admin.trashedBlogCategory');
         Route::patch('/blogcategories/trashed/restore/{id}', [BlogCategoryController::class, 'restore'])->name('admin.restoreBlogCategory');
@@ -285,6 +274,7 @@ Route::group(['middleware' => 'lang'], function () {
         Route::post('/banner/new/save', [BannerController::class, 'store'])->name('admin.createBanner');
         Route::get('/banner/edit/{id}', [BannerController::class, 'edit'])->name('admin.editBanner');
         Route::post('/banner/update/{id}', [BannerController::class, 'bannerupdate'])->name('admin.updateBanner');
+        Route::post('/banner/update/status/{id}', [BannerController::class, 'status'])->name('admin.statusBanner');
         Route::delete('/banner/delete/{id}', [BannerController::class, 'delete'])->name('admin.deleteBanner');
         Route::get('/banner/trashed', [BannerController::class, 'onlyTrashed'])->name('admin.trashedBanner');
         Route::patch('/banner/trashed/restore/{id}', [BannerController::class, 'restore'])->name('admin.restoreBanner');

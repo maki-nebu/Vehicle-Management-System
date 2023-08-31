@@ -73,7 +73,7 @@ class DirectorateController extends Controller
     {
         $directorate = Directorate::find($id);
         $departments = Department::all();
-        return view('admin.directorate.edit', compact('directorate','departments'));
+        return view('admin.directorate.edit', compact('directorate', 'departments'));
     }
 
     public function update(Request $request, $id)
@@ -103,7 +103,7 @@ class DirectorateController extends Controller
         } else {
             $imagename1 = "default.png";
         }
-    
+
         $directorate->name = $request->name;
         $directorate->department_id = $request->department_id;
         $directorate->description = $request->description;
@@ -120,9 +120,24 @@ class DirectorateController extends Controller
         return redirect()->route('admin.directorates')->with('successMsg', 'Directorate Successfully Updated');
     }
 
+    public function status($id)
+    {
+        try {
+            $item = Directorate::findOrFail($id);
+            $item->status = !$item->status;
+            $item->save();
+            $log = new Log();
+            $log->action = "A Directorate activated / deactivated";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'Directorate Activated / Deactivated!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', (string) $th);
+        }
+    }
+
     public function destroy(Directorate $directorate)
     {
         //
     }
 }
-
