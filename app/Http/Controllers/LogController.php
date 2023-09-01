@@ -14,7 +14,7 @@ class LogController extends Controller
             $logs = Log::orderByDesc('created_at')->get();
             return view('admin.log.index', compact('logs'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function userLog($id)
@@ -24,7 +24,7 @@ class LogController extends Controller
             $user = User::find($id);
             return view('admin.log.ulog', compact('uLogs', 'user'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

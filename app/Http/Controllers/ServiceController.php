@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Department;
+use App\Models\Directorate;
 use App\Models\Log;
 use App\Models\Service;
 use App\Models\PublicationCategory;
@@ -17,29 +18,29 @@ class ServiceController extends Controller
     public function index()
     {
         try {
-            $services = Service::all();
+            $services = Service::latest()->get();
             return view('admin.service.index', compact('services'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
     {
         try {
-            $departments = Department::all();
+            $departments = Directorate::where('status', 1)->latest()->get();
             return view('admin.service.create', compact('departments'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function edit($id)
     {
         try {
             $service = Service::find($id);
-            $departments = Department::all();
+            $departments = Directorate::where('status', 1)->latest()->get();
             return view('admin.service.edit', compact('service', 'departments'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -48,11 +49,13 @@ class ServiceController extends Controller
             $this->validate($request, [
                 'name' => 'required',
                 'description' => 'required',
+                'icon' => 'required',
                 'directorate_id' => 'required'
             ]);
 
             $service = Service::create([
                 'name' => $request->name,
+                'icon' => $request->icon,
                 'description' => $request->description,
                 'directorate_id' => $request->directorate_id,
             ]);
@@ -65,7 +68,7 @@ class ServiceController extends Controller
             toast('Service Successfully Saved!', 'success');
             return redirect()->route('admin.services');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -74,10 +77,12 @@ class ServiceController extends Controller
             $this->validate($request, [
                 'name' => 'required',
                 'description' => 'required',
+                'icon' => 'required',
                 'directorate_id' => 'required',
             ]);
             $service = Service::find($id);
             $service->name = $request->name;
+            $service->icon = $request->icon;
             $service->description = $request->description;
             $service->directorate_id = $request->directorate_id;
             $service->save();
@@ -88,7 +93,7 @@ class ServiceController extends Controller
             $log->save();
             return redirect()->route('admin.services')->with('successMsg', 'Service Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function restore(int $id)
@@ -99,7 +104,7 @@ class ServiceController extends Controller
             toast('Service Restored!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -108,7 +113,7 @@ class ServiceController extends Controller
             $services = Service::onlyTrashed()->get();
             return view('admin.service.trashed', compact('services'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -122,7 +127,22 @@ class ServiceController extends Controller
             toast('Permanently Deleted Succesfully!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function status($id)
+    {
+        try {
+            $item = Service::findOrFail($id);
+            $item->status = !$item->status;
+            $item->save();
+            $log = new Log();
+            $log->action = "A Service activated / deactivated";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'Service Activated / Deactivated!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function delete(Request $request, $id)
@@ -137,7 +157,7 @@ class ServiceController extends Controller
             toast('Permanently Deleted Succesfully!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

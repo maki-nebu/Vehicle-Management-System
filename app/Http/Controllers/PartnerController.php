@@ -17,7 +17,7 @@ class PartnerController extends Controller
             $partners = Partner::orderByDesc('updated_at')->get();
             return view('admin.partner.index', compact('partners'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
@@ -25,7 +25,7 @@ class PartnerController extends Controller
         try {
             return view('admin.partner.create');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function edit($id)
@@ -34,7 +34,7 @@ class PartnerController extends Controller
             $partner = Partner::find($id);
             return view('admin.partner.edit', compact('partner'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -72,7 +72,7 @@ class PartnerController extends Controller
             $log->save();
             return redirect()->route('admin.partners')->with('successMsg', 'Partner Successfully Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -108,7 +108,7 @@ class PartnerController extends Controller
             $log->save();
             return redirect()->route('admin.partners')->with('successMsg', 'Partner Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function restore(int $id)
@@ -122,7 +122,7 @@ class PartnerController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Partner Restored Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -131,7 +131,7 @@ class PartnerController extends Controller
             $partners = Partner::onlyTrashed()->get();
             return view('admin.partner.trashed', compact('partners'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -144,7 +144,7 @@ class PartnerController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function delete(Request $request, $id)
@@ -158,7 +158,7 @@ class PartnerController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

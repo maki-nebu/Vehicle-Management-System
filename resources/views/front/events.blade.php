@@ -25,34 +25,37 @@
 <section class="ItemfullBlock pt-7 pb-7 pt-md-10 pb-md-9 pt-lg-14 pb-lg-13 pt-xl-22 pb-xl-19">
     <div class="container">
         <header class="ifbFilterHead bg-light px-4 pt-4 pb-3 px-lg-8 pt-lg-7 pb-lg-6">
-            <div class="form-row mx-n3 align-items-end">
-                <div class="formCol px-3">
-                    <div class="form-group">
-                        <label class="d-block fwMedium fontAlter text-lDark mb-2">Start Date</label>
-                        <input type="date" class="form-control inputHeightMedium inputBdrTransparent d-block w- shadow">
+            <form action="{{ route('events.filter') }}" method="get" id="event-filter-form">
+                @csrf
+                <div class="form-row mx-n3 align-items-end">
+                    <div class="formCol px-3">
+                        <div class="form-group">
+                            <label class="d-block fwMedium fontAlter text-lDark mb-2">Start Date</label>
+                            <input type="datetime-local" name="start_date" id="start_date" class="form-control d-block w- shadow">
+                        </div>
                     </div>
-                </div>
-                <div class="formCol px-3">
-                    <div class="form-group">
-                        <label class="d-block fwMedium fontAlter text-lDark mb-2">End Date</label>
-                        <input type="date" class="form-control inputHeightMedium inputBdrTransparent d-block w- shadow">
+                    <div class="formCol px-3">
+                        <div class="form-group">
+                            <label class="d-block fwMedium fontAlter text-lDark mb-2">End Date</label>
+                            <input type="datetime-local" name="end_date" id="end_date" class="form-control d-block w- shadow">
+                        </div>
                     </div>
-                </div>
-                <div class="formCol px-3">
-                    <div class="form-group">
-                        <label class="d-block fwMedium fontAlter text-lDark mb-2">Event Type</label>
-                        <select class="custom-select inputHeightMedium inputBdrTransparent shadow">
-                            <option selected>Event Type</option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
-                        </select>
+                    <div class="formCol px-3">
+                        <div class="form-group">
+                            <label class="d-block fwMedium fontAlter text-lDark mb-2">Event Type</label>
+                            <select name="event_category_id" id="event_category_id" class="custom-select shadow">
+                                @foreach($categories as $category)
+                                <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
+                    <button type="submit" id="filter-button" class="btn btnTheme ml-lg-3 mt-4 mt-lg-0 ml-auto mr-auto mr-lg-0 font-weight-bold btnMinSm text-capitalize position-relative border-0 p-0" data-hover="Find Events">
+                        <span class="d-block btnText">Find Events</span>
+                    </button>
                 </div>
-                <button type="button" class="btn btnTheme ml-lg-3 mt-4 mt-lg-0 ml-auto mr-auto mr-lg-0 font-weight-bold btnMinSm text-capitalize position-relative border-0 p-0" data-hover="Find Events">
-                    <span class="d-block btnText">Find Events</span>
-                </button>
-            </div>
+            </form>
+
         </header>
         <div class="row justify-content-center pt-8 pt-lg-11 pt-xl-14">
             @forelse($events as $key => $event)
@@ -98,22 +101,7 @@
             <p>Nothing was found.</p>
             @endforelse
         </div>
-        <nav aria-label="Page navigation">
-            <ul class="pagination justify-content-center pt-2">
-                <li class="page-item disabled">
-                    <a class="page-link" href="javascript:void(0);">Previous</a>
-                </li>
-                <li class="page-item active" aria-current="page">
-                    <a class="page-link" href="javascript:void(0);">1 <span class="sr-only">(current)</span></a>
-                </li>
-                <li class="page-item">
-                    <a class="page-link" href="javascript:void(0);">2</a>
-                </li>
-                <li class="page-item">
-                    <a class="page-link" href="javascript:void(0);">Next <i class="fas fa-chevron-right icn"><span class="sr-only">icon</span></i></a>
-                </li>
-            </ul>
-        </nav>
+
     </div>
 </section>
 @section('script')

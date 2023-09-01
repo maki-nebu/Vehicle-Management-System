@@ -18,17 +18,17 @@ class BlogController extends Controller
             $blogs = Blog::orderByDesc('updated_at')->get();
             return view('admin.blog.index', compact('blogs'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
     public function create()
     {
         try {
-            $blogcategories = BlogCategory::all();
+            $blogcategories = BlogCategory::where('status', 1)->latest()->get();
             return view('admin.blog.create', compact('blogcategories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -70,7 +70,7 @@ class BlogController extends Controller
             $log->save();
             return redirect()->route('admin.blogs')->with('successMsg', 'Blog Successfully Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -78,11 +78,11 @@ class BlogController extends Controller
     {
         try {
             //
-            $blogcategories = BlogCategory::all();
+            $blogcategories = BlogCategory::where('status', 1)->latest()->get();
             $blog = Blog::find($id);
             return view('admin.blog.edit', compact('blog', 'blogcategories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -131,7 +131,7 @@ class BlogController extends Controller
             $log->save();
             return redirect()->route('admin.blogs')->with('successMsg', 'Blog Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -148,7 +148,7 @@ class BlogController extends Controller
             $blog->restore();
             return redirect()->back()->with('successMsg', 'Blog Restored!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -157,7 +157,7 @@ class BlogController extends Controller
             $posts = Blog::onlyTrashed()->get();
             return view('admin.blog.trashed', compact('posts'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -171,7 +171,7 @@ class BlogController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function delete(Request $request, $id)
@@ -187,7 +187,7 @@ class BlogController extends Controller
 
             return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

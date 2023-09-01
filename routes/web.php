@@ -45,6 +45,7 @@ use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\DirectorateController;
 use App\Http\Controllers\EventCategoryController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\JetController;
 use App\Http\Controllers\JetPayementController;
 use App\Http\Controllers\JetTypeController;
@@ -85,6 +86,8 @@ Route::group(['middleware' => 'lang'], function () {
     Route::get('/events', [UserHomeController::class, 'events'])->name('front.events');
     Route::get('/events/details/{slug}', [UserHomeController::class, 'eventDetail'])->name('front.event.detail');
     Route::get('/events/category/{name}', [UserHomeController::class, 'eventCategory'])->name('event.category');
+    Route::get('/events/filter', [UserHomeController::class, 'filterEvents'])->name('events.filter');
+
     Route::post('/message/contactus', [UserHomeController::class, 'contactusmessage'])->name('user.message.contactus');
     Route::get('/contactus', [UserHomeController::class, 'contact'])->name('front.contactus');
     Route::get('/aboutus', [UserHomeController::class, 'about'])->name('front.aboutus');
@@ -97,16 +100,16 @@ Route::group(['middleware' => 'lang'], function () {
     Route::get('/blogs/detail/{slug}', [UserHomeController::class, 'blogDetail'])->name('single.blog.detail');
     Route::post('/blogs/detail/addcomment/{slug}', [UserHomeController::class, 'addComment'])->name('single.blog.comment');
     Route::post('/blogs/search', [UserHomeController::class, 'blogSearch'])->name('blogs.search');
-    
+
     Route::get('/publications', [UserHomeController::class, 'publications'])->name('front.publications');
     Route::get('/publications/category/{name}', [UserHomeController::class, 'publicationCategory'])->name('publication.category');
     Route::get('/publications/detail/{slug}', [UserHomeController::class, 'publicationDetail'])->name('single.publication.detail');
     Route::post('/publications/search', [UserHomeController::class, 'publicationSearch'])->name('publications.search');
-    
+
     Route::get('/directorates', [UserHomeController::class, 'directorates'])->name('front.directorates');
     Route::get('/directorates/{slug}', [UserHomeController::class, 'directorateDetail'])->name('front.directorate.detail');
     Route::get('/directorates/services/detail/{slug}', [UserHomeController::class, 'serviceDetail'])->name('front.service.detail');
-    
+
     Route::get('/services', [UserHomeController::class, 'services'])->name('front.services');
 
     Route::get('/departments', [UserHomeController::class, 'departments'])->name('front.departments');
@@ -151,13 +154,14 @@ Route::group(['middleware' => 'lang'], function () {
         Route::get('/blogcategories/trashed', [BlogCategoryController::class, 'onlyTrashed'])->name('admin.trashedBlogCategory');
         Route::patch('/blogcategories/trashed/restore/{id}', [BlogCategoryController::class, 'restore'])->name('admin.restoreBlogCategory');
         Route::delete('/blogcategories/trashed/delete/{id}', [BlogCategoryController::class, 'permanent'])->name('admin.deleteBlogCategoryPermanent');
-        
+
         // event categories
         Route::get('/eventcategories', [EventCategoryController::class, 'index'])->name('admin.eventcategories');
         Route::get('/eventcategories/new', [EventCategoryController::class, 'create'])->name('admin.eventcategory.create');
         Route::post('/eventcategories/new/save', [EventCategoryController::class, 'store'])->name('admin.createEventCategory');
         Route::get('/eventcategories/edit/{id}', [EventCategoryController::class, 'edit'])->name('admin.editEventCategory');
         Route::post('/eventcategories/edit/{id}', [EventCategoryController::class, 'update'])->name('admin.updateEventCategory');
+        Route::post('/eventcategories/update/status/{id}', [EventCategoryController::class, 'status'])->name('admin.statusEventCategory');
         Route::delete('/eventcategories/delete/{id}', [EventCategoryController::class, 'delete'])->name('admin.deleteEventCategory');
         Route::get('/eventcategories/trashed', [EventCategoryController::class, 'onlyTrashed'])->name('admin.trashedEventCategory');
         Route::patch('/eventcategories/trashed/restore/{id}', [EventCategoryController::class, 'restore'])->name('admin.restoreEventCategory');
@@ -169,6 +173,7 @@ Route::group(['middleware' => 'lang'], function () {
         Route::post('/publicationcategories/new/save', [PublicationCategoryController::class, 'store'])->name('admin.createPublicationCategory');
         Route::get('/publicationcategories/edit/{id}', [PublicationCategoryController::class, 'edit'])->name('admin.editPublicationCategory');
         Route::post('/publicationcategories/edit/{id}', [PublicationCategoryController::class, 'update'])->name('admin.updatePublicationCategory');
+        Route::post('/publicationcategories/update/status/{id}', [PublicationCategoryController::class, 'status'])->name('admin.statusPublicationCategory');
         Route::delete('/publicationcategories/delete/{id}', [PublicationCategoryController::class, 'delete'])->name('admin.deletePublicationCategory');
         Route::get('/publicationcategories/trashed', [PublicationCategoryController::class, 'onlyTrashed'])->name('admin.trashedPublicationCategory');
         Route::patch('/publicationcategories/trashed/restore/{id}', [PublicationCategoryController::class, 'restore'])->name('admin.restorePublicationCategory');
@@ -184,7 +189,7 @@ Route::group(['middleware' => 'lang'], function () {
         Route::get('/publications/trashed', [PublicationController::class, 'onlyTrashed'])->name('admin.trashedPublication');
         Route::patch('/publications/trashed/restore/{id}', [PublicationController::class, 'restore'])->name('admin.restorePublication');
         Route::delete('/publications/trashed/delete/{id}', [PublicationController::class, 'permanent'])->name('admin.deletePublicationPermanent');
-        
+
         // events
         Route::get('/events', [EventController::class, 'index'])->name('admin.events');
         Route::get('/events/new', [EventController::class, 'create'])->name('admin.event.create');
@@ -197,22 +202,24 @@ Route::group(['middleware' => 'lang'], function () {
         Route::delete('/events/trashed/delete/{id}', [EventController::class, 'permanent'])->name('admin.deleteEventPermanent');
 
         // brands
-        Route::get('/departments', [DepartmentController::class, 'index'])->name('admin.departments');
-        Route::get('/departments/new', [DepartmentController::class, 'create'])->name('admin.department.create');
-        Route::post('/departments/new/save', [DepartmentController::class, 'store'])->name('admin.createDepartment');
-        Route::get('/departments/edit/{id}', [DepartmentController::class, 'edit'])->name('admin.editDepartment');
-        Route::post('/departments/edit/{id}', [DepartmentController::class, 'update'])->name('admin.updateDepartment');
-        Route::delete('/departments/delete/{id}', [DepartmentController::class, 'delete'])->name('admin.deleteDepartment');
-        Route::get('/departments/trashed', [DepartmentController::class, 'onlyTrashed'])->name('admin.trashedDepartment');
-        Route::any('/departments/trashed/restore/{id}', [DepartmentController::class, 'restore'])->name('admin.restoreDepartment');
-        Route::delete('/departments/trashed/delete/{id}', [DepartmentController::class, 'permanent'])->name('admin.deleteDepartmentPermanent');
-        
+        Route::get('/sectors', [DepartmentController::class, 'index'])->name('admin.departments');
+        Route::get('/sectors/new', [DepartmentController::class, 'create'])->name('admin.department.create');
+        Route::post('/sectors/new/save', [DepartmentController::class, 'store'])->name('admin.createDepartment');
+        Route::get('/sectors/edit/{id}', [DepartmentController::class, 'edit'])->name('admin.editDepartment');
+        Route::post('/sectors/edit/{id}', [DepartmentController::class, 'update'])->name('admin.updateDepartment');
+        Route::delete('/sectors/delete/{id}', [DepartmentController::class, 'delete'])->name('admin.deleteDepartment');
+        Route::post('/sectors/update/status/{id}', [DepartmentController::class, 'status'])->name('admin.statusDepartmentCategory');
+        Route::get('/sectors/trashed', [DepartmentController::class, 'onlyTrashed'])->name('admin.trashedDepartment');
+        Route::any('/sectors/trashed/restore/{id}', [DepartmentController::class, 'restore'])->name('admin.restoreDepartment');
+        Route::delete('/sectors/trashed/delete/{id}', [DepartmentController::class, 'permanent'])->name('admin.deleteDepartmentPermanent');
+
         // brands
         Route::get('/directorates', [DirectorateController::class, 'index'])->name('admin.directorates');
         Route::get('/directorates/new', [DirectorateController::class, 'create'])->name('admin.directorate.create');
         Route::post('/directorates/new/save', [DirectorateController::class, 'store'])->name('admin.createDirectorate');
         Route::get('/directorates/edit/{id}', [DirectorateController::class, 'edit'])->name('admin.editDirectorate');
         Route::post('/directorates/edit/{id}', [DirectorateController::class, 'update'])->name('admin.updateDirectorate');
+        Route::post('/directorates/update/status/{id}', [DirectorateController::class, 'status'])->name('admin.statusDirectorateCategory');
         Route::delete('/directorates/delete/{id}', [DirectorateController::class, 'delete'])->name('admin.deleteDirectorate');
         Route::get('/directorates/trashed', [DirectorateController::class, 'onlyTrashed'])->name('admin.trashedDirectorate');
         Route::any('/directorates/trashed/restore/{id}', [DirectorateController::class, 'restore'])->name('admin.restoreDirectorate');
@@ -224,6 +231,7 @@ Route::group(['middleware' => 'lang'], function () {
         Route::post('/services/new/save', [ServiceController::class, 'store'])->name('admin.createService');
         Route::get('/services/edit/{id}', [ServiceController::class, 'edit'])->name('admin.edieService');
         Route::post('/services/edit/{id}', [ServiceController::class, 'update'])->name('admin.updateService');
+        Route::post('/services/update/status/{id}', [ServiceController::class, 'status'])->name('admin.statusServiceCategory');
         Route::delete('/services/delete/{id}', [ServiceController::class, 'delete'])->name('admin.deleteService');
         Route::get('/services/trashed', [ServiceController::class, 'onlyTrashed'])->name('admin.trasheeService');
         Route::any('/services/trashed/restore/{id}', [ServiceController::class, 'restore'])->name('admin.restoreService');
@@ -240,6 +248,17 @@ Route::group(['middleware' => 'lang'], function () {
         Route::get('/services/trashed', [ServiceController::class, 'onlyTrashed'])->name('admin.trashedService');
         Route::patch('/services/trashed/restore/{id}', [ServiceController::class, 'restore'])->name('admin.restoreService');
         Route::delete('/services/trashed/delete/{id}', [ServiceController::class, 'permanent'])->name('admin.deleteServicePermanent');
+        
+        // Histories
+        Route::get('/histories', [HistoryController::class, 'index'])->name('admin.histories');
+        Route::get('/histories/new', [HistoryController::class, 'create'])->name('admin.history.create');
+        Route::post('/histories/new/save', [HistoryController::class, 'store'])->name('admin.createHistory');
+        Route::get('/histories/edit/{id}', [HistoryController::class, 'edit'])->name('admin.editHistory');
+        Route::post('/histories/update/{id}', [HistoryController::class, 'update'])->name('admin.updateHistory');
+        Route::delete('/histories/delete/{id}', [HistoryController::class, 'delete'])->name('admin.deleteHistory');
+        Route::get('/histories/trashed', [HistoryController::class, 'onlyTrashed'])->name('admin.trashedHistory');
+        Route::patch('/histories/trashed/restore/{id}', [HistoryController::class, 'restore'])->name('admin.restoreHistory');
+        Route::delete('/histories/trashed/delete/{id}', [HistoryController::class, 'permanent'])->name('admin.deleteHistoryPermanent');
 
 
         // Galleries

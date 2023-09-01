@@ -15,13 +15,13 @@ class DirectorateController extends Controller
 
     public function index()
     {
-        $directorates = Directorate::all();
+        $directorates = Directorate::latest()->get();
         return view('admin.directorate.index', compact('directorates'));
     }
 
     public function create()
     {
-        $departments = Department::all();
+        $departments = Department::where('status', 1)->latest()->get();
         return view('admin.directorate.create', compact('departments'));
     }
 
@@ -72,7 +72,7 @@ class DirectorateController extends Controller
     public function edit($id)
     {
         $directorate = Directorate::find($id);
-        $departments = Department::all();
+        $departments = Department::where('status', 1)->latest()->get();
         return view('admin.directorate.edit', compact('directorate', 'departments'));
     }
 
@@ -132,7 +132,7 @@ class DirectorateController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Directorate Activated / Deactivated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 

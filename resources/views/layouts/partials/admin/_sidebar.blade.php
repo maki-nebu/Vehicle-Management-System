@@ -19,6 +19,27 @@
 			<li class="{{ 'admin/dashboard' ==request()->path() ? 'active':'' }} open">
 				<a href="{{ route('admin.dashboard') }}"><i class="zmdi zmdi-home"></i><span>Dashboard</span></a>
 			</li>
+			<li class="{{ Request::is('admin/sectors*') ? 'active' : '' }}">
+				<a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-chart"></i><span>Sectors</span></a>
+				<ul class="ml-menu">
+					<li><a href="{{ route('admin.departments') }}">All Sectors</a></li>
+					<li><a href="{{ route('admin.department.create') }}">Add New</a></li>
+				</ul>
+			</li>
+			<li class="{{ Request::is('admin/directorates*') ? 'active' : '' }}">
+				<a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-filter-list"></i><span>Directorates</span></a>
+				<ul class="ml-menu">
+					<li><a href="{{ route('admin.directorates') }}">All Directorates</a></li>
+					<li><a href="{{ route('admin.directorate.create') }}">Add New</a></li>
+				</ul>
+			</li>
+			<li class="{{ Request::is('admin/services*') ? 'active' : '' }}">
+				<a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-view-list-alt"></i><span>Services</span></a>
+				<ul class="ml-menu">
+					<li><a href="{{ route('admin.services') }}">All Services</a></li>
+					<li><a href="{{ route('admin.service.create') }}">Add New</a></li>
+				</ul>
+			</li>
 			<li class="{{ Request::is('admin/blogcategories*') ? 'active' : '' }}">
 				<a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-blogger"></i><span>Blog Categories</span></a>
 				<ul class="ml-menu">
@@ -69,25 +90,11 @@
 					<li><a href="{{ route('admin.publication.create') }}">Add New</a></li>
 				</ul>
 			</li>
-			<li class="{{ Request::is('admin/departments*') ? 'active' : '' }}">
-				<a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-chart"></i><span>Sectors</span></a>
+			<li class="{{ Request::is('admin/histories*') ? 'active' : '' }}">
+				<a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-replay-5"></i><span>History</span></a>
 				<ul class="ml-menu">
-					<li><a href="{{ route('admin.departments') }}">All Sectors</a></li>
-					<li><a href="{{ route('admin.department.create') }}">Add New</a></li>
-				</ul>
-			</li>
-			<li class="{{ Request::is('admin/directorates*') ? 'active' : '' }}">
-				<a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-filter-list"></i><span>Directorates</span></a>
-				<ul class="ml-menu">
-					<li><a href="{{ route('admin.directorates') }}">All Directorates</a></li>
-					<li><a href="{{ route('admin.directorate.create') }}">Add New</a></li>
-				</ul>
-			</li>
-			<li class="{{ Request::is('admin/services*') ? 'active' : '' }}">
-				<a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-view-list-alt"></i><span>Services</span></a>
-				<ul class="ml-menu">
-					<li><a href="{{ route('admin.services') }}">All Services</a></li>
-					<li><a href="{{ route('admin.service.create') }}">Add New</a></li>
+					<li><a href="{{ route('admin.histories') }}">All Histories</a></li>
+					<li><a href="{{ route('admin.history.create') }}">Add New</a></li>
 				</ul>
 			</li>
 			

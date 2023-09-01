@@ -17,7 +17,7 @@ class GalleryCategoryController extends Controller
             $categories = GalleryCategory::orderByDesc('updated_at')->get();
             return view('admin.gallerycategory.index', compact('categories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
@@ -25,7 +25,7 @@ class GalleryCategoryController extends Controller
         try {
             return view('admin.gallerycategory.create');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -61,7 +61,7 @@ class GalleryCategoryController extends Controller
             $log->save();
             return redirect()->route('admin.blogcategories')->with('successMsg', 'A  Gallery Category Successfully Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -72,7 +72,7 @@ class GalleryCategoryController extends Controller
             $category = GalleryCategory::find($id);
             return view('admin.gallerycategory.edit', compact('category'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -109,7 +109,7 @@ class GalleryCategoryController extends Controller
             $log->save();
             return redirect()->route('admin.blogcategories')->with('successMsg', 'A  Gallery Category Updated Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -120,7 +120,7 @@ class GalleryCategoryController extends Controller
             $category->restore();
             return redirect()->back()->with('successMsg', 'A Gallery Category Restored!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function status($id)
@@ -130,12 +130,12 @@ class GalleryCategoryController extends Controller
             $item->status = !$item->status;
             $item->save();
             $log = new Log();
-            $log->action = "A GalleryCategory activated / deactivated";
+            $log->action = "A Gallery Category activated / deactivated";
             $log->user_id = Auth::user()->id;
             $log->save();
             return redirect()->back()->with('successMsg', 'Gallery Category Activated / Deactivated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -144,7 +144,7 @@ class GalleryCategoryController extends Controller
             $categories = GalleryCategory::onlyTrashed()->get();
             return view('admin.gallerycategory.trashed', compact('categories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -157,7 +157,7 @@ class GalleryCategoryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function Delete(Request $request, $id)
@@ -171,7 +171,7 @@ class GalleryCategoryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

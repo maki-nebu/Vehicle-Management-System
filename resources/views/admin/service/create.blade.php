@@ -33,15 +33,24 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group form-float">
-                                            <label>Title</label>
-                                            <input type="text" class="form-control" placeholder="Title" name="title" required>
+                                            <label>Name</label> <br><br>
+                                            <input type="text" class="form-control" placeholder="Name of Service" name="name" required>
                                         </div>
                                     </div>
-                                    <div class="col-sm-6">
+                                    <div class="col-md-6">
+                                        <div class="form-group form-float">
+                                            <label for="">Font Awesome Icon Name</label> <br>
+                                            <small>You can find it here <a href="https://fontawesome.com/icons/" target="_blank">Click</a> </small>
+                                            <small>Example: fa-solid fa-computer</small>
+                                            <input type="text" class="form-control" placeholder="Font Awesome Icon" name="icon" required>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12">
                                         <label>Directorate</label>
                                         <select name="directorate_id" class="form-control" required>
                                             @foreach($departments as $department)
-                                            <option value="{{ $department->id }}">{{ $department->department_name }}</option>
+                                            <option value="{{ $department->id }}">{{ $department->name }}</option>
                                             @endforeach
 
                                         </select>

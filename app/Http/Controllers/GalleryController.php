@@ -19,7 +19,7 @@ class GalleryController extends Controller
             $galleries = Gallery::orderByDesc('updated_at')->get();
             return view('admin.gallery.index', compact('galleries'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
@@ -27,7 +27,7 @@ class GalleryController extends Controller
         try {
             return view('admin.gallery.create');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -46,7 +46,7 @@ class GalleryController extends Controller
             $log->save();
             return response()->json(['success' => $imageName]);
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -61,7 +61,7 @@ class GalleryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Gallery Successfully Deleted!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

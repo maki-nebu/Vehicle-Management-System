@@ -13,10 +13,13 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name')->nullable();
+            $table->unsignedBigInteger('directorate_id')->nullable();
             $table->text('description')->nullable();
+            $table->string('icon')->nullable();
+            $table->string('image')->nullable();
+            $table->boolean('status')->default(1);
             $table->timestamps();
-            $table->foreign('directorate_id')->references('id')->on('directorates')->onDelete("cascade");
         });
     }
 

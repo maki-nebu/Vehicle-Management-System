@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title','Edit publication ')
+@section('title','Edit service ')
 
 @section('css')
 <link href="/Smart/Admin/assets/plugins/bootstrap-select/css/bootstrap-select.css" rel="stylesheet" />
@@ -13,7 +13,7 @@
         <div class="block-header">
             <div class="row">
                 <div class="col-lg-7 col-md-6 col-sm-12">
-                    <h2>Edit publication</h2>
+                    <h2>Edit service</h2>
                 </div>
                 <div class="col-lg-5 col-md-6 col-sm-12">
                     <button class="btn btn-primary btn-icon float-right right_icon_toggle_btn" type="button">
@@ -28,34 +28,31 @@
                     <div class="card">
                         <div class="body">
                             @include('layouts.msg')
-                            <form action="{{ route('admin.updatePublication', $publication->id) }}" id="eventForm" method="POST" enctype="multipart/form-data">
+                            <form action="{{ route('admin.updateService', $service->id) }}" id="eventForm" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group form-float">
-                                            <label>Title</label>
-                                            <input type="text" class="form-control" placeholder="Title" value="{{$publication->title}}" name="title" required>
+                                            <label>Name</label> <br><br>
+                                            <input type="text" class="form-control" placeholder="Name of Service" name="name"  value="{{ $service->name }}" required>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group form-float">
-                                            <label>Cover Image</label>
-                                            <input type="file" class="form-control" placeholder="Cover Images" name="cover_image" accept="image/jpeg, image/jpg, image/bmp, image/png, image/svg+xml, image/webp">
-                                            <img class="img-responsive img-thumbnail" src="{{ asset('uploads/Publication/'.$publication->cover_image) }}" style="height: 100px; width: 100px" alt="">
+                                            <label for="">Font Awesome Icon Name</label> <br>
+                                            <small>You can find it here <a href="https://fontawesome.com/icons/" target="_blank">Click</a> </small>
+                                            <small>Example: fa-solid fa-computer</small>
+                                            <input type="text" class="form-control" placeholder="Font Awesome Icon" name="icon" value="{{ $service->icon }}"  required>
+
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group form-float">
-                                            <label>Upload File</label>
-                                            <input type="file" class="form-control" placeholder="File" name="file" accept=".pdf,.doc,.docx">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <label>Category</label>
-                                        <select name="publication_category_id" class="form-control" required>
-                                            @foreach($publicationcategories as $category)
-                                            <option {{ $publication->publication_category_id == $category->id ? 'selected' : '' }} value="{{ $category->id }}">{{ $category->name }}</option>
+                                    <div class="col-sm-12">
+                                        <label>Directorate</label>
+                                        <select name="directorate_id" class="form-control" required>
+                                            @foreach($departments as $department)
+                                            <option {{ $department->directorate_id == $department->id ? 'selected' : '' }} value="{{ $department->id }}">{{ $department->name }}</option>
                                             @endforeach
+
                                         </select>
                                     </div>
                                 </div>
@@ -63,7 +60,7 @@
                                 </div>
                                 <div class="form-group form-float">
                                     <label class="clearfix">Description</label>
-                                    <textarea class="form-control ckeditor" placeholder="Description" name="description">{{$publication->description}}</textarea>
+                                    <textarea class="form-control ckeditor" placeholder="Description" name="description">{{ $service->description }}</textarea>
                                 </div>
                                 <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
                             </form>
@@ -93,5 +90,4 @@
         $('.ckeditor').ckeditor();
     });
 </script>
-
 @stop

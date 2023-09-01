@@ -16,7 +16,7 @@
                     <div class="col-12 col-md-6 col-xl-4">
                         <article class="npbColumn shadow bg-white mb-6">
                             <div class="imgHolder position-relative">
-                                <a href="javascript:void(0);">
+                                <a href="{{ route('single.blog.detail', $featured_news->blog_slug) }}">
                                     @if(is_array($blog->blog_image) || is_object($blog->blog_image))
                                     <img src="{{ asset('uploads/Blog/'.$blog->blog_image[0]) }}" class="img-fluid w-100 d-block" alt="image description">
                                     @else

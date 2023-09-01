@@ -24,6 +24,10 @@ class Directorate extends Model
     {
         return $this->belongsTo('App\Models\Department', 'department_id');
     }
+    public function services()
+    {
+        return $this->hasMany('App\Models\Service');
+    }
 
     public function getAcronymAttribute($name)
     {

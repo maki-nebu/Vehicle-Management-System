@@ -28,7 +28,7 @@ class UserController extends Controller
             $users = User::orderByDesc('updated_at')->get();
             return view('admin.user.index', compact('users'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function edit(Request $request, $id)
@@ -37,7 +37,7 @@ class UserController extends Controller
             $user = User::find($id);
             return view('admin.user.edit', compact('user'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -46,7 +46,7 @@ class UserController extends Controller
         try {
             return view('admin.user.create');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public static function VerifyPhone($phone)
@@ -91,7 +91,7 @@ class UserController extends Controller
             $log->save();
             return redirect()->route('admin.users')->with('successMsg', 'User\'s registered!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -120,7 +120,7 @@ class UserController extends Controller
             $log->save();
             return redirect()->route('admin.users')->with('successMsg', 'User\'s Info Successfully updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -141,7 +141,7 @@ class UserController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'User\'s Role Successfully updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -151,7 +151,7 @@ class UserController extends Controller
             $users = User::onlyTrashed()->get();
             return view('admin.post.index', compact('users'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -166,7 +166,7 @@ class UserController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'User successfully Deleted');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function trashed()
@@ -175,7 +175,7 @@ class UserController extends Controller
             $users = User::onlyTrashed()->get();
             return view('admin.user.trashed')->with('users', $users);
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

@@ -17,7 +17,7 @@ class PublicationCategoryController extends Controller
             $categories = PublicationCategory::orderByDesc('updated_at')->get();
             return view('admin.publicationcategory.index', compact('categories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
@@ -25,7 +25,7 @@ class PublicationCategoryController extends Controller
         try {
             return view('admin.publicationcategory.create');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -61,7 +61,7 @@ class PublicationCategoryController extends Controller
             $log->save();
             return redirect()->route('admin.publicationcategories')->with('successMsg', 'An Publication Category Successfully Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -72,7 +72,7 @@ class PublicationCategoryController extends Controller
             $category = PublicationCategory::find($id);
             return view('admin.publicationcategory.edit', compact('category'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -109,7 +109,23 @@ class PublicationCategoryController extends Controller
             $log->save();
             return redirect()->route('admin.publicationcategories')->with('successMsg', 'An Publication Category Updated Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+
+    public function status($id)
+    {
+        try {
+            $item = PublicationCategory::findOrFail($id);
+            $item->status = !$item->status;
+            $item->save();
+            $log = new Log();
+            $log->action = "A Publication Category activated / deactivated";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'Publication Category Activated / Deactivated!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -120,7 +136,7 @@ class PublicationCategoryController extends Controller
             $category->restore();
             return redirect()->back()->with('successMsg', 'An Publication Category Restored!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -129,7 +145,7 @@ class PublicationCategoryController extends Controller
             $categories = PublicationCategory::onlyTrashed()->get();
             return view('admin.publicationcategory.trashed', compact('categories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -142,7 +158,7 @@ class PublicationCategoryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function Delete(Request $request, $id)
@@ -156,7 +172,7 @@ class PublicationCategoryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

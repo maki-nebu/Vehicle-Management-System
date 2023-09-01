@@ -19,26 +19,26 @@ class PublicationController extends Controller
             $publications = Publication::all();
             return view('admin.publication.index', compact('publications'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
     {
         try {
-            $publicationcategories = PublicationCategory::all();
+            $publicationcategories = PublicationCategory::where('status', 1)->latest()->get();
             return view('admin.publication.create', compact('publicationcategories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function edit($id)
     {
         try {
             $publication = Publication::find($id);
-            $publicationcategories = PublicationCategory::all();
+            $publicationcategories = PublicationCategory::where('status', 1)->latest()->get();
             return view('admin.publication.edit', compact('publication', 'publicationcategories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -96,7 +96,7 @@ class PublicationController extends Controller
             toast('Publication Successfully Saved!', 'success');
             return redirect()->route('admin.publications');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -154,7 +154,7 @@ class PublicationController extends Controller
             $log->save();
             return redirect()->route('admin.publications')->with('successMsg', 'Publication Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function restore(int $id)
@@ -165,7 +165,7 @@ class PublicationController extends Controller
             toast('Publication Restored!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -174,7 +174,7 @@ class PublicationController extends Controller
             $publications = Publication::onlyTrashed()->get();
             return view('admin.publication.trashed', compact('publications'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -188,7 +188,7 @@ class PublicationController extends Controller
             toast('Permanently Deleted Succesfully!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function delete(Request $request, $id)
@@ -203,7 +203,7 @@ class PublicationController extends Controller
             toast('Permanently Deleted Succesfully!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

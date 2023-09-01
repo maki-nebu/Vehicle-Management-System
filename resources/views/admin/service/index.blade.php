@@ -36,7 +36,7 @@
                                         <tr>
                                             <th>Id</th>
                                             <th>Title</th>
-                                            <th>Category</th>
+                                            <th>Directorate</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
@@ -45,21 +45,24 @@
                                         <tr>
                                             <td>{{ $key + 1 }}</td>
                                             <td>{{ $service->name }}</td>
-                                            <td>{{ $service->department->department_name ?? '---' }}</td>
+                                            <td>{{ $service->directorate->name ?? '---' }}</td>
                                             <td>
                                                 <a href="{{ route('admin.editService',$service->id) }}" class="btn btn-success btn-sm">
                                                     <i class="zmdi zmdi-edit"></i>
                                                 </a>
-                                                <form id="delete-form-{{ $service->id }}" action="{{ route('admin.deleteService',$service->id) }}" style="display: none;" method="POST">
+                                                <form class="form-update" method="post" action="{{ route('admin.statusServiceCategory', $service->id) }}">
+                                                    @method('post')
                                                     @csrf
-                                                    @method('DELETE')
+                                                    @if($service->status == 1)
+                                                    <button type="submit" onclick="this.form.submit()" class="btn btn-success btn-circle">
+                                                        <i class="zmdi zmdi-power"></i>
+                                                    </button>
+                                                    @else
+                                                    <button type="submit" onclick="this.form.submit()" class="btn btn-danger btn-circle">
+                                                        <i class="zmdi zmdi-power"></i>
+                                                    </button>
+                                                    @endif
                                                 </form>
-                                                <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Are you sure? You want to delete this?')){
-                                                    service.preventDefault();
-                                                    document.getElementById('delete-form-{{ $service->id }}').submit();
-                                                }else {
-                                                    service.preventDefault();
-                                                        }"><i class="zmdi zmdi-delete"></i></button>
                                             </td>
                                         </tr>
                                         @endforeach

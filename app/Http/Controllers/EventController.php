@@ -19,26 +19,26 @@ class EventController extends Controller
             $events = Event::all();
             return view('admin.event.index', compact('events'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
     {
         try {
-            $eventcategories = EventCategory::all();
+            $eventcategories = EventCategory::where('status', 1)->latest()->get();
             return view('admin.event.create', compact('eventcategories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function edit($id)
     {
         try {
             $event = Event::find($id);
-            $eventcategories = EventCategory::all();
+            $eventcategories = EventCategory::where('status', 1)->latest()->get();
             return view('admin.event.edit', compact('event', 'eventcategories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -89,7 +89,7 @@ class EventController extends Controller
             toast('Event Successfully Saved!', 'success');
             return redirect()->route('admin.events');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -136,7 +136,7 @@ class EventController extends Controller
             $log->save();
             return redirect()->route('admin.events')->with('successMsg', 'Event Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function restore(int $id)
@@ -147,7 +147,7 @@ class EventController extends Controller
             toast('Event Restored!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -156,7 +156,7 @@ class EventController extends Controller
             $events = Event::onlyTrashed()->get();
             return view('admin.event.trashed', compact('events'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -170,7 +170,7 @@ class EventController extends Controller
             toast('Permanently Deleted Succesfully!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function delete(Request $request, $id)
@@ -185,7 +185,7 @@ class EventController extends Controller
             toast('Permanently Deleted Succesfully!', 'success');
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

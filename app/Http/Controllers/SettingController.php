@@ -23,7 +23,7 @@ class SettingController extends Controller
             $head_message = HeadMessage::find(1);
             return view('admin.setting.index', compact('setting', 'head_message'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function show()
@@ -32,7 +32,7 @@ class SettingController extends Controller
             $user = User::find(Auth::user()->id);
             return view('admin.setting.profile')->with('user', $user);
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -142,7 +142,7 @@ class SettingController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'General Settings Successfully Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function setAm(Request $request)
@@ -174,7 +174,7 @@ class SettingController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Amharic Settings Successfully Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function setEn(Request $request)
@@ -207,7 +207,7 @@ class SettingController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'English Settings Successfully Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function setOr(Request $request)
@@ -239,7 +239,7 @@ class SettingController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Oromic Settings Successfully Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -292,7 +292,7 @@ class SettingController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Head Message Successfully Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -331,7 +331,7 @@ class SettingController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Contact Settings Successfully Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -341,7 +341,7 @@ class SettingController extends Controller
             $user = User::find(Auth::user()->id);
             return view('admin.setting.changepassword')->with('user', $user);
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request)
@@ -358,7 +358,7 @@ class SettingController extends Controller
             $user->save();
             return redirect()->back()->with('successMsg', 'Profile Updated');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function changepassword(Request $request)
@@ -384,7 +384,7 @@ class SettingController extends Controller
             $user->save();
             return redirect()->back()->with('successMsg', 'Password Changed!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

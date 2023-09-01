@@ -22,7 +22,7 @@ class BlogCategoryController extends Controller
             $categories = BlogCategory::orderByDesc('updated_at')->get();
             return view('admin.blogcategory.index', compact('categories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
@@ -30,7 +30,7 @@ class BlogCategoryController extends Controller
         try {
             return view('admin.blogcategory.create');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -66,7 +66,7 @@ class BlogCategoryController extends Controller
             $log->save();
             return redirect()->route('admin.blogcategories')->with('successMsg', 'A  Blog Category Successfully Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -77,7 +77,7 @@ class BlogCategoryController extends Controller
             $category = BlogCategory::find($id);
             return view('admin.blogcategory.edit', compact('category'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -114,7 +114,7 @@ class BlogCategoryController extends Controller
             $log->save();
             return redirect()->route('admin.blogcategories')->with('successMsg', 'A  Blog Category Updated Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -125,7 +125,7 @@ class BlogCategoryController extends Controller
             $category->restore();
             return redirect()->back()->with('successMsg', 'A Blog Category Restored!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function status($id)
@@ -140,7 +140,7 @@ class BlogCategoryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Blog Category Activated / Deactivated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -149,7 +149,7 @@ class BlogCategoryController extends Controller
             $categories = BlogCategory::onlyTrashed()->get();
             return view('admin.blogcategory.trashed', compact('categories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -162,7 +162,7 @@ class BlogCategoryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function Delete(Request $request, $id)
@@ -176,7 +176,7 @@ class BlogCategoryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

@@ -11,10 +11,12 @@ class Service extends Model
     protected $fillable = [
         'name',
         'description',
+        'icon',
+        'image',
         'directorate_id'
     ];
-    public function department()
+    public function directorate()
     {
-        return $this->belongsTo('App\Models\Directorate', 'directorate_id');
+        return $this->belongsTo('App\Models\Directorate');
     }
 }

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->longText('title')->nullable();
             $table->string('year')->nullable();
             $table->longText('description')->nullable();
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

@@ -18,7 +18,7 @@ class BannerController extends Controller
             $banners = Banner::orderByDesc('updated_at')->get();
             return view('admin.banner.index', compact('banners'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
@@ -26,7 +26,7 @@ class BannerController extends Controller
         try {
             return view('admin.banner.create');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -73,7 +73,7 @@ class BannerController extends Controller
 
             return redirect()->route('admin.banners')->with('successMsg', 'Slider Successfully Saved');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function edit($id)
@@ -82,7 +82,7 @@ class BannerController extends Controller
             $banner = Banner::find($id);
             return view('admin.banner.edit', compact('banner'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function bannerupdate(Request $request, $id)
@@ -124,7 +124,7 @@ class BannerController extends Controller
             $log->save();
             return redirect()->route('admin.banners')->with('successMsg', 'Slider Successfully Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function restore(int $id)
@@ -134,7 +134,7 @@ class BannerController extends Controller
             $banner->restore();
             return redirect()->back()->with('successMsg', 'Banner Restored!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -143,7 +143,7 @@ class BannerController extends Controller
             $banners = Banner::onlyTrashed()->get();
             return view('admin.banner.trashed', compact('banners'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -156,7 +156,7 @@ class BannerController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function status($id)
@@ -175,7 +175,7 @@ class BannerController extends Controller
                 return redirect()->back()->with('infoMsg', 'There must be one active slider!');
             }
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function delete($id)
@@ -189,7 +189,7 @@ class BannerController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Slider Successfully Deleted!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

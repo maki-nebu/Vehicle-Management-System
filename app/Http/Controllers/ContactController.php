@@ -18,7 +18,7 @@ class ContactController extends Controller
             $contacts = Contact::orderByDesc('created_at')->get();
             return view('admin.contact.index', compact('contacts'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function show(Request $request, $id)
@@ -27,7 +27,7 @@ class ContactController extends Controller
             $contact = Contact::find($id);
             return view('admin.contact.show', compact('contact'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -51,7 +51,7 @@ class ContactController extends Controller
 
             return redirect()->back();
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -95,7 +95,7 @@ class ContactController extends Controller
                 return redirect()->back();
             }
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -110,7 +110,7 @@ class ContactController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Contact successfully Deleted');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function subscribe(Request $request)
@@ -130,7 +130,7 @@ class ContactController extends Controller
             return redirect()->back();
         // } catch (\Throwable $th) {
         //     toast($th, 'error');
-        //     return redirect()->back()->with('infoMsg', (string) $th);
+        //     return redirect()->back()->with('infoMsg', $th->getMessage());
         // }
     }
 }

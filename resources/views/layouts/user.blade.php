@@ -20,6 +20,38 @@
     <link rel="stylesheet" href="/Smart/Front/css/style.css">
     <link rel="stylesheet" href="/Smart/Front/css/colors.css">
     <link rel="stylesheet" href="/Smart/Front/css/responsive.css">
+    <style>
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
     @yield('css')
 </head>
 
@@ -135,239 +167,7 @@
         <main>
             @yield('content')
             @include('sweetalert::alert')
-            <!-- banner -->
-            <!-- departments -->
-            <!-- services -->
-            <!-- heads message -->
-            <!-- counter -->
-            <!-- events -->
-            <!-- news -->
-            <!-- services expplore -->
-            <!-- gallery -->
-
-
-
-
-            <!-- <section class="meetCouncilBlock position-relative pt-7 pt-md-9 pt-lg-14 pt-xl-20 pb-6">
-				<div class="container">
-					<header class="headingHead text-center cdTitle mb-7 mb-md-13">
-						<h2 class="fwSemiBold mb-4">Meet City Council</h2>
-						<p>The city council have the real super powers as administraion to lead country.</p>
-					</header>
-					<div class="row justify-content-center">
-						<div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-							<article class="mccColumn bg-white shadow mb-6 mx-auto mx-sm-0">
-								<div class="imgHolder position-relative">
-									<img src="images/img19.jpg" class="img-fluid d-block w-100" alt="image description">
-									<div class="mcssHolder">
-										<ul class="mcssList list-unstyled rounded-pill bg-white overflow-hidden p-0 m-0 d-flex">
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Twitter"><i class="vssIcn fab fa-twitter"></i></a>
-											</li>
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Facebook"><i class="vssIcn fab fa-facebook-square"></i></a>
-											</li>
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Linkedin"><i class="vssIcn fab fa-linkedin-in"></i></a>
-											</li>
-										</ul>
-									</div>
-								</div>
-								<div class="mcCaptionWrap px-5 pt-5 pb-4 position-relative">
-									<h3 class="fwMedium h3Small mb-1">Cevin Peter</h3>
-									<h4 class="fwSemiBold fontBase text-secondary">City Council President</h4>
-									<hr class="mccSeprator mx-0 mt-4 mb-3">
-									<ul class="list-unstyled mccInfoList">
-										<li>
-											<a href="mailto:president@citygov.com">
-												<i class="fas fa-envelope icn mr-1"><span class="sr-only">icon</span></i>
-												president@citygov.com
-											</a>
-										</li>
-										<li>
-											<a href="tel:+918002359595">
-												<i class="fas fa-phone-alt icn mr-1"><span class="sr-only">icon</span></i>
-												(+91) 800 235 9595
-											</a>
-										</li>
-									</ul>
-								</div>
-							</article>
-						</div>
-						<div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-							<article class="mccColumn bg-white shadow mb-6 mx-auto mx-sm-0">
-								<div class="imgHolder position-relative">
-									<img src="images/img20.jpg" class="img-fluid d-block w-100" alt="image description">
-									<div class="mcssHolder">
-										<ul class="mcssList list-unstyled rounded-pill bg-white overflow-hidden p-0 m-0 d-flex">
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Twitter"><i class="vssIcn fab fa-twitter"></i></a>
-											</li>
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Facebook"><i class="vssIcn fab fa-facebook-square"></i></a>
-											</li>
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Linkedin"><i class="vssIcn fab fa-linkedin-in"></i></a>
-											</li>
-										</ul>
-									</div>
-								</div>
-								<div class="mcCaptionWrap px-5 pt-5 pb-4 position-relative">
-									<h3 class="fwMedium h3Small mb-1">Carleno Emo</h3>
-									<h4 class="fwSemiBold fontBase text-secondary">City Auditor</h4>
-									<hr class="mccSeprator mx-0 mt-4 mb-3">
-									<ul class="list-unstyled mccInfoList">
-										<li>
-											<a href="mailto:auditor@citygov.com">
-												<i class="fas fa-envelope icn mr-1"><span class="sr-only">icon</span></i>
-												auditor@citygov.com
-											</a>
-										</li>
-										<li>
-											<a href="tel:+918002359590">
-												<i class="fas fa-phone-alt icn mr-1"><span class="sr-only">icon</span></i>
-												(+91) 800 235 9590
-											</a>
-										</li>
-									</ul>
-								</div>
-							</article>
-						</div>
-						<div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-							<article class="mccColumn bg-white shadow mb-6 mx-auto mx-sm-0">
-								<div class="imgHolder position-relative">
-									<img src="images/img21.jpg" class="img-fluid d-block w-100" alt="image description">
-									<div class="mcssHolder">
-										<ul class="mcssList list-unstyled rounded-pill bg-white overflow-hidden p-0 m-0 d-flex">
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Twitter"><i class="vssIcn fab fa-twitter"></i></a>
-											</li>
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Facebook"><i class="vssIcn fab fa-facebook-square"></i></a>
-											</li>
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Linkedin"><i class="vssIcn fab fa-linkedin-in"></i></a>
-											</li>
-										</ul>
-									</div>
-								</div>
-								<div class="mcCaptionWrap px-5 pt-5 pb-4 position-relative">
-									<h3 class="fwMedium h3Small mb-1">Robert Peterson</h3>
-									<h4 class="fwSemiBold fontBase text-secondary">Health Director</h4>
-									<hr class="mccSeprator mx-0 mt-4 mb-3">
-									<ul class="list-unstyled mccInfoList">
-										<li>
-											<a href="mailto:director@citygov.com">
-												<i class="fas fa-envelope icn mr-1"><span class="sr-only">icon</span></i>
-												director@citygov.com
-											</a>
-										</li>
-										<li>
-											<a href="tel:+918002359591">
-												<i class="fas fa-phone-alt icn mr-1"><span class="sr-only">icon</span></i>
-												(+91) 800 235 9591
-											</a>
-										</li>
-									</ul>
-								</div>
-							</article>
-						</div>
-						<div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-							<article class="mccColumn bg-white shadow mb-6 mx-auto mx-sm-0">
-								<div class="imgHolder position-relative">
-									<img src="images/img22.jpg" class="img-fluid d-block w-100" alt="image description">
-									<div class="mcssHolder">
-										<ul class="mcssList list-unstyled rounded-pill bg-white overflow-hidden p-0 m-0 d-flex">
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Twitter"><i class="vssIcn fab fa-twitter"></i></a>
-											</li>
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Facebook"><i class="vssIcn fab fa-facebook-square"></i></a>
-											</li>
-											<li>
-												<a href="javascript:void(0);" class="mcssLink" title="Linkedin"><i class="vssIcn fab fa-linkedin-in"></i></a>
-											</li>
-										</ul>
-									</div>
-								</div>
-								<div class="mcCaptionWrap px-5 pt-5 pb-4 position-relative">
-									<h3 class="fwMedium h3Small mb-1">Donald Trump</h3>
-									<h4 class="fwSemiBold fontBase text-secondary">Tax Collector</h4>
-									<hr class="mccSeprator mx-0 mt-4 mb-3">
-									<ul class="list-unstyled mccInfoList">
-										<li>
-											<a href="mailto:collector@citygov.com">
-												<i class="fas fa-envelope icn"><span class="sr-only">icon</span></i>
-												collector@citygov.com
-											</a>
-										</li>
-										<li>
-											<a href="tel:+918002359593">
-												<i class="fas fa-phone-alt icn"><span class="sr-only">icon</span></i>
-												(+91) 800 235 9593
-											</a>
-										</li>
-									</ul>
-								</div>
-							</article>
-						</div>
-					</div>
-					<aside class="logosAsideBlock text-center py-5 py-md-7 py-lg-10 py-xl-16">
-						<div class="lgsImagesSlider">
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoStyles.png" class="img-fluid" alt="styles">
-								</div>
-							</div>
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoTree.png" class="img-fluid" alt="tree">
-								</div>
-							</div>
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoBrook.png" class="img-fluid" alt="brook">
-								</div>
-							</div>
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoAlive.png" class="img-fluid" alt="its alive">
-								</div>
-							</div>
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoNowhere.png" class="img-fluid" alt="nowhere">
-								</div>
-							</div>
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoStyles.png" class="img-fluid" alt="styles">
-								</div>
-							</div>
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoTree.png" class="img-fluid" alt="tree">
-								</div>
-							</div>
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoBrook.png" class="img-fluid" alt="brook">
-								</div>
-							</div>
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoAlive.png" class="img-fluid" alt="its alive">
-								</div>
-							</div>
-							<div>
-								<div class="lgsImageWrap px-2">
-									<img src="images/logoNowhere.png" class="img-fluid" alt="nowhere">
-								</div>
-							</div>
-						</div>
-					</aside>
-				</div>
-			</section> -->
+            
         </main>
         <!-- ftAreaWrap -->
         <div class="ftAreaWrap position-relative bg-gDark fontAlter">
@@ -538,6 +338,29 @@
     <script src="/Smart/Front/js/jqueryCustom.js"></script>
     <script src="/Smart/Front/js/plugins.js"></script>
     <!-- <script src="../../../../kit.fontawesome.com/391f644c42.js"></script> -->
+    <script>
+        // script.js
+        document.addEventListener('DOMContentLoaded', function() {
+            const popup = document.getElementById('popup');
+            const closePopup = document.getElementById('close-popup');
+
+            // Function to show the popup
+            function showPopup() {
+                popup.style.display = 'block';
+            }
+
+            // Function to close the popup
+            function closePopupFunc() {
+                popup.style.display = 'none';
+            }
+
+            // Automatically show the popup after a delay (e.g., 5 seconds)
+            setTimeout(showPopup, 5000);
+
+            // Close the popup when the close button is clicked
+            closePopup.addEventListener('click', closePopupFunc);
+        });
+    </script>
     @yield('script')
 </body>
 

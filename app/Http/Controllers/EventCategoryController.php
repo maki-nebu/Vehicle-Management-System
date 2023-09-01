@@ -23,7 +23,7 @@ class EventCategoryController extends Controller
             $categories = EventCategory::orderByDesc('updated_at')->get();
             return view('admin.eventcategory.index', compact('categories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
@@ -31,7 +31,7 @@ class EventCategoryController extends Controller
         try {
             return view('admin.eventcategory.create');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -67,7 +67,7 @@ class EventCategoryController extends Controller
             $log->save();
             return redirect()->route('admin.eventcategories')->with('successMsg', 'An Event Category Successfully Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -78,7 +78,7 @@ class EventCategoryController extends Controller
             $category = EventCategory::find($id);
             return view('admin.eventcategory.edit', compact('category'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -114,7 +114,22 @@ class EventCategoryController extends Controller
             $log->save();
             return redirect()->route('admin.eventcategories')->with('successMsg', 'An Event Category Updated Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function status($id)
+    {
+        try {
+            $item = EventCategory::findOrFail($id);
+            $item->status = !$item->status;
+            $item->save();
+            $log = new Log();
+            $log->action = "An Event Category activated / deactivated";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'Event Category Activated / Deactivated!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -125,7 +140,7 @@ class EventCategoryController extends Controller
             $gallery->restore();
             return redirect()->back()->with('successMsg', 'An Event Category Restored!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -134,7 +149,7 @@ class EventCategoryController extends Controller
             $categories = EventCategory::onlyTrashed()->get();
             return view('admin.eventcategory.trashed', compact('categories'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -147,7 +162,7 @@ class EventCategoryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function Delete(Request $request, $id)
@@ -161,7 +176,7 @@ class EventCategoryController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

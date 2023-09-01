@@ -99,7 +99,7 @@ class DashboardController extends Controller
             $chart1 = new LaravelChart($settings1, $settings2, $settings3);
             return view('admin.dashboard', compact('counts', 'chart1'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

@@ -17,7 +17,7 @@ class TestimonyController extends Controller
             $testimonails = Testimony::orderByDesc('updated_at')->get();
             return view('admin.testimony.index', compact('testimonails'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function create()
@@ -25,7 +25,7 @@ class TestimonyController extends Controller
         try {
             return view('admin.testimony.create');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function enable($id)
@@ -51,7 +51,7 @@ class TestimonyController extends Controller
                 return redirect()->route('admin.testimonies')->with('successMsg', 'Testimony Successfully Enabled!');
             }
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function store(Request $request)
@@ -91,7 +91,7 @@ class TestimonyController extends Controller
             $log->save();
             return redirect()->route('admin.testimonies')->with('successMsg', 'Testimony Successfully Saved!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function edit($id)
@@ -100,7 +100,7 @@ class TestimonyController extends Controller
             $testimony = Testimony::find($id);
             return view('admin.testimony.edit', compact('testimony'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function update(Request $request, $id)
@@ -141,7 +141,7 @@ class TestimonyController extends Controller
             $log->save();
             return redirect()->route('admin.testimonies')->with('successMsg', 'Testimony Updated!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function restore(int $id)
@@ -151,7 +151,7 @@ class TestimonyController extends Controller
             $testimony->restore();
             return redirect()->back()->with('Testimony Restored!', 'success');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function onlyTrashed()
@@ -160,7 +160,7 @@ class TestimonyController extends Controller
             $testimonails = Testimony::onlyTrashed()->get();
             return view('admin.testimony.trashed', compact('testimonails'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function permanent(Request $request, $id)
@@ -173,7 +173,7 @@ class TestimonyController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Permanently Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
     public function delete(Request $request, $id)
@@ -187,7 +187,7 @@ class TestimonyController extends Controller
             $log->save();
             return redirect()->back()->with('successMsg', 'Deleted Succesfully!');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 }

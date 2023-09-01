@@ -15,20 +15,20 @@ class DepartmentController extends Controller
     public function index()
     {
         try {
-            $departments = Department::all();
+            $departments = Department::latest()->get();
             return view('admin.department.index', compact('departments'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
     public function create()
     {
         try {
-            $department = Department::all();
+            $department = Department::where('status', 1)->latest()->get();
             return view('admin.department.create', compact('department'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -106,7 +106,7 @@ class DepartmentController extends Controller
 
             return redirect()->route('admin.departments')->with('successMsg', 'Department Successfully Saved');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -117,7 +117,7 @@ class DepartmentController extends Controller
             $department = Department::find($id);
             return view('admin.department.edit', compact('department'));
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -193,7 +193,22 @@ class DepartmentController extends Controller
 
             return redirect()->route('admin.departments')->with('successMsg', 'Department Successfully Updated');
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function status($id)
+    {
+        try {
+            $item = Department::findOrFail($id);
+            $item->status = !$item->status;
+            $item->save();
+            $log = new Log();
+            $log->action = "A Department activated / deactivated";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'Department Activated / Deactivated!');
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
 
@@ -201,7 +216,7 @@ class DepartmentController extends Controller
     {
         try {
         } catch (\Throwable $th) {
-            return redirect()->back()->with('infoMsg', (string) $th);
+            return redirect()->back()->with('infoMsg', $th->getMessage());
         }
         //
     }

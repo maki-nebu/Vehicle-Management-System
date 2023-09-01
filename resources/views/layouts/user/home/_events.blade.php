@@ -103,9 +103,9 @@
                             @forelse($publications as $publication)
                             <li>
                                 <h3 class="font-weight-normal cdTitle mb-1">
-                                    <a href="documentsSingle.html">{{ $publication->title }}</a>
+                                    <a href="{{ route('single.publication.detail', $publication->slug) }}">{{ $publication->title }}</a>
                                 </h3>
-                                <time datetime="2011-01-12" class="d-block">{{ Carbon\Carbon::parse($publication->created_at)->format('F d, Y') }}</time>
+                                <time datetime="{{ Carbon\Carbon::parse($publication->created_at)->format('F d, Y') }}" class="d-block">{{ Carbon\Carbon::parse($publication->created_at)->format('F d, Y') }}</time>
                             </li>
                             @empty
                             <p>Nothing was found.</p>
