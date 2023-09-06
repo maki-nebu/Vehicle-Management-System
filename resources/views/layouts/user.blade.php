@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/Smart/Front/css/style.css">
     <link rel="stylesheet" href="/Smart/Front/css/colors.css">
     <link rel="stylesheet" href="/Smart/Front/css/responsive.css">
+    <link rel="stylesheet" href="/Smart/Front/css/css/style.css">
     <style>
         .popup {
             display: none;
@@ -85,13 +86,10 @@
                             <div class="col-4">
                                 <ul class="list-unstyled hdAlterLinksList d-flex justify-content-end flex-wrap mb-0">
                                     <li>
-                                        <a href="javascript:void(0);">Council</a>
+                                        <a href="{{ route('front.vacancies') }}">Vacancies</a>
                                     </li>
                                     <li>
-                                        <a href="javascript:void(0);">Vacancies</a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0);">Complaints</a>
+                                        <a href="https://www.eservices.gov.et/" target="_blank">Complaints</a>
                                     </li>
                                 </ul>
                             </div>
@@ -110,10 +108,10 @@
                                 <div class="collapse navbar-collapse pageMainNavCollapse mt-2 mt-md-0" id="pageMainNavCollapse">
                                     <ul class="navbar-nav mainNavigation">
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="/">Home</a>
+                                            <a class="nav-link dropdown-toggle" href="/">{{ __('message.home') }}</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.departments') }}">Departments</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.departments') }}">Sectors</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
                                             <a class="nav-link dropdown-toggle" href="{{ route('front.directorates') }}">Directorates</a>
@@ -170,13 +168,13 @@
             
         </main>
         <!-- ftAreaWrap -->
-        <div class="ftAreaWrap position-relative bg-gDark fontAlter">
+        <div class="ftAreaWrap position-relative bg-gDark fontAlter" style="background-color: #0c645b !important;">
             <aside class="ftConnectAside pt-4 pb-3 pt-md-7 pb-md-7 text-center text-md-left">
                 <div class="container">
                     <div class="row align-items-center">
                         <div class="col-12 col-lg-7">
                             <nav class="ftcaNav mb-4 mb-lg-0">
-                                <ul class="list-unstyled d-flex flex-wrap mb-0 justify-content-center justify-content-lg-start">
+                                <ul class="list-unstyled d-flex flex-wrap mb-0 justify-content-center justify-content-lg-start text-white">
                                     <li>
                                         <a href="{{ route('front.blogs') }}">About Us</a>
                                     </li>
@@ -199,7 +197,7 @@
                             </nav>
                         </div>
                         <div class="col-12 col-lg-5">
-                            <div class="ctConnectWrap d-sm-flex justify-content-sm-center justify-content-lg-end align-items-sm-center">
+                            <div class="ctConnectWrap d-sm-flex justify-content-sm-center justify-content-lg-end align-items-sm-center text-white">
                                 <strong class="title flex-shrink-0 mb-1 font-weight-normal mr-sm-3 d-block">Connect With Us</strong>
                                 <ul class="list-unstyled socialNetworks ftSocialNetworks d-flex flex-wrap justify-content-center justify-content-sm-end mb-0">
                                     <li>
@@ -231,11 +229,11 @@
             <!-- footerAside -->
             <aside class="footerAside pt-9 pb-sm-2 pt-xl-14 pb-xl-12">
                 <div class="container">
-                    <div class="row">
+                    <div class="row text-white">
                         <div class="col-12 col-sm-6 col-md-5 col-xl-3 mb-6">
                             <div class="ftLogo mt-md-1 mb-6">
                                 <a href="/">
-                                    <img src="{{ asset('uploads/Setting/'.$setting->logo_white) }}" class="img-fluid" alt="egovt">
+                                    <img src="{{ asset('uploads/Setting/'.$setting->logo_footer) }}" class="img-fluid" alt="egovt">
                                 </a>
                             </div>
                             <address class="mb-0 ftPlace">
@@ -302,6 +300,9 @@
                                     <li>
                                         <a href="{{ route('front.publications') }}">Publications</a>
                                     </li>
+                                    <li>
+                                        <a href="{{ route('front.privacy') }}">Privacy Policy</a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
@@ -326,7 +327,7 @@
                 </div>
             </aside>
             <!-- pageFooter -->
-            <footer id="pageFooter" class="text-center bg-dark pt-6 pb-3 pt-md-8 pb-md-5">
+            <footer id="pageFooter" class="text-center bg-dark pt-6 pb-3 pt-md-8 pb-md-5 text-white">
                 <div class="container">
                     <p><a href="javascript:void(0);">{{ $setting->siteTitle }}</a> - &copy; {{ date('Y') }}. <br class="d-md-none">All Rights Reserved</p>
                 </div>

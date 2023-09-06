@@ -18,7 +18,7 @@
 	--white: #fff;
 	--gray: #62718d;
 	--gDark: #132244;
-	--gray-dark: #06163a;
+	--gray-dark: #0c645b;
 	--primary: #132244;
 	--secondary: #0067da;
 	--success: #77a464;
@@ -28,7 +28,7 @@
 	--light: #f8f5f4;
 	--lDark: #202b5d;
 	--gDark: #132244;
-	--dark: #06163a;
+	--dark: #0c645b;
 	--breakpoint-xs: 0;
 	--breakpoint-sm: 576px;
 	--breakpoint-md: 768px;
@@ -3118,7 +3118,7 @@ pre code {
 	font-size: 1.125rem;
 	font-weight: "Cabin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 	line-height: 1.5;
-	color: #06163a;
+	color: #0c645b;
 	background-color: #fff;
 	background-clip: padding-box;
 	border: 1px solid #e5e5e5;
@@ -3139,12 +3139,12 @@ pre code {
 }
 .form-control:-moz-focusring {
 	color: transparent;
-	text-shadow: 0 0 0 #06163a;
+	text-shadow: 0 0 0 #0c645b;
 }
 .form-control:focus {
-	color: #06163a;
+	color: #0c645b;
 	background-color: #fff;
-	border-color: #06163a;
+	border-color: #0c645b;
 	outline: 0;
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0), 0 0 0 0 rgba(0, 103, 218, 0);
 }
@@ -3175,7 +3175,7 @@ input[type="month"].form-control {
 }
 
 select.form-control:focus::-ms-value {
-	color: #06163a;
+	color: #0c645b;
 	background-color: #fff;
 }
 
@@ -3990,8 +3990,8 @@ fieldset:disabled a.btn {
 
 .btn-dark {
 	color: #fff;
-	background-color: #06163a;
-	border-color: #06163a;
+	background-color: #0c645b;
+	border-color: #0c645b;
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0);
 }
 .btn-dark:hover {
@@ -4009,8 +4009,8 @@ fieldset:disabled a.btn {
 .btn-dark.disabled,
 .btn-dark:disabled {
 	color: #fff;
-	background-color: #06163a;
-	border-color: #06163a;
+	background-color: #0c645b;
+	border-color: #0c645b;
 }
 .btn-dark:not(:disabled):not(.disabled):active,
 .btn-dark:not(:disabled):not(.disabled).active,
@@ -4305,13 +4305,13 @@ fieldset:disabled a.btn {
 }
 
 .btn-outline-dark {
-	color: #06163a;
-	border-color: #06163a;
+	color: #0c645b;
+	border-color: #0c645b;
 }
 .btn-outline-dark:hover {
 	color: #fff;
-	background-color: #06163a;
-	border-color: #06163a;
+	background-color: #0c645b;
+	border-color: #0c645b;
 }
 .btn-outline-dark:focus,
 .btn-outline-dark.focus {
@@ -4319,15 +4319,15 @@ fieldset:disabled a.btn {
 }
 .btn-outline-dark.disabled,
 .btn-outline-dark:disabled {
-	color: #06163a;
+	color: #0c645b;
 	background-color: transparent;
 }
 .btn-outline-dark:not(:disabled):not(.disabled):active,
 .btn-outline-dark:not(:disabled):not(.disabled).active,
 .show > .btn-outline-dark.dropdown-toggle {
 	color: #fff;
-	background-color: #06163a;
-	border-color: #06163a;
+	background-color: #0c645b;
+	border-color: #0c645b;
 }
 .btn-outline-dark:not(:disabled):not(.disabled):active:focus,
 .btn-outline-dark:not(:disabled):not(.disabled).active:focus,
@@ -5123,7 +5123,7 @@ input[type="button"].btn-block {
 	font-size: 1.125rem;
 	font-weight: "Cabin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 	line-height: 1.5;
-	color: #06163a;
+	color: #0c645b;
 	vertical-align: middle;
 	background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right .75rem center/8px 10px;
 	border: 1px solid #e5e5e5;
@@ -5133,12 +5133,12 @@ input[type="button"].btn-block {
 	appearance: none;
 }
 .custom-select:focus {
-	border-color: #06163a;
+	border-color: #0c645b;
 	outline: 0;
 	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0), 0 0 0 0 rgba(0, 103, 218, 0);
 }
 .custom-select:focus::-ms-value {
-	color: #06163a;
+	color: #0c645b;
 	background-color: #fff;
 }
 .custom-select[multiple],
@@ -5156,7 +5156,7 @@ input[type="button"].btn-block {
 }
 .custom-select:-moz-focusring {
 	color: transparent;
-	text-shadow: 0 0 0 #06163a;
+	text-shadow: 0 0 0 #0c645b;
 }
 
 .custom-select-sm {
@@ -6698,7 +6698,7 @@ a.badge-gDark.focus {
 
 .badge-dark {
 	color: #fff;
-	background-color: #06163a;
+	background-color: #0c645b;
 }
 a.badge-dark:hover,
 a.badge-dark:focus {
@@ -8413,7 +8413,7 @@ button.bg-gDark:focus {
 }
 
 .bg-dark {
-	background-color: #06163a !important;
+	background-color: #0c645b !important;
 }
 
 a.bg-dark:hover,
@@ -8508,7 +8508,7 @@ button.bg-dark:focus {
 }
 
 .border-dark {
-	border-color: #06163a !important;
+	border-color: #0c645b !important;
 }
 
 .border-white {
@@ -39541,7 +39541,7 @@ a.text-gDark:focus {
 }
 
 .text-dark {
-	color: #06163a !important;
+	color: #0c645b !important;
 }
 
 a.text-dark:hover,

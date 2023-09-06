@@ -50,6 +50,9 @@
                                                 <a href="{{ route('admin.editBlog',$blog->id) }}" class="btn btn-success btn-sm">
                                                     <i class="zmdi zmdi-edit"></i>
                                                 </a>
+                                                <a href="{{ route('admin.blog.comments',$blog->id) }}" class="btn btn-success btn-sm">
+                                                    <i class="zmdi zmdi-comments"></i>
+                                                </a>
                                                 <form id="delete-form-{{ $blog->id }}" action="{{ route('admin.deleteBlog',$blog->id) }}" style="display: none;" method="POST">
                                                     @csrf
                                                     @method('DELETE')

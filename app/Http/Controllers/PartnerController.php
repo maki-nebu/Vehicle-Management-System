@@ -11,6 +11,14 @@ use Illuminate\Support\Str;
 
 class PartnerController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:partner_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:partner_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:partner_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:partner_delete', ['only' => ['destroy', 'permanent', 'delete']]);
+    }
+    
     public function index()
     {
         try {

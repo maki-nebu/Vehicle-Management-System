@@ -9,6 +9,14 @@ use Illuminate\Support\Facades\Auth;
 
 class FaqController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:faq_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:faq_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:faq_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:faq_delete', ['only' => ['destroy']]);
+    }
+    
     public function index()
     {
         try {

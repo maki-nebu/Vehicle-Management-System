@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Application;
 use App\Models\Banner;
 use App\Models\Blog;
 use App\Models\BlogCategory;
@@ -21,6 +22,10 @@ use App\Models\PublicationCategory;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Testimony;
+use App\Models\Vacancy;
+use App\Rules\PhoneNumberRule;
+use App\Rules\ReCaptcha;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -39,7 +44,7 @@ class UserHomeController extends Controller
             $blogs = Blog::where('status', 1)->latest()->take(3)->get();
             $setting = Setting::find(1);
             $head_message = HeadMessage::find(1);
-            $featured_news = Blog::latest()->first();
+            $featured_news = Blog::latest()->take(3)->get();
             return view('welcome', compact('featured_news', 'banners', 'setting', 'events', 'galleries', 'blogs', 'departments', 'head_message', 'publications', 'directorates', 'services'));
         } catch (\Throwable $th) {
             $setting = Setting::find(1);
@@ -131,9 +136,8 @@ class UserHomeController extends Controller
         try {
             $department = Department::where('slug', $slug)->first();
             $departments = Department::where('status', 1)->latest()->take(500)->get();
-            $services = Service::where('status', 1)->where('directorate_id', $department->id)->get();
             $setting = Setting::find(1);
-            return view('front.departmentdetail', compact('setting', 'department', 'services', 'departments'));
+            return view('front.departmentdetail', compact('setting', 'department', 'departments'));
         } catch (\Throwable $th) {
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }
@@ -157,6 +161,108 @@ class UserHomeController extends Controller
             $setting = Setting::find(1);
             return view('front.directoratedetail', compact('setting', 'directorate', 'services', 'directorates'));
         } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+
+
+    // apply
+    public function vacancies()
+    {
+        try {
+            $vacancies = Vacancy::where('status', 1)->latest()->take(500)->get();
+            $setting = Setting::find(1);
+            return view('front.vacancies', compact('setting', 'vacancies'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function vacancyDetail($slug)
+    {
+        try {
+            $vacancy = Vacancy::where('slug', $slug)->first();
+            $vacancies = Vacancy::where('status', 1)->latest()->take(500)->get();
+            $setting = Setting::find(1);
+            return view('front.vacancydetail', compact('setting', 'vacancy', 'vacancies'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function getApply($slug)
+    {
+        try {
+            $vacancy = Vacancy::where('slug', $slug)->first();
+            $setting = Setting::find(1);
+            return view('front.vacancyapply', compact('setting', 'vacancy'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function apply(Request $request, $slug)
+    {
+        try {
+            $this->validate($request, [
+                'full_name' => 'string|max:255',
+                'email' => 'required|email',
+                'gender' => 'required',
+                'age' => 'required|numeric',
+                'year_of_graduation' => 'required|numeric',
+                'field_of_study' => 'required',
+                'educational_level' => 'required',
+                'experience' => 'required',
+                'phone' => ['required', new PhoneNumberRule],
+                'attachments' => 'nullable|mimes:pdf,doc,docx|max:5048',
+                'cv' => 'required|mimes:pdf,doc,docx|max:5048',
+            ]);
+            $application = new Application();
+            $vacancy = Vacancy::where('slug', $slug)->first();
+            $cv = $request->file('cv');
+            $attachments = $request->file('attachments');
+            if ($request->hasFile('cv')) {
+                if (isset($cv)) {
+                    $currentDate = Carbon::now()->toDateString();
+                    $cvname = $slug . '-' . $currentDate . '-' . uniqid() . '.' . $cv->getClientOriginalExtension();
+
+                    if (!file_exists('uploads/Application')) {
+                        mkdir('uploads/Application', 0777, true);
+                    }
+                    $cv->move('uploads/Application', $cvname);
+                    $application->cv = $cvname;
+                } else {
+                    $cvname = "default.png";
+                }
+            }
+            if ($request->hasFile('attachments')) {
+                if (isset($attachments)) {
+                    $currentDate = Carbon::now()->toDateString();
+                    $attachmentsname = $slug . '-' . $currentDate . '-' . uniqid() . '.' . $attachments->getClientOriginalExtension();
+
+                    if (!file_exists('uploads/Application')) {
+                        mkdir('uploads/Application', 0777, true);
+                    }
+                    $attachments->move('uploads/Application', $attachmentsname);
+                    $application->arrachments = $attachmentsname;
+                } else {
+                    $attachmentsname = "default.png";
+                }
+            }
+            $application->vacancy_id = $vacancy->id;
+            $application->full_name = $request->full_name;
+            $application->gender = $request->gender;
+            $application->field_of_study = $request->field_of_study;
+            $application->educational_level = $request->educational_level;
+            $application->experience = $request->experience;
+            $application->phone = $request->phone;
+            $application->email = $request->email;
+            $application->age = $request->age;
+            $application->year_of_graduation = $request->year_of_graduation;
+            $application->comment = $request->comment;
+            $application->save();
+
+            Alert::success('Success', 'Your application is submitted successfully!');
+            return redirect()->route('front.vacancies');
+        } catch (\Throwable $th) {
+            Alert::error('Error', $th->getMessage());
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
@@ -225,9 +331,12 @@ class UserHomeController extends Controller
     {
         try {
             $blog = Blog::where('blog_slug', $slug)->first();
+            $comments = Comment::where('blog_id', $blog->id)
+                ->where('status', 1)
+                ->get();
             $categories = BlogCategory::where('status', 1)->latest()->get();
             $setting = Setting::find(1);
-            return view('front.blogdetail', compact('setting', 'blog', 'categories'));
+            return view('front.blogdetail', compact('setting', 'blog', 'categories', 'comments'));
         } catch (\Throwable $th) {
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }
@@ -247,6 +356,7 @@ class UserHomeController extends Controller
                 'email' => $request->email,
                 'content' => $request->content,
                 'blog_id' => $blog->id,
+                'status' => '0',
 
             ]);
             Alert::success('Success', 'Your Message Successfully Delivered');
@@ -316,10 +426,14 @@ class UserHomeController extends Controller
     {
         try {
             $setting = Setting::find(1);
+            $head = HeadMessage::find(1);
             $partners = Partner::all();
             $testimonies = Testimony::all();
             $histories = History::all();
-            return view('front.about', compact('setting', 'partners', 'testimonies', 'histories'));
+            // Retrieve department data with associated directorates
+            $departments = Department::with('directorates')->get();
+
+            return view('front.about', compact('setting', 'partners', 'testimonies', 'histories', 'departments', 'head'));
         } catch (\Throwable $th) {
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }
@@ -340,8 +454,9 @@ class UserHomeController extends Controller
             $this->validate($request, [
                 'name' => 'string|max:255',
                 'message' => 'required',
-                'phone' => 'required',
+                'phone' => ['required', new PhoneNumberRule],
                 'email' => 'required|email',
+                'g-recaptcha-response' => ['required', new ReCaptcha],
             ]);
             // dd($request->all());
             Contact::Create([
@@ -354,6 +469,16 @@ class UserHomeController extends Controller
             Alert::success('Success', 'Your Message Successfully Delivered');
             return redirect()->back();
         } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function privacy()
+    {
+        try {
+            $setting = Setting::find(1);
+            return view('front.privcay', compact('setting'));
+        } catch (\Throwable $th) {
+            toast($th, 'error');
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }

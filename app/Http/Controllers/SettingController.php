@@ -15,6 +15,13 @@ use Illuminate\Support\Str;
 
 class SettingController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:setting_access', ['only' => ['site', 'show', 'general', 'setAm', 'setEn', 'setOr', 'setHeadMessage', 'contact', 'password', 'update', 'changepassword']]);
+        $this->middleware('permission:setting_create', ['only' => ['general', 'setAm', 'setEn', 'setOr', 'setHeadMessage', 'contact']]);
+        $this->middleware('permission:setting_edit', ['only' => ['general', 'setAm', 'setEn', 'setOr', 'setHeadMessage', 'contact']]);
+        $this->middleware('permission:setting_delete', ['only' => ['general', 'setAm', 'setEn', 'setOr', 'setHeadMessage', 'contact']]);
+    }
 
     public function site()
     {
@@ -61,8 +68,6 @@ class SettingController extends Controller
             $image3 = $request->file('logo_footer');
             $image4 = $request->file('favicon');
             $slug = Str::slug($request->siteTitle);
-            if ($request->hasFile('file')) {
-            }
             if ($request->hasFile('logo_transparent')) {
                 if (isset($image1)) {
                     $currentDate = Carbon::now()->toDateString();
@@ -72,6 +77,7 @@ class SettingController extends Controller
                         mkdir('uploads/Setting', 0777, true);
                     }
                     $image1->move('uploads/Setting', $imagename1);
+                    $setting->logo_transparent = $imagename1;
                 } else {
                     $imagename1 = "logo_transparent.png";
                 }
@@ -85,6 +91,7 @@ class SettingController extends Controller
                         mkdir('uploads/Setting', 0777, true);
                     }
                     $image2->move('uploads/Setting', $imagename2);
+                    $setting->logo_white = $imagename2;
                 } else {
                     $imagename2 = "logo_white.png";
                 }
@@ -98,6 +105,7 @@ class SettingController extends Controller
                         mkdir('uploads/Setting', 0777, true);
                     }
                     $image3->move('uploads/Setting', $imagename3);
+                    $setting->logo_footer = $imagename3;
                 } else {
                     $imagename3 = "logo_footer.png";
                 }
@@ -111,6 +119,7 @@ class SettingController extends Controller
                         mkdir('uploads/Setting', 0777, true);
                     }
                     $image4->move('uploads/Setting', $imagename4);
+                    $setting->favicon = $imagename4;
                 } else {
                     $imagename4 = "favicon.png";
                 }
@@ -124,10 +133,6 @@ class SettingController extends Controller
 
             $setting->siteTitle = $request->siteTitle;
             $setting->SiteMoto = $request->SiteMoto;
-            $setting->logo_transparent = $imagename1;
-            $setting->logo_white = $imagename2;
-            $setting->logo_footer = $imagename3;
-            $setting->favicon = $imagename4;
             $setting->keywords = $request->keywords;
             $setting->sitedescription = $request->sitedescription;
             $setting->no_livers = $request->no_livers;

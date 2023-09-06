@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Contact;
 use App\Models\Log;
 use App\Models\Testimony;
+use App\Rules\ReCaptcha;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -12,6 +13,15 @@ use Carbon\Carbon;
 
 class ContactController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:contact_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:contact_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:contact_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:contact_delete', ['only' => ['destroy']]);
+    }
+    
+    
     public function index()
     {
         try {
@@ -38,6 +48,7 @@ class ContactController extends Controller
                 'name' => 'required',
                 'email' => 'required',
                 'message' => 'required',
+                'g-recaptcha-response' => ['required', new ReCaptcha]
             ]);
 
             $contact = new Contact();
@@ -115,9 +126,10 @@ class ContactController extends Controller
     }
     public function subscribe(Request $request)
     {
-        // try {
+        try {
             $this->validate($request, [
-                'email' => 'required'
+                'email' => 'required',
+                'g-recaptcha-response' => ['required', new ReCaptcha]
             ]);
 
             $contact = new Contact();
@@ -128,9 +140,9 @@ class ContactController extends Controller
             $contact->save();
             toast('Thank you for your subscription!', 'success');
             return redirect()->back();
-        // } catch (\Throwable $th) {
-        //     toast($th, 'error');
-        //     return redirect()->back()->with('infoMsg', $th->getMessage());
-        // }
+        } catch (\Throwable $th) {
+            toast($th, 'error');
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
     }
 }

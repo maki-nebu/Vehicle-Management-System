@@ -42,12 +42,12 @@
                 <article class="dcsColumn d-flex position-relative bg-white overflow-hidden mb-6">
                     <div class="alignHolder w-100 d-flex align-items-center">
                         <div class="align w-100 py-2 px-3 px-xl-6">
-                            <i class="icomoon-ico1 d-flex align-items-center icnWrap mb-4"><span class="sr-only">icon</span></i>
+                            <i class="{{$service->icon}} d-flex align-items-center icnWrap mb-4"><span class="sr-only">icon</span></i>
                             <h3 class="fwMedium">{{ $service->name }}</h3>
                             <div class="dcscCaptionWrap">
                                 <p>{{ Str::limit($service->description, 200) }}</p>
                                 <a href="{{ route('front.service.detail', $service->id) }}" class="readMoreLink fontAlter">Read More <i class="fas fa-arrow-right btnRmlIcn" aria-hidden="true"><span class="sr-only">icon</span></i></a>
-                                <i class="icomoon-ico1 icnWatermark position-absolute ml-1"><span class="sr-only">icon</span></i>
+                                <i class="{{$service->icon}} icnWatermark position-absolute ml-1"><span class="sr-only">icon</span></i>
                             </div>
                         </div>
                     </div>

@@ -12,6 +12,14 @@ use Illuminate\Support\Str;
 class DepartmentController extends Controller
 {
 
+    public function __construct()
+    {
+        $this->middleware('permission:sector_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:sector_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:sector_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:sector_delete', ['only' => ['destroy']]);
+    }
+
     public function index()
     {
         try {

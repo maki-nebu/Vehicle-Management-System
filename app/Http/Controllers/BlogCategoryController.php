@@ -14,7 +14,12 @@ class BlogCategoryController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
+        $this->middleware('permission:blogcategory_access', ['only' => ['index', 'show','index']]);
+        $this->middleware('permission:blogcategory_create', ['only' => ['create', 'store','index']]);
+        $this->middleware('permission:blogcategory_edit', ['only' => ['edit', 'update','index']]);
+        $this->middleware('permission:blogcategory_delete', ['only' => ['destroy']]);
     }
+
 
     public function index(Request $request)
     {

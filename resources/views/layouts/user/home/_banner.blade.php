@@ -27,7 +27,7 @@
                                 @else
                                 <p>{{ $banner->subtitle_en }}</p>
                                 @endif
-                                <a href="eventsList.html" class="btn btnTheme font-weight-bold btnMinSm text-capitalize position-relative border-0 p-0 mt-6" data-hover="Discover More">
+                                <a href="{{ route('front.aboutus') }}" class="btn btnTheme font-weight-bold btnMinSm text-capitalize position-relative border-0 p-0 mt-6" data-hover="Discover More">
                                     <span class="d-block btnText">Discover More</span>
                                 </a>
                             </div>

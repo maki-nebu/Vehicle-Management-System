@@ -20,6 +20,11 @@ class Department extends Model
         'icon',
         'vice_director_photo',
     ];
+    public function directorates()
+    {
+        return $this->hasMany(Directorate::class);
+    }
+
 
     public function getAcronymAttribute($name)
     {

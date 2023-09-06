@@ -2,30 +2,30 @@
     <div class="alignHolder d-flex align-items-center w-100 position-relative">
         <div class="align w-100 pt-9 pb-5">
             <div class="container">
-                <ul class="list-unstyled cfbFeatList d-flex flex-wrap mb-0 justify-content-center">
+                <ul class="list-unstyled cfbFeatList d-flex flex-wrap mb-0 justify-content-center text-white">
                     <li>
                         <span class="icnWrap d-flex align-items-center justify-content-center w-100 mb-4">
-                            <i class="fa-solid fa-people-arrows"></i> </span>
+                            <i class="fa-solid fa-people-arrows" style="color: white;"></i> </span>
                         <h3 class="fwSemiBold text-white textCount mb-3"><span class="dataCount">{{ $setting->no_livers }}</h3>
                         <h4 class="subtitle mb-0 font-weight-normal">Total People lived <br>in our city</h4>
                     </li>
                     <li>
                         <span class="icnWrap d-flex align-items-center justify-content-center w-100 mb-4">
-                            <i class="fa-brands fa-usps"></i>
+                            <i class="fa-brands fa-usps" style="color: white;"></i>
                         </span>
                         <h3 class="fwSemiBold text-white textCount mb-3"><span class="dataCount">{{ $setting->no_services }}</h3>
                         <h4 class="subtitle mb-0 font-weight-normal">Services <br>We provide</h4>
                     </li>
                     <li>
                         <span class="icnWrap d-flex align-items-center justify-content-center w-100 mb-4">
-                            <i class="fa-solid fa-hashtag"></i>
+                            <i class="fa-solid fa-hashtag" style="color: white;"></i>
                         </span>
                         <h3 class="fwSemiBold text-white textCount mb-3"><span class="dataCount">{{ $setting->no_social }}</h3>
                         <h4 class="subtitle mb-0 font-weight-normal">Reaches on<br>social media</h4>
                     </li>
                     <li>
                         <span class="icnWrap d-flex align-items-center justify-content-center w-100 mb-4">
-                            <i class="fa-solid fa-bars-progress"></i>
+                            <i class="fa-solid fa-bars-progress" style="color: white;"></i>
                         </span>
                         <h3 class="fwSemiBold text-white textCount mb-3"><span class="dataCount">{{ $setting->no_projects }}</h3>
                         <h4 class="subtitle mb-0 font-weight-normal">Total number of <br>Projects</h4>

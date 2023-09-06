@@ -20,6 +20,7 @@
                     </li> -->
                 </ul>
                 <div class="tab-content" id="loginTabContent">
+@include('layouts.msg')
                     <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
                         <form action="{{ route('login') }}" method="post">
                             @csrf

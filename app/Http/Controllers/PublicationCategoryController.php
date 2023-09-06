@@ -11,6 +11,14 @@ use Illuminate\Support\Str;
 
 class PublicationCategoryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:publicationcategory_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:publicationcategory_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:publicationcategory_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:publicationcategory_delete', ['only' => ['destroy']]);
+    }
+    
     public function index(Request $request)
     {
         try {

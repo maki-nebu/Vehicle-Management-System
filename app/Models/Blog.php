@@ -32,6 +32,6 @@ class Blog extends Model
     }
     public function comments()
     {
-        return $this->hasMany('App\Models\Blog', 'id');
+        return $this->hasMany('App\Models\Comment');
     }
 }

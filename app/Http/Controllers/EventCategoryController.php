@@ -14,8 +14,11 @@ class EventCategoryController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
+        $this->middleware('permission:eventcategory_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:eventcategory_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:eventcategory_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:eventcategory_delete', ['only' => ['destroy']]);
     }
-
 
     public function index(Request $request)
     {

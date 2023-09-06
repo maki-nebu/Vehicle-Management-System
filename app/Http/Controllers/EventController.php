@@ -13,6 +13,14 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class EventController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:event_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:event_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:event_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:event_delete', ['only' => ['destroy']]);
+    }
+    
     public function index()
     {
         try {

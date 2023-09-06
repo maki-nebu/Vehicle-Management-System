@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use JWTAuth;
+use Spatie\Permission\Models\Role;
 use Tymon\JWTAuth\Exceptions\JWTException;
 use Mail;
 use App\Mail\PasswordReset;
@@ -19,6 +20,14 @@ use Brick\PhoneNumber\PhoneNumberParseException;
 
 class UserController extends Controller
 {
+
+        public function __construct()
+    {
+        $this->middleware('permission:user_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:user_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:user_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:user_delete', ['only' => ['destroy']]);
+    }
 
     use SoftDeletes;
 
@@ -43,8 +52,9 @@ class UserController extends Controller
 
     public function create()
     {
+        $roles = Role::pluck('name');
         try {
-            return view('admin.user.create');
+            return view('admin.user.create', compact('roles'));
         } catch (\Throwable $th) {
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }
@@ -81,7 +91,7 @@ class UserController extends Controller
             $user->name = $request->name;
             $user->email = $request->email;
             $user->phone = $request->phone;
-            $user->role = $request->role;
+            $user->assignRole($request->input('role'));
             $user->password = Hash::make($request->password);
             $user->save();
 

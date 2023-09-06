@@ -12,6 +12,13 @@ use Illuminate\Support\Str;
 
 class DirectorateController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:directorate_access', ['only' => ['index']]);
+        $this->middleware('permission:directorate_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:directorate_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:directorate_delete', ['only' => ['destroy']]);
+    }
 
     public function index()
     {

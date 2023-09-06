@@ -35,7 +35,7 @@
                     <ul class="list-unstyled contactInfoList mb-6">
                         <li>
                             <i class="fas fa-map-marker-alt icn position-absolute"><span class="sr-only">icon</span></i>
-                            <strong class="text-lDark title">Address: </strong>{{ $setting->siteMoto }}
+                            <strong class="text-lDark title">Address: </strong>{{ $setting->SiteMoto }}
                         </li>
                         <li>
                             <i class="fas fa-phone-alt icn position-absolute"><span class="sr-only">icon</span></i>
@@ -102,6 +102,14 @@
                                 <div class="col-12 px-2">
                                     <div class="form-group">
                                         <textarea name="message" class="form-control w-100 d-block" required placeholder="Write your message&hellip;"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12 px-2">
+                                    <div class="form-group">
+                                        <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}"></div>
+                                        @if ($errors->has('g-recaptcha-response'))
+                                        <span class="text-danger">{{ $errors->first('g-recaptcha-response') }}</span>
+                                        @endif
                                     </div>
                                 </div>
                             </div>

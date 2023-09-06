@@ -11,6 +11,14 @@ use Illuminate\Support\Str;
 
 class HistoryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:history_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:history_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:history_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:history_delete', ['only' => ['destroy']]);
+    }
+    
     public function index()
     {
         try {

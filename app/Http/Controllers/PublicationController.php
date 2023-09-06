@@ -13,6 +13,14 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class PublicationController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:publication_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:publication_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:publication_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:publication_delete', ['only' => ['destroy']]);
+    }
+
     public function index()
     {
         try {

@@ -4,8 +4,8 @@
             <div class="col-12 col-xl-4 pt-xl-2">
                 <header class="erHeadingHead mb-7 mb-lg-11 mb-xl-0">
                     <h2 class="text-white">Explore <br>Services &amp; Resource</h2>
-                    <p>We are providing these services</p>
-                    <a href="{{ route('front.services') }}" class="btn btn-outline-secondary bdrWidthAlter text-capitalize position-relative border-0 p-0 mt-5 btnXsMinWidth" data-hover="More News">
+                    <p class="text-white">We are providing these services</p>
+                    <a href="{{ route('front.services') }}" class="btn btn-outline-success bdrWidthAlter text-capitalize position-relative border-0 p-0 mt-5 btnXsMinWidth" data-hover="More News">
                         <span class="d-block btnText">More Services</span>
                     </a>
                 </header>

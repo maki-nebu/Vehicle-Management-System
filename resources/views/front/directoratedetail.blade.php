@@ -14,7 +14,7 @@
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
                         <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('front.departments') }}">Directorates</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.directorates') }}">Directorates</a></li>
                         <li class="breadcrumb-item active" aria-current="page">{{ Str::limit($directorate->name, 30) }}</li>
                     </ol>
                 </nav>
@@ -31,7 +31,6 @@
                         <h2 class="fwSemiBold h2vii">{{ $directorate->name }}</h2>
                         <h3 class="mb-4">Directorate Director</h3>
                         <h3 class="mb-4">{{ $directorate->director_name }}</h3>
-
                     </header>
                     <div class="overflow-hidden mb-3 mb-lg-7">
                         <div class="dscInnerSliderWrap float-sm-right mb-7 mb-sm-0 mt-sm-2 ml-auto mr-auto mr-sm-0 ml-sm-12">

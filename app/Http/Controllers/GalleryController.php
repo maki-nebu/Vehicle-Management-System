@@ -13,6 +13,14 @@ use Illuminate\Support\Str;
 
 class GalleryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:gallery_access', ['only' => ['index']]);
+        $this->middleware('permission:gallery_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:gallery_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:gallery_delete', ['only' => ['destroy']]);
+    }
+    
     public function index()
     {
         try {

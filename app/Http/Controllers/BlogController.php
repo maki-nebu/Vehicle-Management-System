@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use App\Models\BlogCategory;
+use App\Models\Comment;
 use Carbon\Carbon;
 use App\Models\Log;
 use Illuminate\Support\Str;
@@ -12,6 +13,14 @@ use Illuminate\Support\Facades\Auth;
 
 class BlogController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:blog_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:blog_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:blog_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:blog_delete', ['only' => ['destroy', 'delete', 'permanent', 'restore']]);
+    }
+
     public function index()
     {
         try {
@@ -81,6 +90,30 @@ class BlogController extends Controller
             $blogcategories = BlogCategory::where('status', 1)->latest()->get();
             $blog = Blog::find($id);
             return view('admin.blog.edit', compact('blog', 'blogcategories'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function comments($id)
+    {
+        try {
+            $blog = Blog::find($id);
+            return view('admin.blog.comments', compact('blog'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function statusComment($id)
+    {
+        try {
+            $item = Comment::findOrFail($id);
+            $item->status = !$item->status;
+            $item->save();
+            $log = new Log();
+            $log->action = "A Comment activated / deactivated";
+            $log->user_id = Auth::user()->id;
+            $log->save();
+            return redirect()->back()->with('successMsg', 'Comment Activated / Deactivated!');
         } catch (\Throwable $th) {
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }

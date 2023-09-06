@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title','Add New Blog ')
+@section('title','Edit Blog ')
 @section('css')
 <link href="/Smart/Admin/assets/plugins/bootstrap-select/css/bootstrap-select.css" rel="stylesheet" />
 <style>
@@ -20,7 +20,7 @@
         <div class="block-header">
             <div class="row">
                 <div class="col-lg-7 col-md-6 col-sm-12">
-                    <h2>Add New Log</h2>
+                    <h2>Edit Blog</h2>
                 </div>
                 <div class="col-lg-5 col-md-6 col-sm-12">
                     <button class="btn btn-primary btn-icon float-right right_icon_toggle_btn" type="button">

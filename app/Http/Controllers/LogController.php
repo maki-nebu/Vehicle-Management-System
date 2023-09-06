@@ -8,6 +8,15 @@ use Illuminate\Http\Request;
 
 class LogController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('permission:log_access', ['only' => ['index']]);
+        $this->middleware('permission:log_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:log_show', ['only' => ['show']]);
+        $this->middleware('permission:log_delete', ['only' => ['destroy']]);
+    }
+
     public function index()
     {
         try {

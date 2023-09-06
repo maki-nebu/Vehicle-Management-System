@@ -61,12 +61,21 @@
 
                     {!! $blog->description !!}
 
+                    <hr>
                     @if(!is_null($blog->comments))
-                    @forelse($blog->comments as $comment)
-                    <ul >
-                        <li>{{ $comment->content }}
-                        </li>
-                    </ul>
+                    <h3>Comments</h3>
+                    @forelse($comments as $comment)
+                    <div class="col-md-12 d-flex px-md-2">
+                        <!-- cDonCol -->
+                        <div class="cDonCol rounded d-flex align-items-center w-100 py-4 px-5">
+                            <span class="cDonImgWrap rounded-circle position-relative overflow-hidden d-flex justify-content-center align-items-center mr-3">{{$comment->name[0]}}</span>
+                            <div class="cDonarInfoWrap">
+                                <strong class="cDonarName fwNormal d-block">{{ $comment->name }}</strong>
+                                
+                                <p>{{ $comment->content }}</p>
+                            </div>
+                        </div>
+                    </div>
                     @empty
                     <p>Nothing was found</p>
                     @endforelse

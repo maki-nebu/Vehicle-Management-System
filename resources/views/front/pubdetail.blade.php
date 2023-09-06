@@ -41,6 +41,13 @@
                             </div>
                         </div>
                         <p>{!! $publication->description !!}</p>
+                        @if(isset($app->cv))
+                        <a src="{{ asset('uploads/Publication/'.$publication->file) }}" download class="btn btnTheme btn-sm font-weight-bold text-capitalize position-relative border-0 p-0" data-hover="Download the file">
+                            <span class="d-block btnText">Download the file</span>
+                        </a>
+                        @else
+                        <p>No Downloadable File.</p>
+                        @endif
                     </div>
                 </div>
             </div>

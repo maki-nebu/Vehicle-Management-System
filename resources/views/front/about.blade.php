@@ -132,6 +132,54 @@
         </div>
     </div>
 </article>
+<article class="aboutWelcomeBlock pt-7 pb-7 pt-md-10 pb-md-10 pt-lg-16 pb-lg-16 pt-xl-22 pb-xl-22">
+
+    <header class="watermarkHeadingHead text-center position-relative mb-7 mb-lg-10">
+        <h3 class="h3 h3vvii mb-0">Structure Of Bureau </h3>
+    </header>
+    <div class="row justify-content-center">
+        <!-- Center the tree -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <!-- Your other HTML code -->
+                    <div class="tree table-responsive" style="justify-content: center;">
+                        <ul>
+                            <li>
+                                <div class="bureau-name">
+                                    <a>
+                                        <img src="{{ asset('uploads/Head/'.$head->photo) }}" alt="">
+                                        <p>{{ $head->full_name }}</p>
+                                        <p>Head of Office</p>
+                                    </a>
+                                </div>
+                                <ul>
+                                    @foreach ($departments as $department)
+                                    <li>
+                                        <a href="{{ route('front.department.detail', $department->slug) }}"><img src="{{ asset('uploads/Department/'.$department->director_photo) }}"><br><span>{{ \Illuminate\Support\Str::limit($department->department_name, 20) }}</span></a>
+                                        <ul>
+                                            @foreach ($department->directorates as $directorate)
+                                            <li>
+                                                <a href="{{ route('front.directorate.detail', $directorate->slug) }}"><img src="{{ asset('uploads/Directorate/'.$directorate->director_photo) }}"><br><span>{{ \Illuminate\Support\Str::limit($directorate->name, 15) }}</span></a>
+                                            </li>
+                                            @endforeach
+                                        </ul>
+                                    </li>
+                                    @endforeach
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Your other HTML code -->
+                </div>
+            </div>
+            <!-- end card body-->
+        </div>
+        <!-- end card -->
+    </div>
+
+</article>
+
 @include('layouts.user.home._counter')
 
 <article class="aboutWelcomeBlock pt-7 pb-7 pt-md-10 pb-md-10 pt-lg-16 pb-lg-16 pt-xl-22 pb-xl-22">

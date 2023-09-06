@@ -11,6 +11,14 @@ use Illuminate\Support\Str;
 
 class TestimonyController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:testimony_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:testimony_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:testimony_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:testimony_delete', ['only' => ['destroy']]);
+    }
+
     public function index()
     {
         try {

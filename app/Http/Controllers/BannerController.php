@@ -12,6 +12,15 @@ use Illuminate\Support\Str;
 
 class BannerController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:banner_access', ['only' => ['index']]);
+        $this->middleware('permission:banner_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:banner_edit', ['only' => ['edit', 'bannerupdate','index']]);
+        $this->middleware('permission:banner_delete', ['only' => ['delete']]);
+    }
+    
+
     public function index()
     {
         try {

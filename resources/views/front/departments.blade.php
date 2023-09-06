@@ -1,5 +1,5 @@
 @extends('layouts.user')
-@section('title', $setting->siteTitle .' | Departments')
+@section('title', $setting->siteTitle .' | Sectors')
 @section('description', $setting->sitedescription)
 @section('view', $setting->sitedescription)
 @section('author', $setting->siteTitle)
@@ -20,11 +20,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Departments</h1>
+                <h1 class="text-white mb-2">Sectors</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
                         <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Departments</li>
+                        <li class="breadcrumb-item active" aria-current="page">Sectors</li>
                     </ol>
                 </nav>
             </div>
@@ -34,7 +34,7 @@
 <section class="exploreDepartmentsBlock pt-8 pb-4 pt-md-10 pb-md-7 pb-lg-10 pt-lg-14 pt-xl-20">
     <div class="container">
         <header class="headingHead text-center mb-8 mb-lg-13">
-            <h2 class="mb-2">Explore Our <br>Departments</h2>
+            <h2 class="mb-2">Explore Our <br>Sectors</h2>
             <p>We are offering the following information's about us that what we actually.</p>
         </header>
         <div class="row justify-content-center">

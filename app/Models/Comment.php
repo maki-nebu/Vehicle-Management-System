@@ -12,11 +12,12 @@ class Comment extends Model
         'name',
         'email',
         'content',
-        'blog_id'
+        'blog_id',
+        'status'
     ];
 
     public function blog()
     {
-        return $this->belongsTo(Blog::class, 'blog_id');
+        return $this->belongsTo(Blog::class,);
     }
 }

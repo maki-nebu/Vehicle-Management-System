@@ -11,6 +11,14 @@ use Illuminate\Support\Str;
 
 class GalleryCategoryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:gallerycategory_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:gallerycategory_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:gallerycategory_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:gallerycategory_delete', ['only' => ['destroy', 'permanent', 'delete']]);
+    }
+    
     public function index(Request $request)
     {
         try {

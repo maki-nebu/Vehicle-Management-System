@@ -1,17 +1,13 @@
 <?php
 
-use App\Models\Property;
-use GuzzleHttp\Middleware;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\LogController;
-use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\AgentController;
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\BannerController;
-use App\Http\Controllers\LawyerController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\GalleryController;
@@ -21,47 +17,21 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\UserHomeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TestimonyController;
-use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\BlogCategoryController;
 use App\Http\Controllers\BlogController;
-use App\Http\Controllers\BoatController;
-use App\Http\Controllers\BoatPayementController;
-use App\Http\Controllers\BoatstripePayementController;
-use App\Http\Controllers\BoatTypeController;
 use App\Http\Controllers\ImportExportController;
-use App\Http\Controllers\PostCategoryController;
-use App\Http\Controllers\LawyerServiceController;
 use App\Http\Controllers\UserDashboardController;
-use App\Http\Controllers\BookedPropertyController;
-use App\Http\Controllers\BrandController;
-use App\Http\Controllers\CarCategoryController;
-use App\Http\Controllers\CarController;
 use App\Http\Controllers\GalleryCategoryController;
-use App\Http\Controllers\LawyerDashBoardController;
-use App\Http\Controllers\PropertyCategoryController;
-use App\Http\Controllers\CityController;
 use App\Http\Controllers\DepartmentController;
-use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\DirectorateController;
 use App\Http\Controllers\EventCategoryController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HistoryController;
-use App\Http\Controllers\JetController;
-use App\Http\Controllers\JetPayementController;
-use App\Http\Controllers\JetTypeController;
-use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\ProfessionalDashboardController;
-use App\Http\Controllers\ProfessionalServiceController;
 use App\Http\Controllers\PublicationCategoryController;
 use App\Http\Controllers\PublicationController;
-use App\Http\Controllers\RVBookingController;
-use App\Http\Controllers\RVController;
-use App\Http\Controllers\RvPayementController;
-use App\Http\Controllers\RvTypeController;
-use App\Http\Controllers\ServiceProviderController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\TeamController;
-use App\Http\Controllers\VillagenameController;
-use App\Models\Department;
+use App\Http\Controllers\VacancyController;
 
 Route::get('/phone-privacypolicy', function () {
     return view('user.phoneprivacy');
@@ -110,20 +80,26 @@ Route::group(['middleware' => 'lang'], function () {
     Route::get('/directorates/{slug}', [UserHomeController::class, 'directorateDetail'])->name('front.directorate.detail');
     Route::get('/directorates/services/detail/{slug}', [UserHomeController::class, 'serviceDetail'])->name('front.service.detail');
 
+    Route::get('/vacancies', [UserHomeController::class, 'vacancies'])->name('front.vacancies');
+    Route::get('/vacancies/{slug}', [UserHomeController::class, 'vacancyDetail'])->name('front.vacancy.detail');
+    Route::get('/vacancy/application/apply/{slug}', [UserHomeController::class, 'getApply'])->name('front.apply.get');
+    Route::post('/vacancy/application/save{slug}', [UserHomeController::class, 'apply'])->name('front.apply');
+
     Route::get('/services', [UserHomeController::class, 'services'])->name('front.services');
 
     Route::get('/departments', [UserHomeController::class, 'departments'])->name('front.departments');
     Route::get('/departments/{slug}', [UserHomeController::class, 'departmentDetail'])->name('front.department.detail');
-
+    
     Route::post('/subscribe/new/save', [ContactController::class, 'subscribe'])->name('contact.subscribe');
-
+    
+    Route::get('/privacy-policy', [UserHomeController::class, 'privacy'])->name('front.privacy');
 
     //user middleware
 
 
 
 
-    Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'checkrole:admin']], function () {
+    Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
         //dashboard
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
 
@@ -248,7 +224,7 @@ Route::group(['middleware' => 'lang'], function () {
         Route::get('/services/trashed', [ServiceController::class, 'onlyTrashed'])->name('admin.trashedService');
         Route::patch('/services/trashed/restore/{id}', [ServiceController::class, 'restore'])->name('admin.restoreService');
         Route::delete('/services/trashed/delete/{id}', [ServiceController::class, 'permanent'])->name('admin.deleteServicePermanent');
-        
+
         // Histories
         Route::get('/histories', [HistoryController::class, 'index'])->name('admin.histories');
         Route::get('/histories/new', [HistoryController::class, 'create'])->name('admin.history.create');
@@ -259,6 +235,8 @@ Route::group(['middleware' => 'lang'], function () {
         Route::get('/histories/trashed', [HistoryController::class, 'onlyTrashed'])->name('admin.trashedHistory');
         Route::patch('/histories/trashed/restore/{id}', [HistoryController::class, 'restore'])->name('admin.restoreHistory');
         Route::delete('/histories/trashed/delete/{id}', [HistoryController::class, 'permanent'])->name('admin.deleteHistoryPermanent');
+        // roles
+        Route::resource('roles', RoleController::class);
 
 
         // Galleries
@@ -333,6 +311,8 @@ Route::group(['middleware' => 'lang'], function () {
 
         // post
         Route::get('/blog', [BlogController::class, 'index'])->name('admin.blogs');
+        Route::get('/blog/comments/{id}', [BlogController::class, 'comments'])->name('admin.blog.comments');
+        Route::post('/blog/comments/{id}', [BlogController::class, 'statusComment'])->name('admin.statusComment');
         Route::get('/blog/new', [BlogController::class, 'create'])->name('admin.blog.create');
         Route::post('/blog/new/save', [BlogController::class, 'store'])->name('admin.createBlog');
         Route::get('/blog/edit/{id}', [BlogController::class, 'edit'])->name('admin.editBlog');
@@ -391,5 +371,30 @@ Route::group(['middleware' => 'lang'], function () {
         Route::post('/users/makeadmin/{id}', [UserController::class, 'admin'])->name('user.adminate');
         Route::delete('/users/delete/{id}', [UserController::class, 'destroy'])->name('admin.deleteUser');
         Route::get('/users/trashed', [UserController::class, 'onlyTrashed'])->name('admin.trashedUsers');
+
+        //applications
+        Route::get('/applications', [ApplicationController::class, 'index'])->name('admin.applications');
+        Route::get('/applications/new', [ApplicationController::class, 'create'])->name('admin.application.create');
+        Route::post('/applications/new/save', [ApplicationController::class, 'store'])->name('admin.createApplication');
+        Route::get('/applications/edit/{id}', [ApplicationController::class, 'edit'])->name('admin.editApplication');
+        Route::get('/applications/show/{id}', [ApplicationController::class, 'show'])->name('admin.showApplication');
+        Route::post('/applications/edit/{id}', [ApplicationController::class, 'update'])->name('admin.updateApplication');
+        Route::delete('/applications/delete/{id}', [ApplicationController::class, 'delete'])->name('admin.deleteApplication');
+        Route::get('/applications/trashed', [ApplicationController::class, 'onlyTrashed'])->name('admin.trashedApplication');
+        Route::patch('/applications/trashed/restore/{id}', [ApplicationController::class, 'restore'])->name('admin.restoreApplication');
+        Route::delete('/applications/trashed/delete/{id}', [ApplicationController::class, 'permanent'])->name('admin.deleteApplicationPermanent');
+
+        //vacancy
+        Route::get('/vacancies', [VacancyController::class, 'index'])->name('admin.vacancies');
+        Route::get('/vacancies/new', [VacancyController::class, 'create'])->name('admin.vacancy.create');
+        Route::get('/vacancies/applications/{id}', [VacancyController::class, 'applications'])->name('admin.applications');
+        Route::post('/vacancies/new/save', [VacancyController::class, 'store'])->name('admin.createVacancy');
+        Route::get('/vacancies/edit/{id}', [VacancyController::class, 'edit'])->name('admin.editVacancy');
+        Route::post('/vacancies/edit/{id}', [VacancyController::class, 'update'])->name('admin.updateVacancy');
+        Route::post('/vacancies/status/{id}', [VacancyController::class, 'status'])->name('admin.statusVacancy');
+        Route::delete('/vacancies/delete/{id}', [VacancyController::class, 'delete'])->name('admin.deleteVacancy');
+        Route::get('/vacancies/trashed', [VacancyController::class, 'onlyTrashed'])->name('admin.trashedVacancy');
+        Route::patch('/vacancies/trashed/restore/{id}', [VacancyController::class, 'restore'])->name('admin.restoreVacancy');
+        Route::delete('/vacancies/trashed/delete/{id}', [VacancyController::class, 'permanent'])->name('admin.deleteVacancyPermanent');
     });
 });

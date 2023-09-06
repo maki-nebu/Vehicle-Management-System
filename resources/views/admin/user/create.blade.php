@@ -38,16 +38,17 @@
                                 <div class="form-group form-float">
                                     <input type="password" class="form-control" placeholder="Password" name="password" required>
                                 </div>
-                                <div class="row clearfix">
+                                <div class="form-group form-float">
                                     <div class="col-md-6">
                                         <label>Role</label>
                                         <select name="role" required class="form-control">
-                                            <option value="admin">Admin</option>
-                                            <option value="user">User</option>
-
+                                            @foreach($roles as $role)
+                                            <option value="{{ $role }}">{{ $role }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
+
 
 
                                 <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>

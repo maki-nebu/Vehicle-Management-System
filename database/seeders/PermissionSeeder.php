@@ -16,12 +16,11 @@ class PermissionSeeder extends Seeder
     public function run(): void
     {
         $permissions = [
-            'user_management_access',
-            'permission_create',
-            'permission_edit',
-            'permission_show',
-            'permission_delete',
-            'permission_access',
+            'gallerycategory_access',
+            'gallerycategory_create',
+            'gallerycategory_show',
+            'gallerycategory_edit',
+            'gallerycategory_delete',
             'role_create',
             'role_edit',
             'role_show',
@@ -96,7 +95,6 @@ class PermissionSeeder extends Seeder
             'log_access',
             'log_create',
             'log_show',
-            'log_edit',
             'log_delete',
             'partner_access',
             'partner_create',
@@ -128,23 +126,34 @@ class PermissionSeeder extends Seeder
             'user_show',
             'user_edit',
             'user_delete'
+
         ];
 
-        foreach ($permissions as $permission)   {
-            Permission::create([
-                'name' => $permission
-            ]);
+        foreach ($permissions as $permission) {
+            // Check if the permission already exists for the 'web' guard
+            if (!Permission::where('name', $permission)->where('guard_name', 'web')->exists()) {
+                Permission::create([
+                    'name' => $permission,
+                    'guard_name' => 'web',
+                ]);
+            }
         }
 
         // gets all permissions via Gate::before rule; see AuthServiceProvider
-        Role::create(['name' => 'Super Admin']);
+        Role::firstOrCreate(['name' => 'Super Admin']);
 
-        $user = Role::create(['name' => 'User']);
+        $user = Role::firstOrCreate(['name' => 'User']);
 
-
-        foreach ($permissions as $permission)   {
-            $user->givePermissionTo($permission);
+        foreach ($permissions as $permission) {
+            // Check if the permission already exists for the 'web' guard before giving it to the role
+            if (Permission::where('name', $permission)->where('guard_name', 'web')->exists()) {
+                $user->givePermissionTo($permission);
+            }
         }
+          // Create the Super Admin role if it doesn't exist
+          $superAdminRole = Role::firstOrCreate(['name' => 'Super Admin']);
 
+          // Assign all permissions to the Super Admin role
+          $superAdminRole->syncPermissions($permissions);
     }
 }

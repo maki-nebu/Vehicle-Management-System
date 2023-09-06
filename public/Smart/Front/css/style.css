@@ -4085,7 +4085,7 @@ a.ui-button:active,
 
 .btnCustomLightOutline:before {
 	border-color: #e0e0e0;
-	color: #06163a;
+	color: #0c645b;
 	background-color: #e0e0e0;
 }
 
@@ -4198,8 +4198,8 @@ a.ui-button:active,
 
 .btn-dark:before {
 	background-color: #fff;
-	border-color: #06163a;
-	color: #06163a;
+	border-color: #0c645b;
+	color: #0c645b;
 }
 
 .btn-dark.btnSwitchDark {
@@ -4209,8 +4209,8 @@ a.ui-button:active,
 }
 
 .btn-dark.btnSwitchDark:before {
-	background-color: #06163a;
-	border-color: #06163a;
+	background-color: #0c645b;
+	border-color: #0c645b;
 	color: #fff;
 }
 
@@ -4536,7 +4536,7 @@ input[type=number] {
 .hdTopBariii .hdScheduleList a:hover,
 .hdTopBariii
     .hdAlterLinksList a:hover {
-	color: #06163a;
+	color: #0c645b;
 }
 
 .hdTopBariii .hdScheduleList .icn,
@@ -4575,7 +4575,7 @@ input[type=number] {
 }
 
 .hdAlterLinksList.hdAlterLinksListii a:hover {
-	color: #06163a;
+	color: #0c645b;
 }
 
 .hdAlterLinksList li + li {
@@ -5575,7 +5575,7 @@ input[type=number] {
 
 .exploreResourceBlock:before {
 	z-index: -1;
-	background-color: #06163a;
+	background-color: #0c645b;
 }
 
 /* ---------------------------------------------------------
@@ -6159,7 +6159,7 @@ input[type=number] {
 }
 
 .hdSocialNetworks a:hover {
-	background-color: #06163a;
+	background-color: #0c645b;
 }
 
 /* ---------------------------------------------------------
@@ -10253,7 +10253,7 @@ input[type=number] {
 
 .ftAreaWrapvii {
 	color: #7b859d;
-	background-color: #06163a;
+	background-color: #0c645b;
 }
 
 .ftAreaWrapvii .ftConnectAside {

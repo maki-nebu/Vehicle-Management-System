@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->longText('content')->nullable();
             $table->unsignedBigInteger('blog_id')->nullable();
+            $table->boolean('status')->default(0);
             $table->timestamps();
         });
     }

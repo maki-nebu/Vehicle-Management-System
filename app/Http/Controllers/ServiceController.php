@@ -15,6 +15,14 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class ServiceController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:service_access', ['only' => ['index', 'show']]);
+        $this->middleware('permission:service_create', ['only' => ['create', 'store']]);
+        $this->middleware('permission:service_edit', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:service_delete', ['only' => ['destroy', 'delete', 'permanent']]);
+    }
+
     public function index()
     {
         try {
