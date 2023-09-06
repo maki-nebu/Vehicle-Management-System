@@ -71,13 +71,13 @@
                                     <li>
                                         <a href="tel:{{ $setting->phone }}">
                                             <i class="fa-solid fa-phone-volume fa-shake"></i>
-                                            Call on: {{ $setting->phone }}
+                                            {{ __('message.call_on') }}: {{ $setting->phone }}
                                         </a>
                                     </li>
                                     <li>
                                         <a href="tel:{{ $setting->phone }}">
                                             <i class="fa-solid fa-envelope-open-text fa-beat-fade"></i>
-                                            Email at: {{ $setting->emailInfo }}
+                                            {{ __('message.email_at') }}: {{ $setting->emailInfo }}
                                         </a>
                                     </li>
 
@@ -86,10 +86,10 @@
                             <div class="col-4">
                                 <ul class="list-unstyled hdAlterLinksList d-flex justify-content-end flex-wrap mb-0">
                                     <li>
-                                        <a href="{{ route('front.vacancies') }}">Vacancies</a>
+                                        <a href="{{ route('front.vacancies') }}">{{ __('message.vacancies') }}</a>
                                     </li>
                                     <li>
-                                        <a href="https://www.eservices.gov.et/" target="_blank">Complaints</a>
+                                        <a href="https://www.eservices.gov.et/" target="_blank">{{ __('message.complaints') }}</a>
                                     </li>
                                 </ul>
                             </div>
@@ -111,32 +111,32 @@
                                             <a class="nav-link dropdown-toggle" href="/">{{ __('message.home') }}</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.departments') }}">Sectors</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.departments') }}">{{ __('message.sectors') }}</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.directorates') }}">Directorates</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.directorates') }}">{{ __('message.directorates') }}</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.services') }}">Services</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.services') }}">{{ __('message.services') }}</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.events') }}">Events</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.events') }}">{{ __('message.events') }}</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.blogs') }}">News</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.blogs') }}">{{ __('message.news') }}</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.contactus') }}">Contact Us</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.contactus') }}">{{ __('message.contact') }}</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle" href="{{ route('front.aboutus') }}">About Us</a>
+                                            <a class="nav-link dropdown-toggle" href="{{ route('front.aboutus') }}">{{ __('message.about') }}</a>
                                         </li>
                                         <li class="nav-item dropdown ddohOpener">
-                                            <a class="nav-link dropdown-toggle dropIcn" href="javascript:void(0);" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">More</a>
+                                            <a class="nav-link dropdown-toggle dropIcn" href="javascript:void(0);" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ __('message.more') }}</a>
                                             <div class="dropdown-menu hdMainDropdown desktopDropOnHover">
                                                 <ul class="list-unstyled mb-0 hdDropdownList">
-                                                    <li><a class="dropdown-item" href="{{ route('front.faqs') }}">FAQs</a></li>
-                                                    <li><a class="dropdown-item" href="{{ route('front.gallery') }}">Gallery</a></li>
+                                                    <li><a class="dropdown-item" href="{{ route('front.faqs') }}">{{ __('message.faq') }}</a></li>
+                                                    <li><a class="dropdown-item" href="{{ route('front.gallery') }}">{{ __('message.gallery') }}</a></li>
                                                 </ul>
                                             </div>
                                         </li>
@@ -145,11 +145,11 @@
                             </div>
                             <div class="hdRighterWrap d-flex align-items-center justify-content-end">
                                 <div class="dropdown hdLangDropdown ddohOpener d-none d-lg-block">
-                                    <a class="d-inline-block align-top dropdown-toggle dropIcn" href="javascript:void(0);" role="button" id="hdLanguagedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Eng</a>
+                                    <a class="d-inline-block align-top dropdown-toggle dropIcn" href="javascript:void(0);" role="button" id="hdLanguagedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ __('message.lang') }}</a>
                                     <div class="dropdown-menu dropdown-menu-right rounded-lg overflow-hidden desktopDropOnHover p-0" aria-labelledby="hdLanguagedropdown">
-                                        <a class="dropdown-item text-center" href="{{ url('/localization/en') }}">Eng</a>
-                                        <a class="dropdown-item text-center" href="{{ url('/localization/am') }}">Amh</a>
-                                        <a class="dropdown-item text-center" href="{{ url('/localization/or') }}">Oro</a>
+                                        <a class="dropdown-item text-center" href="{{ url('/localization/en') }}">{{ __('message.eng') }}</a>
+                                        <a class="dropdown-item text-center" href="{{ url('/localization/am') }}">{{ __('message.am') }}</a>
+                                        <a class="dropdown-item text-center" href="{{ url('/localization/or') }}">{{ __('message.or') }}</a>
                                     </div>
                                 </div>
 
@@ -176,48 +176,48 @@
                             <nav class="ftcaNav mb-4 mb-lg-0">
                                 <ul class="list-unstyled d-flex flex-wrap mb-0 justify-content-center justify-content-lg-start text-white">
                                     <li>
-                                        <a href="{{ route('front.blogs') }}">About Us</a>
+                                        <a href="{{ route('front.blogs') }}">{{ __('message.news') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.departments') }}">Directorates</a>
+                                        <a href="{{ route('front.departments') }}">{{ __('message.sectors') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.events') }}">Events</a>
+                                        <a href="{{ route('front.events') }}">{{ __('message.events') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.blogs') }}">News</a>
+                                        <a href="{{ route('front.publications') }}">{{ __('message.publications') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.contactus') }}">Contact</a>
+                                        <a href="{{ route('front.contactus') }}">{{ __('message.contact') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.gallery') }}">Galleries</a>
+                                        <a href="{{ route('front.gallery') }}">{{ __('message.gallery') }}</a>
                                     </li>
                                 </ul>
                             </nav>
                         </div>
                         <div class="col-12 col-lg-5">
                             <div class="ctConnectWrap d-sm-flex justify-content-sm-center justify-content-lg-end align-items-sm-center text-white">
-                                <strong class="title flex-shrink-0 mb-1 font-weight-normal mr-sm-3 d-block">Connect With Us</strong>
+                                <strong class="title flex-shrink-0 mb-1 font-weight-normal mr-sm-3 d-block">{{ __('message.connect') }}</strong>
                                 <ul class="list-unstyled socialNetworks ftSocialNetworks d-flex flex-wrap justify-content-center justify-content-sm-end mb-0">
                                     <li>
                                         <a href="{{ $setting->facebook }}" target="_blank">
-                                            <i class="fab fa-facebook-square"><span class="sr-only">facebook</span></i>
+                                            <i class="fab fa-facebook-square"><span class="sr-only">{{ __('message.facebook') }}</span></i>
                                         </a>
                                     </li>
                                     <li>
                                         <a href="{{ $setting->twitter }}" target="_blank">
-                                            <i class="fab fa-twitter"><span class="sr-only">twitter</span></i>
+                                            <i class="fab fa-twitter"><span class="sr-only">{{ __('message.twitter') }}</span></i>
                                         </a>
                                     </li>
                                     <li>
                                         <a href="{{ $setting->instagram }}" target="_blank">
-                                            <i class="fab fa-instagram"><span class="sr-only">instagram</span></i>
+                                            <i class="fab fa-instagram"><span class="sr-only">{{ __('message.instagram') }}</span></i>
                                         </a>
                                     </li>
                                     <li>
                                         <a href="{{ $setting->youtube }}" target="_blank">
-                                            <i class="fab fa-youtube"><span class="sr-only">youtube</span></i>
+                                            <i class="fab fa-youtube"><span class="sr-only">{{ __('message.youtube') }}</span></i>
                                         </a>
                                     </li>
                                 </ul>
@@ -251,12 +251,12 @@
                                 <ul class="list-unstyled ftpScheduleList mb-0">
                                     <li>
                                         <i class="fas fa-phone-alt icn mr-1 mr-sm-0"><span class="sr-only">icon</span></i>
-                                        <strong class="title font-weight-normal text-white">Phone:</strong>
+                                        <strong class="title font-weight-normal text-white">{{ __('message.phone') }}:</strong>
                                         <a href="tel:{{ $setting->phone }}">{{ $setting->phone }}</a>
                                     </li>
                                     <li>
                                         <i class="fas fa-envelope icn mr-1 mr-sm-0"><span class="sr-only">icon</span></i>
-                                        <strong class="title font-weight-normal text-white">Email:</strong>
+                                        <strong class="title font-weight-normal text-white">{{ __('message.email') }}:</strong>
                                         <a href="mailto:{{$setting->emailInfo}}">{{$setting->emailInfo}}</a>
                                     </li>
                                 </ul>
@@ -266,7 +266,7 @@
                         $directorates = App\Models\Directorate::latest()->take(5)->get();
                         @endphp
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3 col-xlwd-2 mb-6">
-                            <h3 class="ftHeading text-white mb-4">Directorates</h3>
+                            <h3 class="ftHeading text-white mb-4">{{ __('message.directorates') }}</h3>
                             <ul class="list-unstyled ftsrLinksList mb-0">
                                 @foreach($directorates as $directorate)
                                 <li>
@@ -277,46 +277,49 @@
                         </div>
                         <div class="col-12 col-sm-4 col-md-3 col-xl-2 col-xlwd-3 mb-6">
                             <div class="pl-xlwd-11">
-                                <h3 class="ftHeading text-white mb-4">Useful Links</h3>
+                                <h3 class="ftHeading text-white mb-4">{{ __('message.useful') }}</h3>
                                 <ul class="list-unstyled ftsrLinksList mb-0">
                                     <li>
-                                        <a href="{{ route('front.blogs') }}">Our Blog</a>
+                                        <a href="{{ route('front.blogs') }}">{{ __('message.our_blogs') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.contactus') }}">Gallery</a>
+                                        <a href="{{ route('front.contactus') }}">{{ __('message.gallery') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.aboutus') }}">Our History</a>
+                                        <a href="{{ route('front.aboutus') }}">{{ __('message.our_history') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.events') }}">Events</a>
+                                        <a href="{{ route('front.events') }}">{{ __('message.events') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.departments') }}">Directorates</a>
+                                        <a href="{{ route('front.departments') }}">{{ __('message.sectors') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.faqs') }}">FAQs</a>
+                                        <a href="{{ route('front.directorates') }}">{{ __('message.directorates') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.publications') }}">Publications</a>
+                                        <a href="{{ route('front.faqs') }}">{{ __('message.faq') }}</a>
                                     </li>
                                     <li>
-                                        <a href="{{ route('front.privacy') }}">Privacy Policy</a>
+                                        <a href="{{ route('front.publications') }}">{{ __('message.publications') }}</a>
+                                    </li>
+                                    <li>
+                                        <a href="{{ route('front.privacy') }}">{{ __('message.privacy') }}</a>
                                     </li>
                                 </ul>
                             </div>
                         </div>
                         <div class="col-12 col-sm-8 col-md-12 col-xl-4 mb-6">
                             <div class="ml-xl-n1 ml-xlwd-n7">
-                                <h3 class="ftHeading text-white mb-5">News &amp; Updates</h3>
+                                <h3 class="ftHeading text-white mb-5">{{ __('message.news_and_update') }}</h3>
                                 <form action="{{ route('contact.subscribe') }}" method="post" class="ftSubscribeForm">
                                     @csrf
-                                    <label class="d-block mb-7">The latest news, articles, and resources, sent straight to your inbox every month.</label>
+                                    <label class="d-block mb-7">{{ __('message.news_and_update_desc') }}</label>
                                     <div class="input-group mb-3">
-                                        <input type="email" class="form-control form-control-lg" name="email" required placeholder="Enter Your Email">
+                                        <input type="email" class="form-control form-control-lg" name="email" required placeholder="{{ __('message.enter_email') }}">
                                         <div class="input-group-append">
-                                            <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0" data-hover="Send">
-                                                <span class="d-block btnText">Subscribe</span>
+                                            <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0" data-hover="{{ __('message.send') }}">
+                                                <span class="d-block btnText">{{ __('message.subscribe') }}</span>
                                             </button>
                                         </div>
                                     </div>
@@ -329,7 +332,7 @@
             <!-- pageFooter -->
             <footer id="pageFooter" class="text-center bg-dark pt-6 pb-3 pt-md-8 pb-md-5 text-white">
                 <div class="container">
-                    <p><a href="javascript:void(0);">{{ $setting->siteTitle }}</a> - &copy; {{ date('Y') }}. <br class="d-md-none">All Rights Reserved</p>
+                    <p><a href="javascript:void(0);">{{ $setting->siteTitle }}</a> - &copy; {{ date('Y') }}. <br class="d-md-none">{{ __('message.all') }}</p>
                 </div>
             </footer>
         </div>

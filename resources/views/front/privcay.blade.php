@@ -19,11 +19,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Privcay Policy</h1>
+                <h1 class="text-white mb-2">{{ __('message.privacy') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Privacy Policy</li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('message.privacy') }}</li>
                     </ol>
                 </nav>
             </div>

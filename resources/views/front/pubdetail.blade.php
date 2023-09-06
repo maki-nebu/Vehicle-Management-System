@@ -10,11 +10,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Publications</h1>
+                <h1 class="text-white mb-2">{{ __('message.publications') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('front.publications') }}">Publications</a></li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.publications') }}">{{ __('message.publications') }}</a></li>
                         <li class="breadcrumb-item active" aria-current="page">{{ Str::limit($publication->title, 30) }}</li>
                     </ol>
                 </nav>
@@ -43,10 +43,10 @@
                         <p>{!! $publication->description !!}</p>
                         @if(isset($app->cv))
                         <a src="{{ asset('uploads/Publication/'.$publication->file) }}" download class="btn btnTheme btn-sm font-weight-bold text-capitalize position-relative border-0 p-0" data-hover="Download the file">
-                            <span class="d-block btnText">Download the file</span>
+                            <span class="d-block btnText">{{ __('message.download') }}</span>
                         </a>
                         @else
-                        <p>No Downloadable File.</p>
+                        <p>{{ __('message.no_download') }}</p>
                         @endif
                     </div>
                 </div>
@@ -56,7 +56,7 @@
                     <nav class="widget mb-6 mb-lg-10 widgetDepartsNav widgetBgLight py-5 px-6">
                         <h3 class="fwSemiBold mb-4">
                             <a href="{{ route('front.publications') }}" class="btnDcsBack align-middle mr-1"><i class="fas fa-chevron-left"><span class="sr-only">icon</span></i></a>
-                            All Publications
+                            {{ __('message.all_publications') }}
                         </h3>
                         <ul class="list-unstyled pl-0 mx-n2 mb-0 mb-3">
                             @forelse($categories as $category)
@@ -64,7 +64,7 @@
                                 <a href="{{ route('publication.category', $category->id) }}">{{ $category->name }}</a>
                             </li>
                             @empty
-                            <p>Nothing was found</p>
+                            <p>{{ __('message.nothing') }}</p>
                             @endforelse
 
 
@@ -72,10 +72,10 @@
                     </nav>
                     <div class="widget mb-6 mb-lg-10 widgetHelp bg-lDark pt-5 px-6 pb-8 position-relative">
                         <i class="icnWrap icomoon-chatq text-white d-block mb-3"><span class="sr-only">icon</span></i>
-                        <h3 class="h3Medium text-white mb-2">Need any help?</h3>
-                        <p>Here you can get your perfect answer for your problem.</p>
+                        <h3 class="h3Medium text-white mb-2">{{ __('message.need_help') }}</h3>
+                        <p>{{ __('message.need_desc') }}</p>
                         <a href="{{ route('front.contactus') }}" class="btn btnTheme btn-sm font-weight-bold text-capitalize position-relative border-0 p-0" data-hover="Contact now">
-                            <span class="d-block btnText">Contact now</span>
+                            <span class="d-block btnText">{{ __('message.contact_now') }}</span>
                         </a>
                         <i class="whWatermarkIcn icomoon-helpc position-absolute"><span class="sr-only">icon</span></i>
                     </div>

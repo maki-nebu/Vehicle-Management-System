@@ -10,11 +10,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Vacancies</h1>
+                <h1 class="text-white mb-2">{{ __('message.vacancies') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Vacancies</li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('message.vacancies') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -43,14 +43,14 @@
                                 </li>
                             </ul>
                         </div>
-                        <a href="{{ route('front.vacancy.detail', $vacancy->slug) }}" class="btn btnCustomLightOutline bdrWidthAlter btn-sm text-capitalize position-relative border-0 p-0 flex-shrink-0 ml-md-4" data-hover="More Details">
-                            <span class="d-block btnText">More Details</span>
+                        <a href="{{ route('front.vacancy.detail', $vacancy->slug) }}" class="btn btnCustomLightOutline bdrWidthAlter btn-sm text-capitalize position-relative border-0 p-0 flex-shrink-0 ml-md-4" data-hover="{{ __('message.more_details') }}">
+                            <span class="d-block btnText">{{ __('message.more_details') }}</span>
                         </a>
                     </div>
                 </div>
             </article>
             @empty
-            <p>Nothing was found.</p>
+            <p>{{ __('message.nothing') }}</p>
             @endforelse
         </div>
 

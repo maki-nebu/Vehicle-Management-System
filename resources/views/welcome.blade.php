@@ -9,7 +9,7 @@
 <div class="popup" id="popup">
     <div class="popup-content">
         <span class="close" id="close-popup">&times;</span>
-        <h2>Featured News</h2>
+        <h2>{{ __('message.featured') }}</h2>
         <div class="row">
             @foreach ($featured_news as $news)
             <div class="col-md-4">
@@ -22,7 +22,7 @@
                             <img src="{{ asset('uploads/Blog/'.$news->blog_image) }}" class="img-fluid w-100 d-block" alt="image description">
                             @endif
                         </a>
-                        <time datetime="2011-01-12" class="npbTimeTag font-weight-bold fontAlter position-absolute text-white px-2 py-1">15 Oct 2020</time>
+                        <time datetime="2011-01-12" class="npbTimeTag font-weight-bold fontAlter position-absolute text-white px-2 py-1">{{ Carbon\Carbon::parse($news->start_date)->format('F d, Y') }}</time>
                     </div>
                     <div class="npbDescriptionWrap px-5 pt-8 pb-5">
                         <strong class="d-block npbcmWrap font-weight-normal mb-1">
@@ -32,7 +32,7 @@
                         <h3 class="fwSemiBold mb-6">
                             <a href="{{ route('single.blog.detail', $news->blog_slug) }}">{{ Str::limit($news->title, 50) }}</a>
                         </h3>
-                        <a href="{{ route('single.blog.detail', $news->blog_slug) }}" class="btnCr d-inline-block align-top fontAlter">Continue Reading <i class="icomoon-arrowRight bcIcn ml-2 align-middle"><span class="sr-only">icon</span></i></a>
+                        <a href="{{ route('single.blog.detail', $news->blog_slug) }}" class="btnCr d-inline-block align-top fontAlter">{{ __('message.continue') }} <i class="icomoon-arrowRight bcIcn ml-2 align-middle"><span class="sr-only">icon</span></i></a>
                     </div>
                 </article>
             </div>

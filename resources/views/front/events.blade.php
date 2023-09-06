@@ -11,11 +11,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Events</h1>
+                <h1 class="text-white mb-2">{{ __('message.events') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item"><a href="javascript::void()">Events</a></li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item"><a href="javascript::void()">{{ __('message.events') }}</a></li>
                     </ol>
                 </nav>
             </div>
@@ -30,19 +30,19 @@
                 <div class="form-row mx-n3 align-items-end">
                     <div class="formCol px-3">
                         <div class="form-group">
-                            <label class="d-block fwMedium fontAlter text-lDark mb-2">Start Date</label>
+                            <label class="d-block fwMedium fontAlter text-lDark mb-2">{{ __('message.Start_Date') }}</label>
                             <input type="datetime-local" name="start_date" id="start_date" class="form-control d-block w- shadow">
                         </div>
                     </div>
                     <div class="formCol px-3">
                         <div class="form-group">
-                            <label class="d-block fwMedium fontAlter text-lDark mb-2">End Date</label>
+                            <label class="d-block fwMedium fontAlter text-lDark mb-2">{{ __('message.End_Date') }}</label>
                             <input type="datetime-local" name="end_date" id="end_date" class="form-control d-block w- shadow">
                         </div>
                     </div>
                     <div class="formCol px-3">
                         <div class="form-group">
-                            <label class="d-block fwMedium fontAlter text-lDark mb-2">Event Type</label>
+                            <label class="d-block fwMedium fontAlter text-lDark mb-2">{{ __('message.Event_Type') }}</label>
                             <select name="event_category_id" id="event_category_id" class="custom-select shadow">
                                 @foreach($categories as $category)
                                 <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -51,7 +51,7 @@
                         </div>
                     </div>
                     <button type="submit" id="filter-button" class="btn btnTheme ml-lg-3 mt-4 mt-lg-0 ml-auto mr-auto mr-lg-0 font-weight-bold btnMinSm text-capitalize position-relative border-0 p-0" data-hover="Find Events">
-                        <span class="d-block btnText">Find Events</span>
+                        <span class="d-block btnText">{{ __('message.Find_Events') }}</span>
                     </button>
                 </div>
             </form>
@@ -91,14 +91,14 @@
                                 </li>
                             </ul>
                         </address>
-                        <a href="{{ route('front.event.detail', $event->slug) }}" class="btn btnCustomLightOutline bdrWidthAlter btn-sm text-capitalize position-relative border-0 p-0 mt-3 align-top" data-hover="More Details">
-                            <span class="d-block btnText">More Details</span>
+                        <a href="{{ route('front.event.detail', $event->slug) }}" class="btn btnCustomLightOutline bdrWidthAlter btn-sm text-capitalize position-relative border-0 p-0 mt-3 align-top" data-hover="{{ __('message.more_details') }}">
+                            <span class="d-block btnText">{{ __('message.more_details') }}</span>
                         </a>
                     </div>
                 </article>
             </div>
             @empty
-            <p>Nothing was found.</p>
+            {{ __('message.nothing') }}
             @endforelse
         </div>
 

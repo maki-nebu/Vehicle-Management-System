@@ -19,11 +19,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">About</h1>
+                <h1 class="text-white mb-2">{{ __('message.about') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">About</li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('message.about') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -36,7 +36,7 @@
             <div class="col-12 col-md-6 d-md-flex align-items-md-center">
                 <div class="w-100 pr-xl-12">
                     <header class="awbHeadingHead text-lDark mb-4">
-                        <h2 class="mb-5">Welcome to Addis Ababa City Innovation and Technology Development Bureau (ITDB) </h2>
+                        <h2 class="mb-5">{{ __('message.welcome') }} </h2>
                         @if(session()->get("lang_code") == "en")
                         {!! $setting->about_note !!}
                         @elseif(session()->get("lang_code") == "am")
@@ -51,8 +51,8 @@
                         <i class="icnPlay d-flex align-items-center justify-content-center position-absolute fas fa-play rounded-circle" aria-hidden="true"><span class="sr-only">icon</span></i>
                         <div class="bplTextWrap">
                             <em class="d-block fsNormal">
-                                <span class="d-block">Video Intro</span>
-                                <span class="d-block">About Our Municipal</span>
+                                <span class="d-block">{{ __('message.video_intro') }}</span>
+                                <span class="d-block">{{ __('message.about_video') }}</span>
                             </em>
                         </div>
                     </a>
@@ -69,7 +69,7 @@
 <article class="briefHistoryBlock pt-7 pb-7 pt-md-10 pb-md-10 pt-lg-16 pb-lg-16 pt-xl-22 pb-xl-22">
     <div class="container containerSmall">
         <header class="headingHead mb-14">
-            <h2 class="fwSemiBold text-center mb-7">A Brief History of IDTB</h2>
+            <h2 class="fwSemiBold text-center mb-7">{{ __('message.A_Brief_History_of_IDTB') }}</h2>
 
         </header>
     </div>
@@ -91,7 +91,7 @@
                     </div>
                 </li>
                 @empty
-                <p>Nothing was found</p>
+                <p>{{ __('message.nothing') }}</p>
                 @endforelse
 
             </ul>
@@ -101,7 +101,7 @@
 <article class="testimonialsBlock bgLight position-relative pt-12 pb-8 pb-md-10 pb-lg-15 py-xl-21">
     <div class="container">
         <header class="watermarkHeadingHead text-center position-relative mb-7 mb-lg-10" data-watermark="Testimonials">
-            <h3 class="h3 h3vvii mb-0">Feedback From Visitors</h3>
+            <h3 class="h3 h3vvii mb-0">{{ __('message.Feedback_From_Visitors') }}</h3>
         </header>
         <div class="row">
             <div class="col-12 col-md-10 offset-md-1 px-xl-13">
@@ -125,7 +125,7 @@
                         </blockquote>
                     </div>
                     @empty
-                    <p>Nothing was found.</p>
+                    <p>{{ __('message.nothing') }}</p>
                     @endforelse
                 </div>
             </div>
@@ -135,7 +135,7 @@
 <article class="aboutWelcomeBlock pt-7 pb-7 pt-md-10 pb-md-10 pt-lg-16 pb-lg-16 pt-xl-22 pb-xl-22">
 
     <header class="watermarkHeadingHead text-center position-relative mb-7 mb-lg-10">
-        <h3 class="h3 h3vvii mb-0">Structure Of Bureau </h3>
+        <h3 class="h3 h3vvii mb-0">{{ __('message.structure') }} </h3>
     </header>
     <div class="row justify-content-center">
         <!-- Center the tree -->
@@ -150,7 +150,7 @@
                                     <a>
                                         <img src="{{ asset('uploads/Head/'.$head->photo) }}" alt="">
                                         <p>{{ $head->full_name }}</p>
-                                        <p>Head of Office</p>
+                                        <p>{{ __('message.head_office') }}</p>
                                     </a>
                                 </div>
                                 <ul>
@@ -184,7 +184,7 @@
 
 <article class="aboutWelcomeBlock pt-7 pb-7 pt-md-10 pb-md-10 pt-lg-16 pb-lg-16 pt-xl-22 pb-xl-22">
     <div class="container">
-        <h2 class="mb-5">Mission </h2>
+        <h2 class="mb-5">{{ __('message.mission') }} </h2>
         @if(session()->get("lang_code") == "en")
         {!! $setting->mission !!}
         @elseif(session()->get("lang_code") == "am")
@@ -196,7 +196,7 @@
         @endif
     </div>
     <div class="container">
-        <h2 class="mb-5">Vision </h2>
+        <h2 class="mb-5">{{ __('message.vision') }} </h2>
         @if(session()->get("lang_code") == "en")
         {!! $setting->vision !!}
         @elseif(session()->get("lang_code") == "am")
@@ -208,7 +208,7 @@
         @endif
     </div>
     <div class="container">
-        <h2 class="mb-5">Values </h2>
+        <h2 class="mb-5">{{ __('message.values') }} </h2>
         @if(session()->get("lang_code") == "en")
         {!! $setting->values !!}
         @elseif(session()->get("lang_code") == "am")

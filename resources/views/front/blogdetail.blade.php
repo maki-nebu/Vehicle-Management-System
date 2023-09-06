@@ -5,6 +5,13 @@
 @section('author', $setting->siteTitle)
 @section('keywords', $setting->keywords)
 @section('image', env('APP_URL') . '/uploads/Setting/' . $setting->logo_white)
+@section('css')
+<!-- BEGIN SHAREAHOLIC CODE -->
+<link rel="preload" href="https://cdn.shareaholic.net/assets/pub/shareaholic.js" as="script" />
+<meta name="shareaholic:site_id" content="9cb2d549cda09636f3d160a9f9d3d59b" />
+<script data-cfasync="false" async src="https://cdn.shareaholic.net/assets/pub/shareaholic.js"></script>
+<!-- END SHAREAHOLIC CODE -->
+@stop
 @section('content')
 <header class="pageMainHead d-flex position-relative bgCover w-100 text-white" style="background-image: url(/Smart/Front/images/aa.jpg);">
     <div class="alignHolder d-flex w-100 align-items-center">
@@ -13,8 +20,8 @@
                 <h1 class="text-white mb-2">{{ Str::limit($blog->blog_title, 30) }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('front.blogs') }}">News</a></li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.blogs') }}">{{ __('message.news') }}</a></li>
                         <li class="breadcrumb-item active" aria-current="page">{{ Str::limit($blog->blog_title, 30) }}</li>
                     </ol>
                 </nav>
@@ -51,7 +58,7 @@
                         <strong class="d-block fwMedium title mb-1">
                             <i class="fa-solid fa-clock"></i>
                             <time datetime="2011-01-12">{{ Carbon\Carbon::parse($blog->created_at)->format('F d, Y') }}</time>
-                            - In
+                            - {{ __('message.in') }}
                             <a href="javascript:void(0);" class="text-lDark">{{ $blog->blogcategory->name ?? 'Uncategorized' }}</a>
                             &nbsp;&nbsp;
                             <i class="fa-solid fa-comments"></i> {{ $blog->comments->count() ?? 0 }}
@@ -71,38 +78,38 @@
                             <span class="cDonImgWrap rounded-circle position-relative overflow-hidden d-flex justify-content-center align-items-center mr-3">{{$comment->name[0]}}</span>
                             <div class="cDonarInfoWrap">
                                 <strong class="cDonarName fwNormal d-block">{{ $comment->name }}</strong>
-                                
+
                                 <p>{{ $comment->content }}</p>
                             </div>
                         </div>
                     </div>
                     @empty
-                    <p>Nothing was found</p>
+                    <p>{{ __('message.nothing') }}</p>
                     @endforelse
                     @endif
                     <div class="commentFormWrap">
-                        <h2 class="fwSemiBold h2vii mb-6">Leave your Comments</h2>
+                        <h2 class="fwSemiBold h2vii mb-6">{{ __('message.leave_comment') }}</h2>
                         <form action="{{ route('single.blog.comment', $blog->blog_slug) }}" method="post" class="commentForm">
                             @csrf
                             <div class="row mx-n2">
                                 <div class="col-12 px-2">
                                     <div class="form-group">
-                                        <textarea class="form-control w-100 d-block" name="content" required placeholder="Write your comment&hellip;"></textarea>
+                                        <textarea class="form-control w-100 d-block" name="content" required placeholder="{{ __('message.write') }}"></textarea>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 px-2">
                                     <div class="form-group">
-                                        <input type="text" class="form-control d-block w-100" placeholder="Name" name="name" required>
+                                        <input type="text" class="form-control d-block w-100" placeholder="{{ __('message.name') }}" name="name" required>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 px-2">
                                     <div class="form-group">
-                                        <input type="email" class="form-control d-block w-100" placeholder="Email" name="email" required>
+                                        <input type="email" class="form-control d-block w-100" placeholder="{{ __('message.email') }}" name="email" required>
                                     </div>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-2 btnWidthSmall" data-hover="Post Now">
-                                <span class="d-block btnText">Post Comment</span>
+                            <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-2 btnWidthSmall" data-hover="{{ __('message.post_now') }}">
+                                <span class="d-block btnText">{{ __('message.post_comment') }}</span>
                             </button>
                         </form>
                     </div>
@@ -116,7 +123,7 @@
                             <form action="{{ route('blogs.search') }}" method="post" class="searchForm">
                                 @csrf
                                 <div class="input-group">
-                                    <input type="search" name="search" class="form-control" placeholder="Search Here…">
+                                    <input type="search" name="search" class="form-control" placeholder="{{ __('message.search_here') }}">
                                     <div class="input-group-append">
                                         <button class="btn btnTheme btnNoOver d-flex align-items-center justify-content-center" type="submit">
                                             <i class="fa-solid fa-magnifying-glass"></i>
@@ -126,14 +133,14 @@
                             </form>
                         </section>
                         <nav class="widget widgetArchiveList mb-6 mb-lg-10">
-                            <h3 class="fwMedium mb-5">Categories</h3>
+                            <h3 class="fwMedium mb-5">{{ __('message.Categories') }}</h3>
                             <ul class="list-unstyled pl-0">
                                 @forelse($categories as $key => $category)
                                 <li>
                                     <a href="{{ route('blog.category', $category->name) }}">{{ $category->name }}</a>
                                 </li>
                                 @empty
-                                <p>Nothing was found.</p>
+                                {{ __('message.nothing') }}
                                 @endforelse
                             </ul>
                         </nav>

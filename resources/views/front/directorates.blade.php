@@ -53,7 +53,7 @@
                 </article>
             </div>
             @empty
-            <p>Nothing was found</p>
+            <p>{{ __('message.nothing') }}</p>
             @endforelse
 
         </div>

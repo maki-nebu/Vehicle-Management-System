@@ -33,9 +33,6 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\VacancyController;
 
-Route::get('/phone-privacypolicy', function () {
-    return view('user.phoneprivacy');
-});
 Route::get('/localization/{locale}', function ($locale) {
     if (!in_array($locale, ['en', 'am', 'or'])) {
         abort(400);
@@ -52,11 +49,15 @@ Route::post('api/fetch-states', [UserHomeController::class, 'getCategories']);
 
 Route::group(['middleware' => 'lang'], function () {
     Auth::routes();
+    Route::get('/home', function () {
+        return redirect('/');
+    });
     Route::get('/', [UserHomeController::class, 'index'])->name('index');
     Route::get('/events', [UserHomeController::class, 'events'])->name('front.events');
     Route::get('/events/details/{slug}', [UserHomeController::class, 'eventDetail'])->name('front.event.detail');
     Route::get('/events/category/{name}', [UserHomeController::class, 'eventCategory'])->name('event.category');
     Route::get('/events/filter', [UserHomeController::class, 'filterEvents'])->name('events.filter');
+    Route::get('/events/search', [UserHomeController::class, 'searchEvents'])->name('events.search');
 
     Route::post('/message/contactus', [UserHomeController::class, 'contactusmessage'])->name('user.message.contactus');
     Route::get('/contactus', [UserHomeController::class, 'contact'])->name('front.contactus');
@@ -65,6 +66,7 @@ Route::group(['middleware' => 'lang'], function () {
     Route::get('/disclaimer', [UserHomeController::class, 'disclaimer'])->name('front.disclaimer');
     Route::get('/privacypolicy', [UserHomeController::class, 'privacypolicy'])->name('front.privacypolicy');
     Route::get('/galleries', [UserHomeController::class, 'galleries'])->name('front.gallery');
+    Route::get('/galleries/byyear/{year}', [UserHomeController::class, 'getGalleriesByYear'])->name('front.gallery.year');
     Route::get('/blogs', [UserHomeController::class, 'blogs'])->name('front.blogs');
     Route::get('/blogs/category/{name}', [UserHomeController::class, 'blogCategory'])->name('blog.category');
     Route::get('/blogs/detail/{slug}', [UserHomeController::class, 'blogDetail'])->name('single.blog.detail');

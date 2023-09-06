@@ -300,6 +300,23 @@ class UserHomeController extends Controller
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }
     }
+    public function searchEvents(Request $request)
+    {
+        try {
+            $query = $request->input('query');
+            $events = Event::where('title', 'like', "%$query%")
+                ->orWhere('description', 'like', "%$query%")
+                ->orWhere('venue_location', 'like', "%$query%")
+                ->orWhere('venue_name', 'like', "%$query%")
+                ->orWhere('organiser_name', 'like', "%$query%")
+                ->get();
+            $categories = EventCategory::where('status', 1)->latest()->get();
+            $setting = Setting::find(1);
+            return view('front.events', compact('setting', 'events', 'categories'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
     public function filterEvents(Request $request)
     {
         $categories = EventCategory::where('status', 1)->latest()->take(5)->get();
@@ -417,7 +434,26 @@ class UserHomeController extends Controller
         try {
             $setting = Setting::find(1);
             $galleries = Gallery::all();
-            return view('front.gallery', compact('setting', 'galleries'));
+            $years = Gallery::selectRaw('YEAR(created_at) as year')
+                ->groupBy('year')
+                ->pluck('year')
+                ->toArray();
+            return view('front.gallery', compact('setting', 'galleries', 'years'));
+        } catch (\Throwable $th) {
+            return redirect()->back()->with('infoMsg', $th->getMessage());
+        }
+    }
+    public function getGalleriesByYear($year)
+    {
+        try {
+            $setting = Setting::find(1);
+            $galleries = Gallery::whereYear('created_at', $year)
+                ->get();
+            $years = Gallery::selectRaw('YEAR(created_at) as year')
+                ->groupBy('year')
+                ->pluck('year')
+                ->toArray();
+            return view('front.gallery', compact('setting', 'galleries', 'years'));
         } catch (\Throwable $th) {
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }

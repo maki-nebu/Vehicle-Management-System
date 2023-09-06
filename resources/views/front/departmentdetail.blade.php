@@ -10,11 +10,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Sectors</h1>
+                <h1 class="text-white mb-2">{{ __('message.sectors') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('front.departments') }}">Sectors</a></li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.departments') }}">{{ __('message.sectors') }}</a></li>
                         <li class="breadcrumb-item active" aria-current="page">{{ Str::limit($department->department_name, 30) }}</li>
                     </ol>
                 </nav>
@@ -36,7 +36,7 @@
                             <div class="dcsInnSlider">
                                 <div>
                                     <div class="dcsisImageHolder">
-                                        <h3 class="mb-4 text-center">Sectors's Director:</h3>
+                                        <h3 class="mb-4 text-center">{{ __('message.sector_director') }}:</h3>
                                         <p class="text-center"> {{ $department->director_name }}</p>
                                         <img src="{{ asset('uploads/Department/'.$department->director_photo) }}" class="img-fluid w-100" alt="image description">
                                     </div>
@@ -49,7 +49,7 @@
 
                     </div>
                     <div class="dcsPatchWrap mb-5">
-                        <h3 class="mb-4">Directorates under the sector:</h3>
+                        <h3 class="mb-4">{{ __('message.directorates_under') }}:</h3>
 
                         <div class="row mt-6 mt-lg-10">
                             @forelse($department->directorates as $directorate)
@@ -79,7 +79,7 @@
                     <nav class="widget mb-6 mb-lg-10 widgetDepartsNav widgetBgLight py-5 px-6">
                         <h3 class="fwSemiBold mb-4">
                             <a href="javascript:void(0);" class="btnDcsBack align-middle mr-1"><i class="fas fa-chevron-left"><span class="sr-only">icon</span></i></a>
-                            All Departments
+                            {{ __('message.All_Departments') }}
                         </h3>
                         <ul class="list-unstyled pl-0 mx-n2 mb-0 mb-3">
                             @forelse($departments as $department)
@@ -87,17 +87,17 @@
                                 <a href="{{ route('front.department.detail', $department->slug) }}">{{ $department->department_name }}</a>
                             </li>
                             @empty
-                            <p>Nothing was found.</p>
+                            {{ __('message.nothing') }}
                             @endforelse
                         </ul>
                     </nav>
 
                     <div class="widget mb-6 mb-lg-10 widgetHelp bg-lDark pt-5 px-6 pb-8 position-relative">
                         <i class="icnWrap icomoon-chatq text-white d-block mb-3"><span class="sr-only">icon</span></i>
-                        <h3 class="h3Medium text-white mb-2">Need any help?</h3>
-                        <p>Here you can get your perfect answer for your problem.</p>
+                        <h3 class="h3Medium text-white mb-2">{{ __('message.need_help') }}</h3>
+                        <p>{{ __('message.need_desc') }}</p>
                         <a href="{{ route('front.contactus') }}" class="btn btnTheme btn-sm font-weight-bold text-capitalize position-relative border-0 p-0" data-hover="Contact now">
-                            <span class="d-block btnText">Contact now</span>
+                            <span class="d-block btnText">{{ __('message.contact_now') }}</span>
                         </a>
                         <i class="whWatermarkIcn icomoon-helpc position-absolute"><span class="sr-only">icon</span></i>
                     </div>

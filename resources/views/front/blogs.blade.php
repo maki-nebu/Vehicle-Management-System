@@ -11,11 +11,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">News</h1>
+                <h1 class="text-white mb-2">{{ __('message.news') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">News</li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('message.news') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -49,12 +49,12 @@
                                     <h3 class="fwSemiBold mb-5">
                                         <a href="{{ route('single.blog.detail', $blog->blog_slug) }}">{{ Str::limit($blog->title, 50) }}</a>
                                     </h3>
-                                    <a href="{{ route('single.blog.detail', $blog->blog_slug) }}" class="btnCr d-inline-block align-top fontAlter">Continue Reading  <i class="fa-solid fa-arrow-right"></i></a>
+                                    <a href="{{ route('single.blog.detail', $blog->blog_slug) }}" class="btnCr d-inline-block align-top fontAlter">{{ __('message.continue') }}  <i class="fa-solid fa-arrow-right"></i></a>
                                 </div>
                             </article>
                         </div>
                         @empty
-                        <p>Nothing was found.</p>
+                        <p>{{ __('message.nothing') }}</p>
                         @endforelse
 
                     </div>
@@ -83,7 +83,7 @@
                             <form action="{{ route('blogs.search') }}" method="post" class="searchForm">
                                 @csrf
                                 <div class="input-group">
-                                    <input type="search" name="search" class="form-control" placeholder="Search Here…">
+                                    <input type="search" name="search" class="form-control" placeholder="{{ __('message.search_here') }}">
                                     <div class="input-group-append">
                                         <button class="btn btnTheme btnNoOver d-flex align-items-center justify-content-center" type="submit">
                                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -93,14 +93,14 @@
                             </form>
                         </section>
                         <nav class="widget widgetArchiveList mb-6 mb-lg-10">
-                            <h3 class="fwMedium mb-5">Categories</h3>
+                            <h3 class="fwMedium mb-5">{{ __('message.Categories') }}</h3>
                             <ul class="list-unstyled pl-0">
                                 @forelse($categories as $key => $category)
                                 <li>
                                     <a href="javascript:void(0);">{{ $category->name }}</a>
                                 </li>
                                 @empty
-                                <p>Nothing was found.</p>
+                                <p>{{ __('message.nothing') }}</p>
                                 @endforelse
                             </ul>
                         </nav>

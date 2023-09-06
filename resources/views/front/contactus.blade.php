@@ -75,7 +75,7 @@
             <div class="col-12 col-md-6 col-xl-7">
                 <div class="widget bg-white shadow contactFormWidget ml-xl-n5 mb-7 mb-md-5">
                     <div class="pt-8 pb-10 px-4 px-md-6 px-xl-8">
-                        <h2 class="fwSemiBold h3Medium mb-4">Leave your message</h2>
+                        <h2 class="fwSemiBold h3Medium mb-4">{{ __('message.leave_message') }}</h2>
                         <form action="{{ route('user.message.contactus') }}" method="POST" class="commentForm">
                             @csrf
                             @if ($errors->any())
@@ -86,22 +86,22 @@
                             <div class="row mx-n2">
                                 <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                     <div class="form-group">
-                                        <input type="text" name="name" class="form-control d-block w-100" placeholder="Name" required>
+                                        <input type="text" name="name" class="form-control d-block w-100" placeholder="{{ __('message.name') }}" required>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                     <div class="form-group">
-                                        <input type="email" name="email" class="form-control d-block w-100" placeholder="Email" required>
+                                        <input type="email" name="email" class="form-control d-block w-100" placeholder="{{ __('message.email') }}" required>
                                     </div>
                                 </div>
                                 <div class="col-12 px-2">
                                     <div class="form-group">
-                                        <input type="number" name="phone" class="form-control d-block w-100" placeholder="Phone Number" required>
+                                        <input type="number" name="phone" class="form-control d-block w-100" placeholder="{{ __('message.Phone_number') }}" required>
                                     </div>
                                 </div>
                                 <div class="col-12 px-2">
                                     <div class="form-group">
-                                        <textarea name="message" class="form-control w-100 d-block" required placeholder="Write your message&hellip;"></textarea>
+                                        <textarea name="message" class="form-control w-100 d-block" required placeholder="{{ __('message.write') }}"></textarea>
                                     </div>
                                 </div>
                                 <div class="col-12 px-2">
@@ -113,8 +113,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-2 btnWidthSmall" data-hover="Send Message">
-                                <span class="d-block btnText">Send Message</span>
+                            <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-2 btnWidthSmall" data-hover="{{ __('message.send_message') }}">
+                                <span class="d-block btnText">{{ __('message.send_message') }}</span>
                             </button>
                         </form>
                     </div>

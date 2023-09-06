@@ -19,11 +19,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Services</h1>
+                <h1 class="text-white mb-2">{{ __('message.services') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Services</li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('message.services') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -33,8 +33,8 @@
 <section class="servicesBlock pt-7 pb-4 pt-md-9 pb-md-7 pt-lg-13 pb-lg-11 pt-xl-20 pb-xl-17">
     <div class="container">
         <header class="headingHead text-center mb-8 mb-lg-12">
-            <h2 class="fwSemiBold">Find Our Services <br>and Information</h2>
-            <p>We are offering the following information's about us that what we actually.</p>
+            <h2 class="fwSemiBold">{{ __('message.Find_Our_Services') }}</h2>
+            <p>{{ __('message.Find_Our_Services_details') }}</p>
         </header>
         <div class="row justify-content-center">
             @forelse($services as $service)
@@ -46,7 +46,7 @@
                             <h3 class="fwMedium">{{ $service->name }}</h3>
                             <div class="dcscCaptionWrap">
                                 <p>{{ Str::limit($service->description, 200) }}</p>
-                                <a href="{{ route('front.service.detail', $service->id) }}" class="readMoreLink fontAlter">Read More <i class="fas fa-arrow-right btnRmlIcn" aria-hidden="true"><span class="sr-only">icon</span></i></a>
+                                <a href="{{ route('front.service.detail', $service->id) }}" class="readMoreLink fontAlter">{{ __('message.read_more') }} <i class="fas fa-arrow-right btnRmlIcn" aria-hidden="true"><span class="sr-only">icon</span></i></a>
                                 <i class="{{$service->icon}} icnWatermark position-absolute ml-1"><span class="sr-only">icon</span></i>
                             </div>
                         </div>
@@ -54,7 +54,7 @@
                 </article>
             </div>
             @empty
-            <p>Nothin was found</p>
+            <p>{{ __('message.nothing') }}</p>
             @endforelse
         </div>
     </div>

@@ -20,11 +20,11 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Sectors</h1>
+                <h1 class="text-white mb-2">{{ __('message.sectors') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Sectors</li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('message.sectors') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -34,8 +34,8 @@
 <section class="exploreDepartmentsBlock pt-8 pb-4 pt-md-10 pb-md-7 pb-lg-10 pt-lg-14 pt-xl-20">
     <div class="container">
         <header class="headingHead text-center mb-8 mb-lg-13">
-            <h2 class="mb-2">Explore Our <br>Sectors</h2>
-            <p>We are offering the following information's about us that what we actually.</p>
+            <h2 class="mb-2">{{ __('message.Explore_Our_Sectors') }}</h2>
+            <p>{{ __('message.Explore_Our_Sectors_details') }}</p>
         </header>
         <div class="row justify-content-center">
             @forelse($departments as $department)
@@ -48,12 +48,12 @@
                     <div class="egdcCaption py-4 px-3 py-md-8 px-md-6">
                         <h3 class="fwMedium">{{ $department->department_name }}</h3>
                         <p>{{ Str::limit($department->description, 100) }}</p>
-                        <a href="{{ route('front.department.detail', $department->slug) }}" class="btn btn-outline-light btnNoOver d-block w-100 mt-7">Read More &nbsp;<i class="fa-solid fa-angle-right"></i></a>
+                        <a href="{{ route('front.department.detail', $department->slug) }}" class="btn btn-outline-light btnNoOver d-block w-100 mt-7">{{ __('message.read_more') }} &nbsp;<i class="fa-solid fa-angle-right"></i></a>
                     </div>
                 </article>
             </div>
             @empty
-            <p>Nothing was found</p>
+            <p>{{ __('message.nothing') }}</p>
             @endforelse
 
         </div>

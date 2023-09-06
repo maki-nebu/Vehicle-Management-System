@@ -28,7 +28,7 @@
             <div class="col-md-2"></div>
             <div class="col-12 col-lg-8 col-xl-9 mb-6">
                 <div class="pr-xl-14">
-                    <h3>Application Form</h3>
+                    <h3>{{ __('message.application_form') }}</h3>
                     <form action="{{ route('front.apply', $vacancy->slug) }}" method="POST" class="commentForm" enctype="multipart/form-data">
                         @csrf
                         @if ($errors->any())
@@ -39,61 +39,61 @@
                         <div class="row mx-n2">
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
-                                    <input type="text" name="full_name" class="form-control d-block w-100" placeholder="Full Name" required>
+                                    <input type="text" name="full_name" class="form-control d-block w-100" placeholder="{{ __('message.full_name') }}" required>
                                 </div>
                             </div>
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
                                     <select name="gender" class="form-control d-block w-100" id="">
-                                        <option value="Male">Male</option>
-                                        <option value="Female">Female</option>
+                                        <option value="Male">{{ __('message.male') }}</option>
+                                        <option value="Female">{{ __('message.female') }}</option>
                                     </select>
                                 </div>
                             </div>
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
-                                    <input type="number" name="phone" class="form-control d-block w-100" placeholder="Phone Number" required>
+                                    <input type="number" name="phone" class="form-control d-block w-100" placeholder="{{ __('message.phone_number_va') }}" required>
                                 </div>
                             </div>
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
-                                    <input type="email" name="email" class="form-control d-block w-100" placeholder="Email Address" required>
+                                    <input type="email" name="email" class="form-control d-block w-100" placeholder="{{ __('message.email_address') }}" required>
                                 </div>
                             </div>
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
-                                    <input type="text" name="field_of_study" class="form-control d-block w-100" placeholder="Field of Study" required>
+                                    <input type="text" name="field_of_study" class="form-control d-block w-100" placeholder="{{ __('message.field') }}" required>
                                 </div>
                             </div>
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
-                                    <input type="text" name="educational_level" class="form-control d-block w-100" placeholder="Educational Level" required>
+                                    <input type="text" name="educational_level" class="form-control d-block w-100" placeholder="{{ __('message.education') }}" required>
                                 </div>
                             </div>
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
-                                    <input type="number" name="year_of_graduation" class="form-control d-block w-100" placeholder="Year of Graduation in GC" required>
+                                    <input type="number" name="year_of_graduation" class="form-control d-block w-100" placeholder="{{ __('message.year') }}" required>
                                 </div>
                             </div>
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
-                                    <input type="number" name="age" class="form-control d-block w-100" placeholder="Age" required>
+                                    <input type="number" name="age" class="form-control d-block w-100" placeholder="{{ __('message.age') }}" required>
                                 </div>
                             </div>
                             <div class="col-12 px-2">
                                 <div class="form-group">
-                                    <textarea name="experience" class="form-control w-100 d-block" required placeholder="Write your cover letter&hellip;"></textarea>
+                                    <textarea name="experience" class="form-control w-100 d-block" required placeholder="{{ __('message.cover') }}&hellip;"></textarea>
                                 </div>
                             </div>
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
-                                    <label for="">Upload your CV</label>
+                                    <label for="">{{ __('message.cv') }}</label>
                                     <input type="file" name="cv" class="form-control d-block w-100" accept=".pdf,.doc,.docx" placeholder="CV" required>
                                 </div>
                             </div>
                             <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                 <div class="form-group">
-                                    <label for="">Upload Other Attachements (Optional)</label>
+                                    <label for="">{{ __('message.other_file') }}</label>
                                     <input type="file" name="attachments" class="form-control d-block w-100" accept=".pdf,.doc,.docx" placeholder="Attachments">
                                 </div>
                             </div>
@@ -106,8 +106,8 @@
                                 </div>
                             </div>
                         </div>
-                        <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-2 btnWidthSmall" data-hover="Apply Now">
-                            <span class="d-block btnText">Apply Now</span>
+                        <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-2 btnWidthSmall" data-hover="{{ __('message.apply') }}">
+                            <span class="d-block btnText">{{ __('message.apply') }}</span>
                         </button>
                     </form>
                 </div>

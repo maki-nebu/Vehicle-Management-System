@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Sep 01, 2023 at 01:29 PM
+-- Generation Time: Sep 06, 2023 at 04:46 PM
 -- Server version: 5.7.36
 -- PHP Version: 7.4.26
 
@@ -20,6 +20,42 @@ SET time_zone = "+00:00";
 --
 -- Database: `smart_city_website`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `applications`
+--
+
+DROP TABLE IF EXISTS `applications`;
+CREATE TABLE IF NOT EXISTS `applications` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `vacancy_id` int(11) NOT NULL,
+  `full_name` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `gender` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `field_of_study` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `educational_level` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `experience` longtext COLLATE utf8mb4_unicode_ci,
+  `phone` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `age` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `year_of_graduation` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `cv` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `attachments` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `comment` longtext COLLATE utf8mb4_unicode_ci,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `applications`
+--
+
+INSERT INTO `applications` (`id`, `vacancy_id`, `full_name`, `gender`, `field_of_study`, `educational_level`, `experience`, `phone`, `email`, `age`, `year_of_graduation`, `cv`, `attachments`, `comment`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 1, 'Biruk Fekade', 'Male', 'Quia sint officiis', 'Saepe esse sit mole', 'Accusamus quod iure', '0949904135', 'birukdevelopment@gmail.com', '11', '1983', 'software-developer-2023-09-04-64f622d4f110c.pdf', NULL, NULL, '2023-09-04 15:32:53', '2023-09-04 15:32:53', NULL),
+(2, 1, 'Cara Bruce', 'Male', 'Libero eaque officia', 'Nostrum cupiditate e', 'Et ut ducimus inven', '0921122213', 'vose@mailinator.com', '96', '2008', 'software-developer-2023-09-04-64f625d2c3f2d.pdf', NULL, NULL, '2023-09-04 15:45:38', '2023-09-04 15:45:38', NULL);
 
 -- --------------------------------------------------------
 
@@ -50,7 +86,7 @@ CREATE TABLE IF NOT EXISTS `banners` (
 
 INSERT INTO `banners` (`id`, `image`, `title_am`, `subtitle_am`, `title_en`, `subtitle_en`, `title_or`, `subtitle_or`, `created_at`, `updated_at`, `deleted_at`, `status`) VALUES
 (1, '-2023-08-26-64e9a73f42162.jpg', 'የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ (ITDB)', 'ለነዋሪዎቹ እና ለጎብኚዎቹ ምቹ የሆኑ ዋና ዋና የአይቲ ቴክኖሎጂዎችን መተግበር; አዲስ አበባን እንደ ዘላቂ እና የማይበገር ከተማ ማየት።', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB)', 'Implementing major IT technologies that are convenient for its residents and visitors; seeing Addis Ababa as a sustainable and resilient city.', 'Biiroo Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB)', 'teeknooloojiiwwan IT gurguddoo jiraattotaa fi daawwattoota isaaf mijatoo ta’an hojiirra oolchuu;', '2023-08-26 04:18:23', '2023-08-30 02:27:45', '2023-08-30 02:27:45', 1),
-(2, '-2023-08-30-64eed2f04265b.jpeg', 'የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ (ITDB)', 'አዳዲስ ሀሳቦችን ይደግፉ እና ዛሬ ለውጥ ያድርጉ። በእርስዎ ማህበረሰብ ውስጥ ኢንቨስት ያድርጉ፣ ለወደፊቱ ኢንቨስት ያድርጉ።', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB)', 'Implementing major IT technologies that are convenient for its residents and visitors; seeing Addis Ababa as a sustainable and resilient city.', 'Biiroo Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB)', 'teeknooloojiiwwan IT gurguddoo jiraattotaa fi daawwattoota isaaf mijatoo ta’an hojiirra oolchuu;', '2023-08-30 02:26:08', '2023-08-31 14:54:14', NULL, 1),
+(2, '-2023-08-30-64eed2f04265b.jpeg', 'የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ (ITDB)', 'አዳዲስ ሀሳቦችን ይደግፉ እና ዛሬ ለውጥ ያድርጉ። በእርስዎ ማህበረሰብ ውስጥ ኢንቨስት ያድርጉ፣ ለወደፊቱ ኢንቨስት ያድርጉ።', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB)', 'Implementing major IT technologies that are convenient for its residents and visitors; seeing Addis Ababa as a sustainable and resilient city.', 'Biiroo Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB)', 'teeknooloojiiwwan IT gurguddoo jiraattotaa fi daawwattoota isaaf mijatoo ta’an hojiirra oolchuu;', '2023-08-30 02:26:08', '2023-09-04 03:27:25', NULL, 1),
 (3, '-2023-08-30-64eed36d6d266.jpeg', 'የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ (ITDB)', 'አዳዲስ ሀሳቦችን ይደግፉ እና ዛሬ ለውጥ ያድርጉ። በእርስዎ ማህበረሰብ ውስጥ ኢንቨስት ያድርጉ፣ ለወደፊቱ ኢንቨስት ያድርጉ።', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB)', 'Implementing major IT technologies that are convenient for its residents and visitors; seeing Addis Ababa as a sustainable and resilient city.', 'Biiroo Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB)', 'teeknooloojiiwwan IT gurguddoo jiraattotaa fi daawwattoota isaaf mijatoo ta’an hojiirra oolchuu;', '2023-08-30 02:28:13', '2023-08-30 02:28:56', '2023-08-30 02:28:56', 1),
 (4, '-2023-08-30-64eed3b02245f.jpg', 'የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ (ITDB)', 'አዳዲስ ሀሳቦችን ይደግፉ እና ዛሬ ለውጥ ያድርጉ። በእርስዎ ማህበረሰብ ውስጥ ኢንቨስት ያድርጉ፣ ለወደፊቱ ኢንቨስት ያድርጉ።', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB)', 'Implementing major IT technologies that are convenient for its residents and visitors; seeing Addis Ababa as a sustainable and resilient city.', 'Biiroo Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB)', 'teeknooloojiiwwan IT gurguddoo jiraattotaa fi daawwattoota isaaf mijatoo ta’an hojiirra oolchuu;', '2023-08-30 02:29:20', '2023-08-31 14:19:59', NULL, 0),
 (5, '-2023-08-30-64ef36b382ac3.jpg', 'የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ (ITDB)', 'አዳዲስ ሀሳቦችን ይደግፉ እና ዛሬ ለውጥ ያድርጉ። በእርስዎ ማህበረሰብ ውስጥ ኢንቨስት ያድርጉ፣ ለወደፊቱ ኢንቨስት ያድርጉ።', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB)', 'Implementing major IT technologies that are convenient for its residents and visitors; seeing Addis Ababa as a sustainable and resilient city.', 'Biiroo Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB)', 'teeknooloojiiwwan IT gurguddoo jiraattotaa fi daawwattoota isaaf mijatoo ta’an hojiirra oolchuu;', '2023-08-30 09:31:47', '2023-08-31 14:16:14', NULL, 0);
@@ -141,19 +177,11 @@ CREATE TABLE IF NOT EXISTS `comments` (
   `email` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `content` longtext COLLATE utf8mb4_unicode_ci,
   `blog_id` bigint(20) UNSIGNED DEFAULT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT '0',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `comments`
---
-
-INSERT INTO `comments` (`id`, `name`, `email`, `content`, `blog_id`, `created_at`, `updated_at`) VALUES
-(1, 'Biruk Fekade', 'bkfekade@gmail.com', 'I am amazed by this', 12, '2023-08-30 07:40:24', '2023-08-30 07:40:24'),
-(2, 'Biruk Fekade', 'bkfekade@gmail.com', 'I am amazed by this', 12, '2023-08-30 07:40:30', '2023-08-30 07:40:30'),
-(3, 'Lacota Leonard', 'vosawapery@mailinator.com', 'A qui enim ipsum de', 12, '2023-08-30 09:13:46', '2023-08-30 09:13:46');
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -209,7 +237,7 @@ CREATE TABLE IF NOT EXISTS `departments` (
   `user_id` int(11) NOT NULL DEFAULT '1',
   `status` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `departments`
@@ -220,7 +248,8 @@ INSERT INTO `departments` (`id`, `department_name`, `slug`, `description`, `dire
 (2, 'Smart City Sector /Deputy Head/', 'smart-city-sector-deputy-head', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009. The agency had been incorporated with the Technique and Vocational Training Agency and acquired a bureau structure as a result of the restructuring of the city\'s executive bodies in September 2019 GC. The institution has been carrying out various activities since the time it is established in the level of agency up to these days with a view to realize the vision to see building up of bridge to transform the city to overall ICT.', 'Dr. Tulu Tilahun', 'dr-tulu-tilahun-2023-08-30-64ef2d277cdda.jpg', 'dr-tulu-tilahun-2023-08-30-64ef2d2793bae.jpg', 'Ato Lemma', 'fa-regular fa-lightbulb', 'dr-tulu-tilahun-2023-08-29-64ee56d682f52.jpg', '2023-08-29 17:36:38', '2023-08-30 08:51:03', 1, 1),
 (3, 'Innovation and Technology Development Sector /Deputy Head/', 'innovation-and-technology-development-sector-deputy-head', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009. The agency had been incorporated with the Technique and Vocational Training Agency and acquired a bureau structure as a result of the restructuring of the city\'s executive bodies in September 2019 GC. The institution has been carrying out various activities since the time it is established in the level of agency up to these days with a view to realize the vision to see building up of bridge to transform the city to overall ICT.', 'Ato Yemane Desalegn', 'ato-lemma-2023-08-29-64ee57190b361.jpg', 'ato-lemma-2023-08-29-64ee57190b9ee.jpg', 'Ato Lemma', 'fa-regular fa-lightbulb', 'ato-yemane-desalegn-2023-08-29-64ee57190821d.jpg', '2023-08-29 17:37:45', '2023-08-29 17:37:45', 1, 1),
 (4, 'Information Technology Operation and Service Sector /Deputy Head/', 'information-technology-operation-and-service-sector-deputy-head', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009. The agency had been incorporated with the Technique and Vocational Training Agency and acquired a bureau structure as a result of the restructuring of the city\'s executive bodies in September 2019 GC. The institution has been carrying out various activities since the time it is established in the level of agency up to these days with a view to realize the vision to see building up of bridge to transform the city to overall ICT.', 'Ato Mihretu Desalegn', 'ato-lemma-2023-08-29-64ee5742a19a5.jpg', 'ato-lemma-2023-08-29-64ee5742a5f32.jpg', 'Ato Lemma', 'fa-regular fa-lightbulb', 'ato-mihretu-desalegn-2023-08-29-64ee5742a1274.jpg', '2023-08-29 17:38:26', '2023-08-29 17:38:26', 1, 1),
-(5, 'Sample 1', 'sample-1', 'The description goes here', 'Ato Solomon Amare', 'ato-lemma-2023-08-30-64ef34d7eed23.jpg', 'ato-lemma-2023-08-30-64ef34d7ef314.jpg', 'Ato Lemma', 'fa-regular fa-lightbulb', 'ato-solomon-amare-2023-08-30-64ef34d7ee63c.jpg', '2023-08-30 09:23:51', '2023-09-01 04:57:24', 1, 0);
+(6, 'Kermit Yates', 'kermit-yates', 'Deserunt distinctio', 'Brielle Abbott', 'paula-barr-2023-09-05-64f6cefbdfa46.png', 'paula-barr-2023-09-05-64f6cefbe0367.png', 'Paula Barr', 'on-ios-analytics-outline', 'brielle-abbott-2023-09-05-64f6cefbdb7e0.png', '2023-09-05 03:47:23', '2023-09-05 03:47:23', 1, 1),
+(7, 'Azalia Delaney', 'azalia-delaney', 'Facilis tenetur et d', 'Serena Clayton', 'keegan-pate-2023-09-05-64f6cf36146db.jpg', 'keegan-pate-2023-09-05-64f6cf3615481.png', 'Keegan Pate', 'fa-regular fa-lightbulb', 'serena-clayton-2023-09-05-64f6cf36140ed.jpg', '2023-09-05 03:48:22', '2023-09-05 03:48:22', 1, 1);
 
 -- --------------------------------------------------------
 
@@ -243,14 +272,16 @@ CREATE TABLE IF NOT EXISTS `directorates` (
   `updated_at` timestamp NULL DEFAULT NULL,
   `status` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `directorates`
 --
 
 INSERT INTO `directorates` (`id`, `name`, `slug`, `department_id`, `description`, `message`, `photo`, `director_name`, `director_photo`, `created_at`, `updated_at`, `status`) VALUES
-(1, 'Innovation and Technology Capacity Building and Training Directorate', 'innovation-and-technology-capacity-building-and-training-directorate', 1, 'The Directorate of Software and Platform Development is in charge of creating an architectural framework for the entire city and software that adheres to international standards, conducting and analyzing feasibility analyses for software development, choosing appropriate technologies, and creating system designs for various software systems, portals/websites, databases/data warehouses, and mobile applications; development of e-learning; platform for geographic information systems; It is in the spotlight for creating open data portals, digitizing e-government data, and integrating the systems that have been created.', 'The Directorate of Software and Platform Development is in charge of creating an architectural framework for the entire city and software that adheres to international standards, conducting and analyzing feasibility analyses for software development, choosing appropriate technologies, and creating system designs for various software systems, portals/websites, databases/data warehouses, and mobile applications; development of e-learning; platform for geographic information systems; It is in the spotlight for creating open data portals, digitizing e-government data, and integrating the systems that have been created.', NULL, 'Dr Tulu Tilahun', 'dr-tulu-tilahun-2023-08-29-64ee5ce1be241.jpg', '2023-08-29 18:02:25', '2023-09-01 04:56:20', 1);
+(1, 'Innovation and Technology Capacity Building and Training Directorate', 'innovation-and-technology-capacity-building-and-training-directorate', 1, 'The Directorate of Software and Platform Development is in charge of creating an architectural framework for the entire city and software that adheres to international standards, conducting and analyzing feasibility analyses for software development, choosing appropriate technologies, and creating system designs for various software systems, portals/websites, databases/data warehouses, and mobile applications; development of e-learning; platform for geographic information systems; It is in the spotlight for creating open data portals, digitizing e-government data, and integrating the systems that have been created.', 'The Directorate of Software and Platform Development is in charge of creating an architectural framework for the entire city and software that adheres to international standards, conducting and analyzing feasibility analyses for software development, choosing appropriate technologies, and creating system designs for various software systems, portals/websites, databases/data warehouses, and mobile applications; development of e-learning; platform for geographic information systems; It is in the spotlight for creating open data portals, digitizing e-government data, and integrating the systems that have been created.', NULL, 'Dr Tulu Tilahun', 'dr-tulu-tilahun-2023-08-29-64ee5ce1be241.jpg', '2023-08-29 18:02:25', '2023-09-01 04:56:20', 1),
+(2, 'Innovation and Technology Capacity ', 'innovation-and-technology-capacity-building-and-training-directorate', 1, 'The Directorate of Software and Platform Development is in charge of creating an architectural framework for the entire city and software that adheres to international standards, conducting and analyzing feasibility analyses for software development, choosing appropriate technologies, and creating system designs for various software systems, portals/websites, databases/data warehouses, and mobile applications; development of e-learning; platform for geographic information systems; It is in the spotlight for creating open data portals, digitizing e-government data, and integrating the systems that have been created.', 'The Directorate of Software and Platform Development is in charge of creating an architectural framework for the entire city and software that adheres to international standards, conducting and analyzing feasibility analyses for software development, choosing appropriate technologies, and creating system designs for various software systems, portals/websites, databases/data warehouses, and mobile applications; development of e-learning; platform for geographic information systems; It is in the spotlight for creating open data portals, digitizing e-government data, and integrating the systems that have been created.', NULL, 'Dr Tulu Tilahun', 'dr-tulu-tilahun-2023-08-29-64ee5ce1be241.jpg', '2023-08-29 18:02:25', '2023-09-01 04:56:20', 1),
+(3, 'beruk fekade smart', 'beruk-fekade-smart', 4, 'bkfekade@gmail.com', 'bkfekade@gmail.com', NULL, 'beruk', 'beruk-fekade-smart-2023-09-03-64f44bc48ad13.png', '2023-09-03 05:38:54', '2023-09-03 06:03:00', 1);
 
 -- --------------------------------------------------------
 
@@ -392,7 +423,7 @@ CREATE TABLE IF NOT EXISTS `galleries` (
 --
 
 INSERT INTO `galleries` (`id`, `name`, `image`, `gallery_category_id`, `created_at`, `updated_at`, `deleted_at`, `status`) VALUES
-(1, NULL, '\"1693143122377347385086_3640238176256747_2634138641458688203_n.jpg\"', NULL, '2023-08-27 10:32:03', '2023-08-27 10:32:03', NULL, 1),
+(1, NULL, '\"1693143122377347385086_3640238176256747_2634138641458688203_n.jpg\"', NULL, '2022-08-27 10:32:03', '2022-08-27 10:32:03', NULL, 1),
 (2, NULL, '\"1693143122379347387878_1238966506746985_285328486412111298_n.jpg\"', NULL, '2023-08-27 10:32:03', '2023-08-27 10:32:03', NULL, 1),
 (3, NULL, '\"1693143122380347389824_3036073496524822_1035794266220386046_n.jpg\"', NULL, '2023-08-27 10:32:03', '2023-08-27 10:32:03', NULL, 1),
 (4, NULL, '\"1693143122382347390561_1321991318385729_4252976463739251066_n.jpg\"', NULL, '2023-08-27 10:32:04', '2023-08-27 10:32:04', NULL, 1),
@@ -510,7 +541,7 @@ CREATE TABLE IF NOT EXISTS `logs` (
   `deleted_at` timestamp NULL DEFAULT NULL,
   `status` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=117 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=134 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `logs`
@@ -632,7 +663,24 @@ INSERT INTO `logs` (`id`, `action`, `user_id`, `created_at`, `updated_at`, `dele
 (113, 'A New History Created', 1, '2023-09-01 10:05:53', '2023-09-01 10:05:53', NULL, 1),
 (114, 'A New History Created', 1, '2023-09-01 10:06:24', '2023-09-01 10:06:24', NULL, 1),
 (115, 'A New History Created', 1, '2023-09-01 10:06:52', '2023-09-01 10:06:52', NULL, 1),
-(116, 'A New History Created', 1, '2023-09-01 10:07:37', '2023-09-01 10:07:37', NULL, 1);
+(116, 'A New History Created', 1, '2023-09-01 10:07:37', '2023-09-01 10:07:37', NULL, 1),
+(117, 'A New Directorate Created', 1, '2023-09-03 05:38:54', '2023-09-03 05:38:54', NULL, 1),
+(118, 'A Directorate updated', 1, '2023-09-03 06:03:00', '2023-09-03 06:03:00', NULL, 1),
+(119, 'A new user created', 8, '2023-09-03 18:03:24', '2023-09-03 18:03:24', NULL, 1),
+(120, 'A Banner activated / deactivated', 8, '2023-09-04 03:27:25', '2023-09-04 03:27:25', NULL, 1),
+(121, 'A new user created', 8, '2023-09-04 03:35:32', '2023-09-04 03:35:32', NULL, 1),
+(122, 'A new user created', 2, '2023-09-04 09:02:25', '2023-09-04 09:02:25', NULL, 1),
+(123, 'A New Vacancy Created', 11, '2023-09-04 09:22:46', '2023-09-04 09:22:46', NULL, 1),
+(124, 'General site setting changed', 11, '2023-09-04 15:51:01', '2023-09-04 15:51:01', NULL, 1),
+(125, 'General site setting changed', 11, '2023-09-04 15:52:11', '2023-09-04 15:52:11', NULL, 1),
+(126, 'General site setting changed', 11, '2023-09-04 15:56:31', '2023-09-04 15:56:31', NULL, 1),
+(127, 'General site setting changed', 11, '2023-09-04 15:57:08', '2023-09-04 15:57:08', NULL, 1),
+(128, 'A new user created', 11, '2023-09-05 02:23:09', '2023-09-05 02:23:09', NULL, 1),
+(129, 'A New Department Created', 11, '2023-09-05 03:47:23', '2023-09-05 03:47:23', NULL, 1),
+(130, 'A New Department Created', 11, '2023-09-05 03:48:22', '2023-09-05 03:48:22', NULL, 1),
+(131, 'General site setting changed', 11, '2023-09-05 05:13:32', '2023-09-05 05:13:32', NULL, 1),
+(132, 'General site setting changed', 11, '2023-09-05 05:14:45', '2023-09-05 05:14:45', NULL, 1),
+(133, 'General site setting changed', 11, '2023-09-05 05:34:57', '2023-09-05 05:34:57', NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -678,7 +726,7 @@ CREATE TABLE IF NOT EXISTS `migrations` (
   `migration` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=62 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=65 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `migrations`
@@ -694,7 +742,7 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (11, '2023_08_25_174535_create_blogs_table', 7),
 (13, '2023_08_26_145000_create_testimonies_table', 9),
 (14, '2023_08_26_145545_create_partners_table', 10),
-(34, '2023_08_26_150328_create_comments_table', 25),
+(64, '2023_08_26_150328_create_comments_table', 34),
 (16, '2023_08_25_192914_create_contacts_table', 12),
 (18, '2023_08_25_174553_create_event_categories_table', 13),
 (20, '2023_08_25_174558_create_events_table', 14),
@@ -715,7 +763,9 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (54, '2023_08_31_121323_create_media_table', 27),
 (55, '2023_08_31_121323_create_permission_tables', 27),
 (57, '2023_08_31_124647_add_columns', 28),
-(58, '2023_09_01_082111_add_service_icon', 29);
+(58, '2023_09_01_082111_add_service_icon', 29),
+(62, '2023_09_03_175341_create_vacancies_table', 32),
+(63, '2023_09_03_175350_create_applications_table', 33);
 
 -- --------------------------------------------------------
 
@@ -746,6 +796,17 @@ CREATE TABLE IF NOT EXISTS `model_has_roles` (
   PRIMARY KEY (`role_id`,`model_id`,`model_type`),
   KEY `model_has_roles_model_id_model_type_index` (`model_id`,`model_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `model_has_roles`
+--
+
+INSERT INTO `model_has_roles` (`role_id`, `model_type`, `model_id`) VALUES
+(4, 'App\\Models\\User', 8),
+(3, 'App\\Models\\User', 9),
+(3, 'App\\Models\\User', 10),
+(4, 'App\\Models\\User', 11),
+(3, 'App\\Models\\User', 12);
 
 -- --------------------------------------------------------
 
@@ -805,13 +866,6 @@ CREATE TABLE IF NOT EXISTS `password_reset_tokens` (
   PRIMARY KEY (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `password_reset_tokens`
---
-
-INSERT INTO `password_reset_tokens` (`email`, `token`, `created_at`) VALUES
-('bkfekade@gmail.com', '$2y$10$dtHK6/7nw2RR9mZwiwQUQuHU/gXqlDPsKMOsCTGb3qjVwgB/ZY41e', '2023-08-31 13:44:09');
-
 -- --------------------------------------------------------
 
 --
@@ -827,7 +881,128 @@ CREATE TABLE IF NOT EXISTS `permissions` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `permissions_name_guard_name_unique` (`name`,`guard_name`)
-) ENGINE=InnoDB AUTO_INCREMENT=68 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=440 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `permissions`
+--
+
+INSERT INTO `permissions` (`id`, `name`, `guard_name`, `created_at`, `updated_at`) VALUES
+(325, 'gallerycategory_access', 'web', '2023-09-03 17:55:54', '2023-09-03 17:55:54'),
+(326, 'gallerycategory_create', 'web', '2023-09-03 17:55:54', '2023-09-03 17:55:54'),
+(327, 'gallerycategory_show', 'web', '2023-09-03 17:55:54', '2023-09-03 17:55:54'),
+(328, 'gallerycategory_edit', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(329, 'gallerycategory_delete', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(330, 'role_create', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(331, 'role_edit', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(332, 'role_show', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(333, 'role_delete', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(334, 'role_access', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(335, 'user_create', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(336, 'user_edit', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(337, 'user_show', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(338, 'user_delete', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(339, 'user_access', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(340, 'dashboard_access', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(341, 'banner_create', 'web', '2023-09-03 17:55:55', '2023-09-03 17:55:55'),
+(342, 'banner_edit', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(343, 'banner_show', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(344, 'banner_delete', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(345, 'banner_access', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(346, 'blog_create', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(347, 'blog_edit', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(348, 'blog_show', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(349, 'blog_delete', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(350, 'blog_access', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(351, 'blogcategory_access', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(352, 'blogcategory_create', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(353, 'blogcategory_show', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(354, 'blogcategory_edit', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(355, 'blogcategory_delete', 'web', '2023-09-03 17:55:56', '2023-09-03 17:55:56'),
+(356, 'contact_create', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(357, 'contact_edit', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(358, 'contact_show', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(359, 'contact_delete', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(360, 'contact_access', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(361, 'sector_create', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(362, 'sector_edit', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(363, 'sector_show', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(364, 'sector_delete', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(365, 'sector_access', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(366, 'directorate_access', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(367, 'directorate_create', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(368, 'directorate_show', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(369, 'directorate_edit', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(370, 'directorate_delete', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(371, 'event_access', 'web', '2023-09-03 17:55:57', '2023-09-03 17:55:57'),
+(372, 'event_create', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(373, 'event_show', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(374, 'event_edit', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(375, 'event_delete', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(376, 'eventcategory_access', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(377, 'eventcategory_create', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(378, 'eventcategory_show', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(379, 'eventcategory_edit', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(380, 'eventcategory_delete', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(381, 'faq_access', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(382, 'faq_create', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(383, 'faq_show', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(384, 'faq_edit', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(385, 'faq_delete', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(386, 'gallery_access', 'web', '2023-09-03 17:55:58', '2023-09-03 17:55:58'),
+(387, 'gallery_create', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(388, 'gallery_show', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(389, 'gallery_edit', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(390, 'gallery_delete', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(391, 'setting_access', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(392, 'setting_create', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(393, 'setting_show', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(394, 'setting_edit', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(395, 'setting_delete', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(396, 'history_access', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(397, 'history_create', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(398, 'history_show', 'web', '2023-09-03 17:55:59', '2023-09-03 17:55:59'),
+(399, 'history_edit', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(400, 'history_delete', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(401, 'log_access', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(402, 'log_create', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(403, 'log_show', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(404, 'log_delete', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(405, 'partner_access', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(406, 'partner_create', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(407, 'partner_show', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(408, 'partner_edit', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(409, 'partner_delete', 'web', '2023-09-03 17:56:00', '2023-09-03 17:56:00'),
+(410, 'publication_access', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(411, 'publication_create', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(412, 'publication_show', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(413, 'publication_edit', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(414, 'publication_delete', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(415, 'publicationcategory_access', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(416, 'publicationcategory_create', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(417, 'publicationcategory_show', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(418, 'publicationcategory_edit', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(419, 'publicationcategory_delete', 'web', '2023-09-03 17:56:01', '2023-09-03 17:56:01'),
+(420, 'service_access', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(421, 'service_create', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(422, 'service_show', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(423, 'service_edit', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(424, 'service_delete', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(425, 'testimony_access', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(426, 'testimony_create', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(427, 'testimony_show', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(428, 'testimony_edit', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(429, 'testimony_delete', 'web', '2023-09-03 17:56:02', '2023-09-03 17:56:02'),
+(430, 'vacancy_access', 'web', NULL, NULL),
+(431, 'vacancy_create', 'web', NULL, NULL),
+(432, 'vacancy_show', 'web', NULL, NULL),
+(433, 'vacancy_edit', 'web', NULL, NULL),
+(434, 'vacancy_delete', 'web', NULL, NULL),
+(435, 'application_access', 'web', NULL, NULL),
+(436, 'application_create', 'web', NULL, NULL),
+(437, 'application_show', 'web', NULL, NULL),
+(438, 'application_edit', 'web', NULL, NULL),
+(439, 'application_delete', 'web', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -928,7 +1103,16 @@ CREATE TABLE IF NOT EXISTS `roles` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `roles_name_guard_name_unique` (`name`,`guard_name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `roles`
+--
+
+INSERT INTO `roles` (`id`, `name`, `guard_name`, `created_at`, `updated_at`) VALUES
+(3, 'Editor', 'web', '2023-09-03 14:42:47', '2023-09-04 09:05:12'),
+(4, 'Super Admin', 'web', '2023-09-03 17:56:03', '2023-09-03 17:56:03'),
+(5, 'User', 'web', '2023-09-03 17:56:03', '2023-09-03 17:56:03');
 
 -- --------------------------------------------------------
 
@@ -943,6 +1127,246 @@ CREATE TABLE IF NOT EXISTS `role_has_permissions` (
   PRIMARY KEY (`permission_id`,`role_id`),
   KEY `role_has_permissions_role_id_foreign` (`role_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `role_has_permissions`
+--
+
+INSERT INTO `role_has_permissions` (`permission_id`, `role_id`) VALUES
+(325, 3),
+(326, 3),
+(327, 3),
+(328, 3),
+(329, 3),
+(342, 3),
+(345, 3),
+(347, 3),
+(350, 3),
+(365, 3),
+(366, 3),
+(367, 3),
+(370, 3),
+(386, 3),
+(325, 4),
+(326, 4),
+(327, 4),
+(328, 4),
+(329, 4),
+(330, 4),
+(331, 4),
+(332, 4),
+(333, 4),
+(334, 4),
+(335, 4),
+(336, 4),
+(337, 4),
+(338, 4),
+(339, 4),
+(340, 4),
+(341, 4),
+(342, 4),
+(343, 4),
+(344, 4),
+(345, 4),
+(346, 4),
+(347, 4),
+(348, 4),
+(349, 4),
+(350, 4),
+(351, 4),
+(352, 4),
+(353, 4),
+(354, 4),
+(355, 4),
+(356, 4),
+(357, 4),
+(358, 4),
+(359, 4),
+(360, 4),
+(361, 4),
+(362, 4),
+(363, 4),
+(364, 4),
+(365, 4),
+(366, 4),
+(367, 4),
+(368, 4),
+(369, 4),
+(370, 4),
+(371, 4),
+(372, 4),
+(373, 4),
+(374, 4),
+(375, 4),
+(376, 4),
+(377, 4),
+(378, 4),
+(379, 4),
+(380, 4),
+(381, 4),
+(382, 4),
+(383, 4),
+(384, 4),
+(385, 4),
+(386, 4),
+(387, 4),
+(388, 4),
+(389, 4),
+(390, 4),
+(391, 4),
+(392, 4),
+(393, 4),
+(394, 4),
+(395, 4),
+(396, 4),
+(397, 4),
+(398, 4),
+(399, 4),
+(400, 4),
+(401, 4),
+(402, 4),
+(403, 4),
+(404, 4),
+(405, 4),
+(406, 4),
+(407, 4),
+(408, 4),
+(409, 4),
+(410, 4),
+(411, 4),
+(412, 4),
+(413, 4),
+(414, 4),
+(415, 4),
+(416, 4),
+(417, 4),
+(418, 4),
+(419, 4),
+(420, 4),
+(421, 4),
+(422, 4),
+(423, 4),
+(424, 4),
+(425, 4),
+(426, 4),
+(427, 4),
+(428, 4),
+(429, 4),
+(430, 4),
+(431, 4),
+(432, 4),
+(433, 4),
+(434, 4),
+(435, 4),
+(436, 4),
+(437, 4),
+(438, 4),
+(439, 4),
+(325, 5),
+(326, 5),
+(327, 5),
+(328, 5),
+(329, 5),
+(330, 5),
+(331, 5),
+(332, 5),
+(333, 5),
+(334, 5),
+(335, 5),
+(336, 5),
+(337, 5),
+(338, 5),
+(339, 5),
+(340, 5),
+(341, 5),
+(342, 5),
+(343, 5),
+(344, 5),
+(345, 5),
+(346, 5),
+(347, 5),
+(348, 5),
+(349, 5),
+(350, 5),
+(351, 5),
+(352, 5),
+(353, 5),
+(354, 5),
+(355, 5),
+(356, 5),
+(357, 5),
+(358, 5),
+(359, 5),
+(360, 5),
+(361, 5),
+(362, 5),
+(363, 5),
+(364, 5),
+(365, 5),
+(366, 5),
+(367, 5),
+(368, 5),
+(369, 5),
+(370, 5),
+(371, 5),
+(372, 5),
+(373, 5),
+(374, 5),
+(375, 5),
+(376, 5),
+(377, 5),
+(378, 5),
+(379, 5),
+(380, 5),
+(381, 5),
+(382, 5),
+(383, 5),
+(384, 5),
+(385, 5),
+(386, 5),
+(387, 5),
+(388, 5),
+(389, 5),
+(390, 5),
+(391, 5),
+(392, 5),
+(393, 5),
+(394, 5),
+(395, 5),
+(396, 5),
+(397, 5),
+(398, 5),
+(399, 5),
+(400, 5),
+(401, 5),
+(402, 5),
+(403, 5),
+(404, 5),
+(405, 5),
+(406, 5),
+(407, 5),
+(408, 5),
+(409, 5),
+(410, 5),
+(411, 5),
+(412, 5),
+(413, 5),
+(414, 5),
+(415, 5),
+(416, 5),
+(417, 5),
+(418, 5),
+(419, 5),
+(420, 5),
+(421, 5),
+(422, 5),
+(423, 5),
+(424, 5),
+(425, 5),
+(426, 5),
+(427, 5),
+(428, 5),
+(429, 5);
 
 -- --------------------------------------------------------
 
@@ -1068,7 +1492,7 @@ CREATE TABLE IF NOT EXISTS `settings` (
 --
 
 INSERT INTO `settings` (`id`, `siteTitle`, `SiteMoto`, `logo_transparent`, `logo_white`, `logo_footer`, `favicon`, `keywords`, `sitedescription`, `no_livers`, `no_projects`, `no_services`, `no_hours`, `no_social`, `footer_note`, `contact_note`, `about_note`, `about_image`, `vision`, `mission`, `objectives`, `values`, `focuses`, `footer_note_am`, `contact_note_am`, `about_note_am`, `vision_am`, `mission_am`, `objectives_am`, `values_am`, `focuses_am`, `footer_note_or`, `contact_note_or`, `about_note_or`, `vision_or`, `mission_or`, `objectives_or`, `values_or`, `focuses_or`, `phone`, `emailNoReply`, `emailInfo`, `google_map`, `about_us`, `facebook`, `instagram`, `youtube`, `telegram`, `twitter`, `whatsapp`, `created_at`, `updated_at`, `deleted_at`) VALUES
-(1, 'IDTB', 'Address will be here', 'idtb-2023-08-29-64ede96758b84.png', 'idtb-2023-08-29-64ede9675d422.png', 'idtb-2023-08-29-64ede9675db8b.png', 'idtb-2023-08-29-64ede967650ce.png', 'Smart city, Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009.', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009.', '40000', '8988', '78', '2900', '10000', '<p>Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009.</p>', '<p>Feel free to contact us for any inquiries.</p>', '<p>Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009. The agency had been incorporated with the Technique and Vocational Training Agency and acquired a bureau structure as a result of the restructuring of the city&#39;s executive bodies in September 2019 GC. The institution has been carrying out various activities since the time it is established in the level of agency up to these days with a view to realize the vision to see building up of bridge to transform the city to overall ICT.</p>', NULL, '<p>By 2025, implementing major IT technologies that are convenient for its residents and visitors; seeing Addis Ababa as a sustainable and resilient city.</p>', '<p>Ensuring the benefit of the residents and visitors of Addis Ababa by implementing information technology infrastructures supported by research and, enhancing secure systems and expanding digital services.</p>', '<ul>\r\n	<li>Availability</li>\r\n	<li>Affordability</li>\r\n	<li>Accessibility</li>\r\n	<li>Sustainability</li>\r\n	<li>Resilient</li>\r\n	<li>Advocate Technologies</li>\r\n	<li>Economically Thrive</li>\r\n	<li>Environmental Friendly</li>\r\n	<li>Health and Safety</li>\r\n	<li>Quality of Life</li>\r\n</ul>', '<ul>\r\n	<li>Availability</li>\r\n	<li>Affordability</li>\r\n	<li>Accessibility</li>\r\n	<li>Sustainability</li>\r\n	<li>Resilient</li>\r\n	<li>Advocate Technologies</li>\r\n	<li>Economically Thrive</li>\r\n	<li>Environmental Friendly</li>\r\n	<li>Health and Safety</li>\r\n	<li>Quality of Life</li>\r\n</ul>', '<p>Customer satisfaction, Innovation.</p>', '<p>የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ በአዋጅ ቁጥር 11/2009 በኤጀንሲነት የተቋቋመው በመጀመሪያ በሚያዝያ 2009 ዓ.ም.</p>', '<p>Delivering innovative solutions and exceeding expectations</p>', '<p>የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ በአዋጅ ቁጥር 11/2009 በኤጀንሲነት የተቋቋመው በመጀመሪያ በሚያዝያ 2009 ዓ.ም. ኤጀንሲው ከቴክኒክና ሙያ ማሰልጠኛ ኤጀንሲ ጋር በመዋሃድ የቢሮ መዋቅር አግኝቷል። ተቋሙ ድልድይ በመገንባት ከተማዋን ወደ አጠቃላይ የአይሲቲ የማሸጋገር ራዕይ እውን ለማድረግ በኤጀንሲ ደረጃ ከተቋቋመበት ጊዜ አንስቶ እስከ አሁን ድረስ የተለያዩ ተግባራትን ሲያከናውን ቆይቷል።</p>', '<p>በ 2025 ዋና ዋና የአይቲ ቴክኖሎጂዎችን በመተግበር ለነዋሪዎቿ እና ለጎብኚዎች ምቹ; አዲስ አበባን እንደ ዘላቂ እና የማይበገር ከተማ ማየት።</p>', '<p>የኢንፎርሜሽን ቴክኖሎጂ መሠረተ ልማቶችን በጥናት የተደገፈ በመተግበር እና አስተማማኝ አሰራርን በማሳደግ እና የዲጂታል አገልግሎቶችን በማስፋፋት የአዲስ አበባ ነዋሪዎችንና ጎብኝዎችን ተጠቃሚነት ማረጋገጥ።</p>', '<ul>\r\n	<li>ተገኝነት</li>\r\n	<li>ተመጣጣኝነት</li>\r\n	<li>ተደራሽነት</li>\r\n	<li>ዘላቂነት</li>\r\n	<li>የሚቋቋም</li>\r\n	<li>ተሟጋች ቴክኖሎጂዎች</li>\r\n	<li>በኢኮኖሚ እድገት</li>\r\n	<li>ለአካባቢ ተስማሚ</li>\r\n	<li>ጤና እና ደህንነት</li>\r\n	<li>የህይወት ጥራት</li>\r\n</ul>', '<ul>\r\n	<li>ተገኝነት</li>\r\n	<li>ተመጣጣኝነት</li>\r\n	<li>ተደራሽነት</li>\r\n	<li>ዘላቂነት</li>\r\n	<li>የሚቋቋም</li>\r\n	<li>ተሟጋች ቴክኖሎጂዎች</li>\r\n	<li>በኢኮኖሚ እድገት</li>\r\n	<li>ለአካባቢ ተስማሚ</li>\r\n	<li>ጤና እና ደህንነት</li>\r\n	<li>የህይወት ጥራት</li>\r\n</ul>', '<p>Delivering innovative solutions and exceeding expectations</p>', '<p>Biiroon Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB) dhaabbata mootummaa jalqaba Ebla 2009 GC labsii lakk.</p>', '<p>Delivering innovative solutions and exceeding expectations</p>', '<p>Biiroon Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB) dhaabbata mootummaa jalqaba Ebla 2009 GC labsii lakk. Ejensichi Ejensii Leenjii Teeknikaa fi Ogummaa waliin kan makame yoo ta&rsquo;u, sababa gurmaa&rsquo;insa qaamolee raawwachiiftuu magaalichaa Adoolessa bara 2019 GC caasaa biiroo argateera. Dhaabbatichi yeroo hundeeffamee kaasee sadarkaa ejensiitiin hanga guyyoota kanatti hojiiwwan adda addaa raawwachaa kan ture yoo ta&rsquo;u, mul&rsquo;ata ijaarsa riqicha magaalattii gara TQO waliigalaatti jijjiiruu arguuf mul&rsquo;atu dhugoomsuudhaaf yaadameeti.</p>', '<p>Bara 2025tti teeknooloojiiwwan IT gurguddoo jiraattotaa fi daawwattoota isaaf mijatan hojiirra oolchuu; Addis Ababa akka magaalaa itti fufiinsa qabuu fi dandamattuutti ilaaluun.</p>', '<p>Bu&rsquo;uuraalee teeknooloojii odeeffannoo qorannoodhaan deeggaraman hojiirra oolchuu fi, sirnoota nageenya qaban guddisuu fi tajaajila dijitaalaa babal&rsquo;isuudhaan jiraattotaa fi daawwattoota Addis Ababaa mirkaneessuu.</p>', '<ul>\r\n	<li>Argamuu</li>\r\n	<li>Gatii madaalawaa</li>\r\n	<li>Dhaqqabummaa</li>\r\n	<li>Itti fufiinsa</li>\r\n	<li>Dandeettii</li>\r\n	<li>Teeknooloojiiwwan leellisuu</li>\r\n	<li>Diinagdeen ni dagaagu</li>\r\n	<li>Naannoodhaaf mijachuu</li>\r\n	<li>Fayyaa fi Nageenya</li>\r\n	<li>Qulqullina Jireenyaa</li>\r\n</ul>', '<ul>\r\n	<li>Argamuu</li>\r\n	<li>Gatii madaalawaa</li>\r\n	<li>Dhaqqabummaa</li>\r\n	<li>Itti fufiinsa</li>\r\n	<li>Dandeettii</li>\r\n	<li>Teeknooloojiiwwan leellisuu</li>\r\n	<li>Diinagdeen ni dagaagu</li>\r\n	<li>Naannoodhaaf mijachuu</li>\r\n	<li>Fayyaa fi Nageenya</li>\r\n	<li>Qulqullina Jireenyaa</li>\r\n</ul>', '<p>Delivering innovative solutions and exceeding expectations</p>', '+1234567890', 'noreply@example.com', 'info@example.com', 'https://maps.google.com/example', NULL, 'https://www.facebook.com/example', 'https://www.instagram.com/example', 'https://youtu.be/VRRPy-yEKRM?si=L5n4NRSIZkd75hZB', 'https://t.me/example', 'https://twitter.com/example', 'https://www.whatsapp.com/', '2023-08-26 06:32:12', '2023-08-30 06:23:55', NULL);
+(1, 'IDTB', 'Addis Ababa, 5 Kilo', 'idtb-2023-09-05-64f6e32cd6b10.png', 'idtb-2023-09-04-64f6285f48d89.png', 'idtb-2023-09-04-64f62884c752e.jpg', 'idtb-2023-09-05-64f6e8312640c.png', 'Smart city, Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009.', 'Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009.', '40000', '8988', '78', '2900', '10000', '<p>Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009.</p>', '<p>Feel free to contact us for any inquiries.</p>', '<p>Addis Ababa City Innovation and Technology Development Bureau (ITDB) is a government organization that was originally constituted as an agency in April 2009 GC under proclamation No. 11/2009. The agency had been incorporated with the Technique and Vocational Training Agency and acquired a bureau structure as a result of the restructuring of the city&#39;s executive bodies in September 2019 GC. The institution has been carrying out various activities since the time it is established in the level of agency up to these days with a view to realize the vision to see building up of bridge to transform the city to overall ICT.</p>', NULL, '<p>By 2025, implementing major IT technologies that are convenient for its residents and visitors; seeing Addis Ababa as a sustainable and resilient city.</p>', '<p>Ensuring the benefit of the residents and visitors of Addis Ababa by implementing information technology infrastructures supported by research and, enhancing secure systems and expanding digital services.</p>', '<ul>\r\n	<li>Availability</li>\r\n	<li>Affordability</li>\r\n	<li>Accessibility</li>\r\n	<li>Sustainability</li>\r\n	<li>Resilient</li>\r\n	<li>Advocate Technologies</li>\r\n	<li>Economically Thrive</li>\r\n	<li>Environmental Friendly</li>\r\n	<li>Health and Safety</li>\r\n	<li>Quality of Life</li>\r\n</ul>', '<ul>\r\n	<li>Availability</li>\r\n	<li>Affordability</li>\r\n	<li>Accessibility</li>\r\n	<li>Sustainability</li>\r\n	<li>Resilient</li>\r\n	<li>Advocate Technologies</li>\r\n	<li>Economically Thrive</li>\r\n	<li>Environmental Friendly</li>\r\n	<li>Health and Safety</li>\r\n	<li>Quality of Life</li>\r\n</ul>', '<p>Customer satisfaction, Innovation.</p>', '<p>የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ በአዋጅ ቁጥር 11/2009 በኤጀንሲነት የተቋቋመው በመጀመሪያ በሚያዝያ 2009 ዓ.ም.</p>', '<p>Delivering innovative solutions and exceeding expectations</p>', '<p>የአዲስ አበባ ከተማ ኢኖቬሽንና ቴክኖሎጂ ልማት ቢሮ በአዋጅ ቁጥር 11/2009 በኤጀንሲነት የተቋቋመው በመጀመሪያ በሚያዝያ 2009 ዓ.ም. ኤጀንሲው ከቴክኒክና ሙያ ማሰልጠኛ ኤጀንሲ ጋር በመዋሃድ የቢሮ መዋቅር አግኝቷል። ተቋሙ ድልድይ በመገንባት ከተማዋን ወደ አጠቃላይ የአይሲቲ የማሸጋገር ራዕይ እውን ለማድረግ በኤጀንሲ ደረጃ ከተቋቋመበት ጊዜ አንስቶ እስከ አሁን ድረስ የተለያዩ ተግባራትን ሲያከናውን ቆይቷል።</p>', '<p>በ 2025 ዋና ዋና የአይቲ ቴክኖሎጂዎችን በመተግበር ለነዋሪዎቿ እና ለጎብኚዎች ምቹ; አዲስ አበባን እንደ ዘላቂ እና የማይበገር ከተማ ማየት።</p>', '<p>የኢንፎርሜሽን ቴክኖሎጂ መሠረተ ልማቶችን በጥናት የተደገፈ በመተግበር እና አስተማማኝ አሰራርን በማሳደግ እና የዲጂታል አገልግሎቶችን በማስፋፋት የአዲስ አበባ ነዋሪዎችንና ጎብኝዎችን ተጠቃሚነት ማረጋገጥ።</p>', '<ul>\r\n	<li>ተገኝነት</li>\r\n	<li>ተመጣጣኝነት</li>\r\n	<li>ተደራሽነት</li>\r\n	<li>ዘላቂነት</li>\r\n	<li>የሚቋቋም</li>\r\n	<li>ተሟጋች ቴክኖሎጂዎች</li>\r\n	<li>በኢኮኖሚ እድገት</li>\r\n	<li>ለአካባቢ ተስማሚ</li>\r\n	<li>ጤና እና ደህንነት</li>\r\n	<li>የህይወት ጥራት</li>\r\n</ul>', '<ul>\r\n	<li>ተገኝነት</li>\r\n	<li>ተመጣጣኝነት</li>\r\n	<li>ተደራሽነት</li>\r\n	<li>ዘላቂነት</li>\r\n	<li>የሚቋቋም</li>\r\n	<li>ተሟጋች ቴክኖሎጂዎች</li>\r\n	<li>በኢኮኖሚ እድገት</li>\r\n	<li>ለአካባቢ ተስማሚ</li>\r\n	<li>ጤና እና ደህንነት</li>\r\n	<li>የህይወት ጥራት</li>\r\n</ul>', '<p>Delivering innovative solutions and exceeding expectations</p>', '<p>Biiroon Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB) dhaabbata mootummaa jalqaba Ebla 2009 GC labsii lakk.</p>', '<p>Delivering innovative solutions and exceeding expectations</p>', '<p>Biiroon Misooma Innooveeshinii fi Teeknooloojii Magaalaa Addis Ababa (ITDB) dhaabbata mootummaa jalqaba Ebla 2009 GC labsii lakk. Ejensichi Ejensii Leenjii Teeknikaa fi Ogummaa waliin kan makame yoo ta&rsquo;u, sababa gurmaa&rsquo;insa qaamolee raawwachiiftuu magaalichaa Adoolessa bara 2019 GC caasaa biiroo argateera. Dhaabbatichi yeroo hundeeffamee kaasee sadarkaa ejensiitiin hanga guyyoota kanatti hojiiwwan adda addaa raawwachaa kan ture yoo ta&rsquo;u, mul&rsquo;ata ijaarsa riqicha magaalattii gara TQO waliigalaatti jijjiiruu arguuf mul&rsquo;atu dhugoomsuudhaaf yaadameeti.</p>', '<p>Bara 2025tti teeknooloojiiwwan IT gurguddoo jiraattotaa fi daawwattoota isaaf mijatan hojiirra oolchuu; Addis Ababa akka magaalaa itti fufiinsa qabuu fi dandamattuutti ilaaluun.</p>', '<p>Bu&rsquo;uuraalee teeknooloojii odeeffannoo qorannoodhaan deeggaraman hojiirra oolchuu fi, sirnoota nageenya qaban guddisuu fi tajaajila dijitaalaa babal&rsquo;isuudhaan jiraattotaa fi daawwattoota Addis Ababaa mirkaneessuu.</p>', '<ul>\r\n	<li>Argamuu</li>\r\n	<li>Gatii madaalawaa</li>\r\n	<li>Dhaqqabummaa</li>\r\n	<li>Itti fufiinsa</li>\r\n	<li>Dandeettii</li>\r\n	<li>Teeknooloojiiwwan leellisuu</li>\r\n	<li>Diinagdeen ni dagaagu</li>\r\n	<li>Naannoodhaaf mijachuu</li>\r\n	<li>Fayyaa fi Nageenya</li>\r\n	<li>Qulqullina Jireenyaa</li>\r\n</ul>', '<ul>\r\n	<li>Argamuu</li>\r\n	<li>Gatii madaalawaa</li>\r\n	<li>Dhaqqabummaa</li>\r\n	<li>Itti fufiinsa</li>\r\n	<li>Dandeettii</li>\r\n	<li>Teeknooloojiiwwan leellisuu</li>\r\n	<li>Diinagdeen ni dagaagu</li>\r\n	<li>Naannoodhaaf mijachuu</li>\r\n	<li>Fayyaa fi Nageenya</li>\r\n	<li>Qulqullina Jireenyaa</li>\r\n</ul>', '<p>Delivering innovative solutions and exceeding expectations</p>', '+1234567890', 'noreply@example.com', 'info@example.com', 'https://maps.google.com/example', NULL, 'https://www.facebook.com/example', 'https://www.instagram.com/example', 'https://youtu.be/VRRPy-yEKRM?si=L5n4NRSIZkd75hZB', 'https://t.me/example', 'https://twitter.com/example', 'https://www.whatsapp.com/', '2023-08-26 06:32:12', '2023-09-05 05:34:57', NULL);
 
 -- --------------------------------------------------------
 
@@ -1125,7 +1549,6 @@ CREATE TABLE IF NOT EXISTS `users` (
   `phone` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `email_verified_at` timestamp NULL DEFAULT NULL,
   `password` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `role` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'user',
   `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -1134,16 +1557,55 @@ CREATE TABLE IF NOT EXISTS `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`),
   UNIQUE KEY `users_phone_unique` (`phone`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=MyISAM AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `phone`, `email_verified_at`, `password`, `role`, `remember_token`, `created_at`, `updated_at`, `user_id`, `status`) VALUES
-(1, 'Biruk Fekade', 'bkfekade@gmail.com', '+251949904135', NULL, '$2y$10$HcsggoHQA1eMl6THHFtTZuRBF6A.DJJcut0HnGUc2y7nV0lGuRTzG', 'admin', NULL, '2023-08-25 17:16:17', '2023-08-26 12:00:02', 1, 1),
-(2, 'Israel', 'Israel@gmail.com', '0911111161', NULL, '$2y$10$MenRkYfehojC86/bcNMaMOMIlQgM7ueZg04GrZLON.jUMtltSm3zK', 'admin', NULL, '2023-08-30 06:50:48', '2023-08-30 06:50:48', 1, 1),
-(3, 'Yemane', 'yemane@gmail.com', '0987654321', NULL, '$2y$10$upMT1Zk.7n1fL7doSmE6c.b7XGdDiH/IfkxtLsIoPsWD8FgfEHxVe', 'admin', NULL, '2023-08-30 09:16:02', '2023-08-30 09:16:02', 1, 1);
+INSERT INTO `users` (`id`, `name`, `email`, `phone`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `user_id`, `status`) VALUES
+(11, 'Biruk Fekade Baye', 'bkfekade@gmail.com', '+251949904135', NULL, '$2y$10$KpxBJMikqJs6CPJkXcbbCOOmK9TZDfMMlQ6nHsMyIZipdzmjlGvQ.', '8U1mAMXHx3Xyzh1Q4shkPHgVxnaKJd2NxtO2TDjvUYpuYLcUAGFXTfahCxbY', '2023-09-04 09:02:25', '2023-09-06 11:03:33', 1, 1),
+(2, 'Israel', 'Israel@gmail.com', '0911111161', NULL, '$2y$10$MenRkYfehojC86/bcNMaMOMIlQgM7ueZg04GrZLON.jUMtltSm3zK', NULL, '2023-08-30 06:50:48', '2023-08-30 06:50:48', 1, 1),
+(3, 'Yemane', 'yemane@gmail.com', '0987654321', NULL, '$2y$10$upMT1Zk.7n1fL7doSmE6c.b7XGdDiH/IfkxtLsIoPsWD8FgfEHxVe', NULL, '2023-08-30 09:16:02', '2023-08-30 09:16:02', 1, 1),
+(8, 'Habtewold', 'habt@gmail.com', NULL, NULL, '$2y$10$pVIPMoxk/JS16dnw7ao9GuGzCt5JJXkjIXfUdj9SzsKcxfJQr8hSK', NULL, '2023-09-03 17:58:30', '2023-09-03 17:58:30', 1, 1),
+(9, 'habtewold', 'beruk@gmail.com', '0987654329', NULL, '$2y$10$Y36p3ifRGLrUOZwmKc5Y0um.ZUFtIuyUny1CxFMB83K0QjOo7rd5O', NULL, '2023-09-03 18:03:24', '2023-09-03 18:03:24', 1, 1),
+(10, 'bure', 'appl@gmail.com', '0911135966', NULL, '$2y$10$TFAibLF1pV6xg3DklnGNhO2AdD/nHEDJ3DL/whoqkWuh5GG43GVv6', NULL, '2023-09-04 03:35:32', '2023-09-04 03:35:32', 1, 1),
+(12, 'Comm', 'com@gmail.com', '0987676767', NULL, '$2y$10$rPnu7W9IpNMrBQl/n.To4uvDH8OEnzpd1vBaYpAHaaCsnZVJHtKia', NULL, '2023-09-05 02:23:09', '2023-09-05 02:23:09', 1, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `vacancies`
+--
+
+DROP TABLE IF EXISTS `vacancies`;
+CREATE TABLE IF NOT EXISTS `vacancies` (
+  `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `job_title` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `slug` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `department_id` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `directorate_id` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `location` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `career_level` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `employment_type` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `job_description` longtext COLLATE utf8mb4_unicode_ci,
+  `job_requirements` longtext COLLATE utf8mb4_unicode_ci,
+  `how_to_apply` longtext COLLATE utf8mb4_unicode_ci,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT '1',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `deleted_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `vacancies`
+--
+
+INSERT INTO `vacancies` (`id`, `job_title`, `slug`, `department_id`, `directorate_id`, `location`, `career_level`, `employment_type`, `job_description`, `job_requirements`, `how_to_apply`, `email`, `phone`, `status`, `created_at`, `updated_at`, `deleted_at`) VALUES
+(1, 'Software Developer', 'software-developer', NULL, NULL, 'Addis Ababa, Head Office', 'Intermediate', 'Full time', '<p>Job Description:<br />\r\nAs a Software Developer at [Your Company Name], you will play a key role in designing, developing, and maintaining software applications that meet our clients&#39; needs. You will collaborate with a team of skilled developers and engineers to deliver high-quality software solutions.</p>\r\n\r\n<p>Responsibilities:</p>\r\n\r\n<p>Collaborate with cross-functional teams to define, design, and ship new features<br />\r\nWrite clean, efficient, and maintainable code<br />\r\nDebug and resolve software defects and issues<br />\r\nParticipate in code and design reviews<br />\r\nStay up-to-date with emerging technologies and industry trends</p>', '<p>Requirements:</p>\r\n\r\n<p>Bachelor&#39;s degree in Computer Science or a related field (or equivalent work experience)<br />\r\nProven experience in software development, including designing, coding, testing, and debugging<br />\r\nProficiency in one or more programming languages such as Python, Java, C++, or JavaScript<br />\r\nStrong problem-solving and analytical skills<br />\r\nExcellent communication and teamwork abilities<br />\r\nFamiliarity with software development methodologies and best practices<br />\r\nPreferred Qualifications:</p>\r\n\r\n<p>Experience with web development frameworks and technologies (e.g., React, Angular, Node.js)<br />\r\nKnowledge of database systems (SQL, NoSQL)<br />\r\nFamiliarity with version control systems (e.g., Git)<br />\r\nExperience with cloud computing platforms (e.g., AWS, Azure, Google Cloud)<br />\r\nUnderstanding of software security best practices<br />\r\nBenefits:</p>\r\n\r\n<p>Competitive salary<br />\r\nHealth, dental, and vision insurance<br />\r\n401(k) retirement plan with company matching<br />\r\nFlexible work hours<br />\r\nProfessional development opportunities<br />\r\nFriendly and collaborative work environment<br />\r\nEmployee wellness programs<br />\r\n&nbsp;</p>', '<p>How to Apply:<br />\r\nInterested candidates are invited to send their resume and a cover letter detailing their relevant experience to [Email Address]. Please include &quot;Software Developer Application&quot; in the subject line of your email.</p>', 'bkfekade@gmail.com', '+251949904135', 1, '2023-09-04 09:22:46', '2023-09-04 09:22:46', NULL);
 
 --
 -- Constraints for dumped tables

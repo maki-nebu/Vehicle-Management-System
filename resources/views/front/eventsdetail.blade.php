@@ -11,12 +11,12 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Events</h1>
+                <h1 class="text-white mb-2">{{ __('message.events') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('front.events') }}">Event</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">{{ $event->event_title }}</li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.events') }}">{{ __('message.events') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ $event->title }}</li>
                     </ol>
                 </nav>
             </div>
@@ -29,7 +29,7 @@
             <div class="col-12 col-lg-9 mb-6">
                 <div class="pr-lg-5 pr-xl-15 bodyFontAlter">
                     <header class="dtlItemHeader mt-n1 mb-10">
-                        <strong class="dtlihTitle d-block">In <a href="javascript:void(0);">{{ $event->eventcategory->name ?? 'Uncategorized' }}</a></strong>
+                        <strong class="dtlihTitle d-block">{{ __('message.in') }} <a href="javascript:void(0);">{{ $event->eventcategory->name ?? 'Uncategorized' }}</a></strong>
                         <h2 class="mb-9">{{ $event->event_title }}</h2>
                         <div class="imgHolder">
                             @if(is_array($event->event_images) || is_object($boat->event_images))
@@ -41,21 +41,21 @@
                         <address class="mb-0 dtlhDress fontAlter">
                             <div class="row no-gutters">
                                 <div class="col-12 col-sm-4 px-4 px-md-7 pt-6 pb-12">
-                                    <strong class="d-block title fwSemiBold mb-2">Start Date</strong>
+                                    <strong class="d-block title fwSemiBold mb-2">{{ __('message.Start_Date') }}</strong>
                                     <span class="d-block">
                                         <time datetime="2011-01-12">{{ Carbon\Carbon::parse($event->start_date)->format('F d, Y') }}</time>
                                     </span>
                                     <i class="icomoon-calendar icnWatermark"><span class="sr-only">icon</span></i>
                                 </div>
                                 <div class="col-12 col-sm-4 px-4 px-md-7 pt-6 pb-12">
-                                    <strong class="d-block title fwSemiBold mb-2">End Date</strong>
+                                    <strong class="d-block title fwSemiBold mb-2">{{ __('message.End_Date') }}</strong>
                                     <span class="d-block">
                                         <time datetime="2011-01-12">{{ Carbon\Carbon::parse($event->end_date)->format('F d, Y') }}</time>
                                     </span>
                                     <i class="icomoon-clocko icnWatermark"><span class="sr-only">icon</span></i>
                                 </div>
                                 <div class="col-12 col-sm-4 px-4 px-md-7 pt-6 pb-12">
-                                    <strong class="d-block title fwSemiBold mb-2">Location</strong>
+                                    <strong class="d-block title fwSemiBold mb-2">{{ __('message.location') }}</strong>
                                     <span class="d-block">{{ $event->venue_location }}</span>
                                 </div>
                             </div>
@@ -66,7 +66,7 @@
 
                     <ul class="nav nav-tabs scgTabList fontAlter mb-8" id="scgTabs" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link" id="condet-tab" data-toggle="tab" href="#condet" role="tab" aria-controls="condet" aria-selected="false">Contact Details</a>
+                            <a class="nav-link" id="condet-tab" data-toggle="tab" href="#condet" role="tab" aria-controls="condet" aria-selected="false">{{ __('message.contact_details') }}</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" id="gallery-tab" data-toggle="tab" href="#gallery" role="tab" aria-controls="gallery" aria-selected="false">Gallery</a>
@@ -148,7 +148,7 @@
                             </article>
                         </div>
                         @empty
-                        <p>Nothing was found.</p>
+                        <p>{{ __('message.nothing') }}</p>
                         @endforelse
                     </div>
                 </div>
@@ -157,11 +157,12 @@
                 <div class="ml-lg-n5">
                     <aside class="sidebar">
                         <section class="widget widgetSearch mb-6 mb-lg-10">
-                            <form action="#" class="searchForm">
+                            <form action="{{ route('events.search') }}" method="get" class="searchForm">
+                                @csrf
                                 <div class="input-group">
-                                    <input type="search" class="form-control" placeholder="Search Here&hellip;">
+                                    <input type="search" class="form-control" placeholder="{{ __('message.search_here') }}">
                                     <div class="input-group-append">
-                                        <button class="btn btnTheme btnNoOver d-flex align-items-center justify-content-center" type="button">
+                                        <button class="btn btnTheme btnNoOver d-flex align-items-center justify-content-center" type="submit">
                                             <i class="icomoon-search"><span class="sr-only">search</span></i>
                                         </button>
                                     </div>
@@ -169,14 +170,14 @@
                             </form>
                         </section>
                         <nav class="widget widgetArchiveList mb-6 mb-lg-10">
-                            <h3 class="fwMedium mb-5">Categories</h3>
+                            <h3 class="fwMedium mb-5">{{ __('message.Categories') }}</h3>
                             <ul class="list-unstyled pl-0">
                                 @forelse($categories as $category)
                                 <li>
                                     <a href="{{ route('event.category', $category->name) }}">{{ $category->name }}</a>
                                 </li>
                                 @empty
-                                <p>Nothing was found.</p>
+                                <p>{{ __('message.nothing') }}</p>
                                 @endforelse
                             </ul>
                         </nav>

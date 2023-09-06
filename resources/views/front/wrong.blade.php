@@ -14,8 +14,8 @@
         <div class="row justify-content-center">
             <div class="col-12 col-sm-9 col-lg-6 col-xlwd-4 text-center">
                 <strong class="header-404 fontAlter d-flex align-items-center justify-content-center">4 <img class="px-3" src="/Smart/Front/images/ico-stop.png" alt="image description"> 4</strong>
-                <h2>Ohh! We are sorry</h2>
-                <p>Oops, looks like you've wandered into the realm of the lost pixels! 🎮🔍.</p>
+                <h2>{{ __('message.sorry') }}</h2>
+                <p>{{ __('message.sorry_desc') }} 🎮🔍.</p>
             </div>
         </div>
     </div>
