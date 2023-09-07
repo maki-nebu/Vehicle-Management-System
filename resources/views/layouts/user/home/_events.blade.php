@@ -6,10 +6,10 @@
                     <header class="headingHead mb-6 mb-lg-8 mb-xl-12">
                         <div class="row align-items-end">
                             <div class="col-12 col-sm-6 col-md-7">
-                                <h2 class="mb-sm-0 fwSemiBold h2Small">Upcoming Events</h2>
+                                <h2 class="mb-sm-0 fwSemiBold h2Small">{{ __('message.upcoming') }}</h2>
                             </div>
                             <div class="col-12 col-sm-6 col-md-5 d-sm-flex justify-content-sm-end">
-                                <a href="{{ route('front.events') }}" class="btn-link fontAlter">See All Events <i class="fas fa-chevron-right blIcn"><span class="sr-only">icon</span></i></a>
+                                <a href="{{ route('front.events') }}" class="btn-link fontAlter">{{ __('message.see_all_events') }} <i class="fas fa-chevron-right blIcn"><span class="sr-only">icon</span></i></a>
                             </div>
                         </div>
                     </header>
@@ -95,7 +95,7 @@
             <aside class="col-12 col-lg-4 uecColBg position-static">
                 <div class="pl-lg-5">
                     <header class="headingHead mb-6 mb-lg-8 mb-xl-12">
-                        <h2 class="mb-0 fwSemiBold h2Small">Publications</h2>
+                        <h2 class="mb-0 fwSemiBold h2Small">{{ __('message.publications') }}</h2>
                     </header>
                     <article class="cdColumnWidget bg-white shadow px-6 pt-6 pb-5 mb-6">
                         <i class="ccwIcn fa-solid fa-book d-flex align-items-center justify-content-center text-white rounded-lg w-100 mb-6"><span class="sr-only">icon</span></i>
@@ -108,11 +108,11 @@
                                 <time datetime="{{ Carbon\Carbon::parse($publication->created_at)->format('F d, Y') }}" class="d-block">{{ Carbon\Carbon::parse($publication->created_at)->format('F d, Y') }}</time>
                             </li>
                             @empty
-                            <p>Nothing was found.</p>
+                            <p>{{ __('message.nothing') }}</p>
                             @endforelse
                         </ul>
                         <footer class="ccwFoot text-center mt-2 pt-4">
-                            <a href="{{ route('front.publications') }}" class="btn-link fontAlter">More Documents <i class="fas fa-chevron-right blIcn"><span class="sr-only">icon</span></i></a>
+                            <a href="{{ route('front.publications') }}" class="btn-link fontAlter">{{ __('message.more_docs') }} <i class="fas fa-chevron-right blIcn"><span class="sr-only">icon</span></i></a>
                         </footer>
                     </article>
                 </div>

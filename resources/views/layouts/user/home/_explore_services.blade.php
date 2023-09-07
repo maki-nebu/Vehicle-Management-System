@@ -3,10 +3,10 @@
         <div class="row">
             <div class="col-12 col-xl-4 pt-xl-2">
                 <header class="erHeadingHead mb-7 mb-lg-11 mb-xl-0">
-                    <h2 class="text-white">Explore <br>Services &amp; Resource</h2>
-                    <p class="text-white">We are providing these services</p>
+                    <h2 class="text-white">{{ __('message.explore_services') }}</h2>
+                    <p class="text-white">{{ __('message.explore_more_ser') }}</p>
                     <a href="{{ route('front.services') }}" class="btn btn-outline-success bdrWidthAlter text-capitalize position-relative border-0 p-0 mt-5 btnXsMinWidth" data-hover="More News">
-                        <span class="d-block btnText">More Services</span>
+                        <span class="d-block btnText">{{ __('message.more_services') }}</span>
                     </a>
                 </header>
             </div>
@@ -22,7 +22,7 @@
                                 </li>
                                 @endif
                                 @empty
-                                <p>Nothing was found.</p>
+                                <p>{{ __('message.nothing') }}.</p>
                                 @endforelse
                             </ul>
                         </div>
@@ -35,7 +35,7 @@
                                 </li>
                                 @endif
                                 @empty
-                                <p>Nothing was found.</p>
+                                <p>{{ __('message.nothing') }}.</p>
                                 @endforelse
                             </ul>
                         </div>

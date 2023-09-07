@@ -38,13 +38,13 @@
                                 <div class="form-group form-float">
                                     <input type="password" class="form-control" placeholder="Password" name="password" required>
                                 </div>
-                                <div class="row clearfix">
+                                <div class="form-group form-float">
                                     <div class="col-md-6">
                                         <label>Role</label>
                                         <select name="role" required class="form-control">
-                                            <option {{ $user->role == 'admin'?  'selected' : '' }}value="admin">Admin</option>
-                                            <option {{ $user->role == 'user'? 'selected' : '' }}value="user">User</option>
-
+                                            @foreach($roles as $role)
+                                            <option value="{{ $role }}">{{ $role }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>

@@ -8,15 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use JWTAuth;
 use Spatie\Permission\Models\Role;
-use Tymon\JWTAuth\Exceptions\JWTException;
-use Mail;
-use App\Mail\PasswordReset;
-use Tymon\JWTAuth\Facades\JWTAuth as FacadesJWTAuth;
-use Tymon\JWTAuth\JWTAuth as JWTAuthJWTAuth;
-use Brick\PhoneNumber\PhoneNumber;
-use Brick\PhoneNumber\PhoneNumberParseException;
 
 class UserController extends Controller
 {
@@ -44,7 +36,8 @@ class UserController extends Controller
     {
         try {
             $user = User::find($id);
-            return view('admin.user.edit', compact('user'));
+            $roles = Role::all();
+            return view('admin.user.edit', compact('user', 'roles'));
         } catch (\Throwable $th) {
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }

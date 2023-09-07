@@ -142,4 +142,7 @@ return [
     'requirements' => 'Job Requirements',
     'sorry' => 'Ohh! We are sorry',
     'sorry_desc' => 'Oops, looks like you have wandered into the realm of the lost pixels!',
+    'upcoming' => 'Upcoming Events',
+    'see_all_events' => 'See All Events',
+    'more_docs' => 'More Documents',
 ];

@@ -3,10 +3,10 @@
         <div class="row">
             <div class="col-12 col-lg-3">
                 <header class="headingHead pt-2 mb-7 mb-lg-0">
-                    <h2 class="fwSemiBold mb-2">News</h2>
-                    <p>The news about recent activities for needed peoples.</p>
+                    <h2 class="fwSemiBold mb-2">{{ __('message.news') }}</h2>
+                    <p>{{ __('message.news_desc') }}</p>
                     <a href="{{ route('front.blogs') }}" class="btn btn-outline-secondary bdrWidthAlter text-capitalize position-relative border-0 p-0 mt-5 btnXsMinWidth" data-hover="More News">
-                        <span class="d-block btnText">More News</span>
+                        <span class="d-block btnText">{{ __('message.more_news') }}</span>
                     </a>
                 </header>
             </div>
@@ -33,12 +33,12 @@
                                 <h3 class="fwSemiBold mb-6">
                                     <a href="{{ route('single.blog.detail', $blog->blog_slug) }}">{{ Str::limit($blog->title, 50) }}</a>
                                 </h3>
-                                <a href="{{ route('single.blog.detail', $blog->blog_slug) }}" class="btnCr d-inline-block align-top fontAlter">Continue Reading <i class="icomoon-arrowRight bcIcn ml-2 align-middle"><span class="sr-only">icon</span></i></a>
+                                <a href="{{ route('single.blog.detail', $blog->blog_slug) }}" class="btnCr d-inline-block align-top fontAlter">{{ __('message.continue') }} <i class="icomoon-arrowRight bcIcn ml-2 align-middle"><span class="sr-only">icon</span></i></a>
                             </div>
                         </article>
                     </div>
                     @empty
-                    <p>Nothing was found.</p>
+                    <p>{{ __('message.nothing') }}</p>
                     @endforelse
 
                 </div>

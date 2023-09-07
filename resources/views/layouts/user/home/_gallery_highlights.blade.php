@@ -1,7 +1,7 @@
 <section class="exploreHeightsBlock pt-4 pb-6 pb-md-9 pt-lg-7 pb-lg-14 pt-xl-11 pb-xl-20">
 	<div class="container">
 		<header class="headingHead text-center mb-12">
-			<h2 class="fwSemiBold">Explore Highlights</h2>
+			<h2 class="fwSemiBold">{{ __('message.highlights') }}</h2>
 		</header>
 	</div>
 	<div class="row">

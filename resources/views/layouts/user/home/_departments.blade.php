@@ -12,7 +12,7 @@
                     </a>
                 </li>
                 @empty
-                <p>Nothing was found</p>
+                {{ __('message.nothing') }}
                 @endforelse
             </ul>
         </div>
@@ -20,8 +20,8 @@
     <div class="fabBtNoteTextWrap text-center fontAlter fzMedium pt-6 pt-md-10 pb-6 pb-md-10 pb-lg-14">
         <div class="container">
             <div class="d-lg-flex justify-content-center align-items-center">
-                <p class="mb-lg-0">Explore our departments and services.</p>
-                <a href="{{ route('front.departments') }}" class="btn btn-dark btnSwitchDark fwMedium position-relative border-0 p-0 btnCustomSmall mt-md-1 mt-lg-0 ml-lg-4" data-hover="Let’s explore more"><span class="d-block btnText fwMedium">Let’s explore more</span></a>
+                <p class="mb-lg-0">{{ __('message.explore_deps') }}.</p>
+                <a href="{{ route('front.departments') }}" class="btn btn-dark btnSwitchDark fwMedium position-relative border-0 p-0 btnCustomSmall mt-md-1 mt-lg-0 ml-lg-4" data-hover="{{ __('message.leys_more') }}"><span class="d-block btnText fwMedium">{{ __('message.leys_more') }}</span></a>
             </div>
         </div>
     </div>

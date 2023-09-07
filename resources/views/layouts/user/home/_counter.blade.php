@@ -7,28 +7,28 @@
                         <span class="icnWrap d-flex align-items-center justify-content-center w-100 mb-4">
                             <i class="fa-solid fa-people-arrows" style="color: white;"></i> </span>
                         <h3 class="fwSemiBold text-white textCount mb-3"><span class="dataCount">{{ $setting->no_livers }}</h3>
-                        <h4 class="subtitle mb-0 font-weight-normal">Total People lived <br>in our city</h4>
+                        <h4 class="subtitle mb-0 font-weight-normal">{{ __('message.people') }}</h4>
                     </li>
                     <li>
                         <span class="icnWrap d-flex align-items-center justify-content-center w-100 mb-4">
                             <i class="fa-brands fa-usps" style="color: white;"></i>
                         </span>
                         <h3 class="fwSemiBold text-white textCount mb-3"><span class="dataCount">{{ $setting->no_services }}</h3>
-                        <h4 class="subtitle mb-0 font-weight-normal">Services <br>We provide</h4>
+                        <h4 class="subtitle mb-0 font-weight-normal">{{ __('message.services_provide') }}</h4>
                     </li>
                     <li>
                         <span class="icnWrap d-flex align-items-center justify-content-center w-100 mb-4">
                             <i class="fa-solid fa-hashtag" style="color: white;"></i>
                         </span>
                         <h3 class="fwSemiBold text-white textCount mb-3"><span class="dataCount">{{ $setting->no_social }}</h3>
-                        <h4 class="subtitle mb-0 font-weight-normal">Reaches on<br>social media</h4>
+                        <h4 class="subtitle mb-0 font-weight-normal">{{ __('message.reached') }}</h4>
                     </li>
                     <li>
                         <span class="icnWrap d-flex align-items-center justify-content-center w-100 mb-4">
                             <i class="fa-solid fa-bars-progress" style="color: white;"></i>
                         </span>
                         <h3 class="fwSemiBold text-white textCount mb-3"><span class="dataCount">{{ $setting->no_projects }}</h3>
-                        <h4 class="subtitle mb-0 font-weight-normal">Total number of <br>Projects</h4>
+                        <h4 class="subtitle mb-0 font-weight-normal">{{ __('message.projects') }}</h4>
                     </li>
                 </ul>
             </div>

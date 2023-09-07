@@ -3,11 +3,11 @@
         <header class="headingHead mb-7 md-md-9 mb-lg-13">
             <div class="row align-items-end">
                 <div class="col-12 col-sm-7 col-xl-5">
-                    <h2 class="mb-0">Let’s explore local services, programs &amp; initiatives.</h2>
+                    <h2 class="mb-0">{{ __('message.explore_deps') }}.</h2>
                 </div>
                 <div class="col-12 col-sm-5 col-xl-7 d-sm-flex justify-content-sm-end">
-                    <a href="services.html" class="btn btn-dark text-capitalize position-relative border-0 p-0 mt-4 mt-sm-0 mb-sm-1 minWidthMedium" data-hover="Explore Services">
-                        <span class="d-block btnText">Explore Services</span>
+                    <a href="services.html" class="btn btn-dark text-capitalize position-relative border-0 p-0 mt-4 mt-sm-0 mb-sm-1 minWidthMedium" data-hover="{{ __('message.explore_services') }}">
+                        <span class="d-block btnText">{{ __('message.explore_services') }}</span>
                     </a>
                 </div>
             </div>

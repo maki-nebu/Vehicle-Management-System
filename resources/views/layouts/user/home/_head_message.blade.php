@@ -24,7 +24,7 @@
                     @else
                     {{ Str::limit($head_message->message, 200) }}
                     @endif
-                    <a href="#" data-toggle="modal" data-target=".bd-example-modal-lg">Read More</a><br><br>
+                    <a href="#" data-toggle="modal" data-target=".bd-example-modal-lg">{{ __('message.read_more') }}</a><br><br>
                     <cite class="d-block fsNormal" style="font-weight: bolder;">
                         @if(session()->get("lang_code") == "en")
                         {{ $head_message->full_name }}
@@ -36,7 +36,7 @@
                         {{ $head_message->full_name }}
                         @endif
 
-                        <span class="fontBase ctSubtitleText">, Head of Office</span>
+                        <span class="fontBase ctSubtitleText">, {{ __('message.head_office') }}</span>
                     </cite>
                 </blockquote>
 
@@ -44,8 +44,8 @@
                     <i class="icnPlay d-flex align-items-center justify-content-center position-absolute fas fa-play rounded-circle"><span class="sr-only">icon</span></i>
                     <div class="bplTextWrap">
                         <em class="d-block fsNormal">
-                            <span class="d-block">Video Intro</span>
-                            <span class="d-block">About Our Municipal</span>
+                            <span class="d-block">{{ __('message.video_intro') }}</span>
+                            <span class="d-block">{{ __('message.about_video') }}</span>
                         </em>
                     </div>
                 </a>
