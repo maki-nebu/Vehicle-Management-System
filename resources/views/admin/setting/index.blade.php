@@ -5,6 +5,69 @@
         max-width: 100%;
         max-height: 300px;
     }
+
+    /* The switch - the box around the slider */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+    }
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* The slider */
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    input:checked+.slider {
+        background-color: #2196F3;
+    }
+
+    input:focus+.slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked+.slider:before {
+        -webkit-transform: translateX(26px);
+        -ms-transform: translateX(26px);
+        transform: translateX(26px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
 </style>
 <?php
 $tab = '';
@@ -36,12 +99,13 @@ $tab = '';
                         <div class="body">
                             <!-- Nav tabs -->
                             <ul class="nav nav-tabs p-0 mb-3 nav-tabs-success" role="tablist">
-                                <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#home_with_icon_title"> <i class="zmdi zmdi-home"></i> General Settings</a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#profile_with_icon_title"><i class="zmdi zmdi-translate"></i> English Settings </a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#messages_with_icon_title"><i class="zmdi zmdi-translate"></i> Amharic Settings </a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#settings_with_icon_title"><i class="zmdi zmdi-translate"></i> Oromic Settings </a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#contact_with_icon_title"><i class="zmdi zmdi-info-outline"></i> Contact Settings </a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#head_message"><i class="zmdi zmdi-info-outline"></i> Head Message </a></li>
+                                <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#home_with_icon_title"> <i class="zmdi zmdi-home"></i> General</a></li>
+                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#profile_with_icon_title"><i class="zmdi zmdi-translate"></i> English </a></li>
+                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#messages_with_icon_title"><i class="zmdi zmdi-translate"></i> Amharic </a></li>
+                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#settings_with_icon_title"><i class="zmdi zmdi-translate"></i> Oromic </a></li>
+                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#contact_with_icon_title"><i class="zmdi zmdi-info-outline"></i> Contact </a></li>
+                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#head_message"><i class="zmdi zmdi-info-outline"></i> Head </a></li>
+                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#visibility"><i class="zmdi zmdi-eye"></i> Home </a></li>
                             </ul>
 
                             <!-- Tab panes -->
@@ -441,13 +505,13 @@ $tab = '';
                                             <div class="col-md-12">
                                                 <div class="form-group form-float">
                                                     <label>Head's Message in Am</label>
-                                                    <textarea class="form-control" placeholder="Head's Message in Am" name="message_am" required >{{ $head_message->message_am }}</textarea>
+                                                    <textarea class="form-control" placeholder="Head's Message in Am" name="message_am" required>{{ $head_message->message_am }}</textarea>
                                                 </div>
                                             </div>
                                             <div class="col-md-12">
                                                 <div class="form-group form-float">
                                                     <label>Head's Message in Or</label>
-                                                    <textarea class="form-control" placeholder="Head's Message in Or" name="message_or" required >{{ $head_message->message_or }}</textarea>
+                                                    <textarea class="form-control" placeholder="Head's Message in Or" name="message_or" required>{{ $head_message->message_or }}</textarea>
                                                 </div>
                                             </div>
                                             <div class="col-md-6"></div>
@@ -463,6 +527,129 @@ $tab = '';
                                                 <br>
                                             </div>
 
+                                        </div>
+                                        <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
+                                    </form>
+                                </div>
+                                <div role="tabpanel" class="tab-pane" id="visibility"> <b>Visibility</b>
+                                    <form action="{{ route('admin.visibility.settings') }}" method="POST" enctype="multipart/form-data">
+                                        @csrf
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home counters</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_counters" {{ $visible->home_counters == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home departments</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_departments" {{ $visible->home_departments == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home directorates</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_directorates" {{ $visible->home_directorates == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home events</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_events" {{ $visible->home_events == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home services</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_services" {{ $visible->home_services == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home head</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_head" {{ $visible->home_head == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home testimony</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_testimony" {{ $visible->home_testimony == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home news</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_news" {{ $visible->home_news == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home popup</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_popup" {{ $visible->home_popup == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home gallery</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_gallery" {{ $visible->home_gallery == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home mission</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_mission" {{ $visible->home_mission == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home app</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_app" {{ $visible->home_app == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">Display Home address</div>
+                                            <div class="col-md-6">
+                                                <label class="switch">
+                                                    <input type="checkbox" name="home_address" {{ $visible->home_address == 1 ? 'checked' : '' }}>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
                                         </div>
                                         <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
                                     </form>

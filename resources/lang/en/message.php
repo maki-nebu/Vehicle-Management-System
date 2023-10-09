@@ -28,7 +28,7 @@ return [
     'discover' => 'Discover more',
     'explore_deps' => 'Explore our departments and services.',
     'lets_more' => 'Let’s explore more',
-    'lets_directorates' => 'Let’s explore local directorates, serices & sectors',
+    'lets_directorates' => 'Let’s explore local directorates, services & sectors',
     'message_head' => 'Message from the head of the office',
     'read_more' => 'Read More',
     'video_intro' => 'Video Intro',
@@ -145,4 +145,7 @@ return [
     'upcoming' => 'Upcoming Events',
     'see_all_events' => 'See All Events',
     'more_docs' => 'More Documents',
+    'get_app' => 'Get Our App',
+    'get_app_desc' => 'Use our application to stay informated about news purposes get updates assistance!',
+    'good_words' => 'Goodwords From People',
 ];

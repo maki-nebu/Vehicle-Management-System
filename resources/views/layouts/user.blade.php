@@ -21,38 +21,7 @@
     <link rel="stylesheet" href="/Smart/Front/css/colors.css">
     <link rel="stylesheet" href="/Smart/Front/css/responsive.css">
     <link rel="stylesheet" href="/Smart/Front/css/css/style.css">
-    <style>
-        .popup {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            z-index: 999;
-        }
-
-        .popup-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 5px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-            text-align: center;
-        }
-
-        .close {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 20px;
-            cursor: pointer;
-        }
-    </style>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
     @yield('css')
 </head>
 
@@ -63,7 +32,7 @@
         <div class="phStickyWrap">
             <!-- pageHeader -->
             <header id="pageHeader" class="bg-white">
-                <div class="hdTopBar py-2 py-xl-3 bg-dark d-none d-md-block">
+                <div class="hdTopBar py-2 py-xl-3 bg-dark d-md-block">
                     <div class="container">
                         <div class="row">
                             <div class="col-8">
@@ -144,7 +113,7 @@
                                 </div>
                             </div>
                             <div class="hdRighterWrap d-flex align-items-center justify-content-end">
-                                <div class="dropdown hdLangDropdown ddohOpener d-none d-lg-block">
+                                <div class="dropdown hdLangDropdown ddohOpener d-lg-block">
                                     <a class="d-inline-block align-top dropdown-toggle dropIcn" href="javascript:void(0);" role="button" id="hdLanguagedropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ __('message.lang') }}</a>
                                     <div class="dropdown-menu dropdown-menu-right rounded-lg overflow-hidden desktopDropOnHover p-0" aria-labelledby="hdLanguagedropdown">
                                         <a class="dropdown-item text-center" href="{{ url('/localization/en') }}">{{ __('message.eng') }}</a>
@@ -332,7 +301,7 @@
             <!-- pageFooter -->
             <footer id="pageFooter" class="text-center bg-dark pt-6 pb-3 pt-md-8 pb-md-5 text-white">
                 <div class="container">
-                    <p><a href="javascript:void(0);">{{ $setting->siteTitle }}</a> - &copy; {{ date('Y') }}. <br class="d-md-none">{{ __('message.all') }}</p>
+                    <p><a href="javascript:void(0);">{{ $setting->siteTitle }}</a> - &copy; {{ date('Y') }}. <br class="d-md-none">{{ __('message.all') }} - Powered by<a href="https://ethioinnovationcenter.com/" target="_blank">EIC</a></p>
                 </div>
             </footer>
         </div>
@@ -344,7 +313,8 @@
     <!-- <script src="../../../../kit.fontawesome.com/391f644c42.js"></script> -->
     <script>
         // script.js
-        document.addEventListener('DOMContentLoaded', function() {
+        if (window.innerWidth > 768) {
+            document.addEventListener('DOMContentLoaded', function() {
             const popup = document.getElementById('popup');
             const closePopup = document.getElementById('close-popup');
 
@@ -364,6 +334,8 @@
             // Close the popup when the close button is clicked
             closePopup.addEventListener('click', closePopupFunc);
         });
+        }
+        
     </script>
     @yield('script')
 </body>

@@ -10,12 +10,12 @@
     <div class="alignHolder d-flex w-100 align-items-center">
         <div class="align w-100 position-relative">
             <div class="container">
-                <h1 class="text-white mb-2">Vacancies</h1>
+                <h1 class="text-white mb-2">{{ __('message.vacancies') }}</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb breadcrWhite rounded-0 border-0 p-0 fontAlter mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('front.vacancies') }}">Vacancies</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Application</li>
+                        <li class="breadcrumb-item"><a href="/">{{ __('message.home') }}</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('front.vacancies') }}">{{ __('message.vacancies') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('message.application_form') }}</li>
                     </ol>
                 </nav>
             </div>

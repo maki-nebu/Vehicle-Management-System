@@ -12,7 +12,7 @@
 					<div class="col-12">
 						<div class="echColumn d-block w-100 bgCover position-relative" style="background-image: url({{ asset('uploads/Gallery/'.$gallery->image) }});">
 							<a href="{{ asset('uploads/Gallery/'.$gallery->image) }}" class="echCountTag position-absolute fwSemiBold text-white px-3 py-1 lightbox" data-fancybox="true">
-								<i class="far fa-search"></i>
+								<i class="fa-solid fa-magnifying-glass-plus"></i>
 							</a>
 							<div class="echcCaptionWrap position-absolute w-100 text-white px-3 py-2 px-sm-5 py-sm-4">
 								<!-- <h3 class="mb-0 text-white">
@@ -25,7 +25,7 @@
 					</div>
 				</div>
 				@empty
-				<p>Nothing was found.</p>
+				<p>{{ __('message.nothing') }}</p>
 				@endforelse
 			</div>
 		</div>

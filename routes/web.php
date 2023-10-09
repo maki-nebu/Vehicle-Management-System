@@ -357,6 +357,7 @@ Route::group(['middleware' => 'lang'], function () {
         Route::post('/settings/am/save', [SettingController::class, 'setAm'])->name('admin.setam.settings');
         Route::post('/settings/en/save', [SettingController::class, 'setEn'])->name('admin.seten.settings');
         Route::post('/settings/or/save', [SettingController::class, 'setOr'])->name('admin.setor.settings');
+        Route::post('/settings/visibility/save', [SettingController::class, 'homesetting'])->name('admin.visibility.settings');
         Route::post('/settings/head/save', [SettingController::class, 'setHeadMessage'])->name('admin.setmessage.settings');
         Route::get('/settings/profile', [SettingController::class, 'show'])->name('admin.profile');
         Route::post('/settings/profile', [SettingController::class, 'update'])->name('change.profile');

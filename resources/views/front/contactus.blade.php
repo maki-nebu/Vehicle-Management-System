@@ -5,6 +5,8 @@
 @section('author', $setting->siteTitle)
 @section('keywords', $setting->keywords)
 @section('image', env('APP_URL') . '/uploads/Setting/' . $setting->logo_white)
+<script src='https://www.google.com/recaptcha/api.js'></script>
+
 @section('content')
 
 <header class="pageMainHead d-flex position-relative bgCover w-100 text-white" style="background-image: url(/Smart/Front/images/aa.jpg);">
@@ -86,7 +88,7 @@
                             <div class="row mx-n2">
                                 <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">
                                     <div class="form-group">
-                                        <input type="text" name="name" class="form-control d-block w-100" placeholder="{{ __('message.name') }}" required>
+                                        <input type="text" name="name" class="form-control d-block w-100" placeholder="{{ __('message.Name') }}" required>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-12 col-lg-6 px-2">

@@ -68,7 +68,7 @@
                                 </article>
                             </div>
                             @empty
-                            <p>Nothing was found.</p>
+                            <p>{{ __('message.nothing') }}</p>
                             @endforelse
                         </div>
                     </div>
@@ -87,7 +87,7 @@
                                 <a href="{{ route('front.department.detail', $department->slug) }}">{{ $department->department_name }}</a>
                             </li>
                             @empty
-                            {{ __('message.nothing') }}
+                            <p>{{ __('message.nothing') }}</p>
                             @endforelse
                         </ul>
                     </nav>

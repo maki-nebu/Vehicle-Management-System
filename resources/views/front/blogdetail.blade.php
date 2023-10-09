@@ -10,6 +10,7 @@
 <link rel="preload" href="https://cdn.shareaholic.net/assets/pub/shareaholic.js" as="script" />
 <meta name="shareaholic:site_id" content="9cb2d549cda09636f3d160a9f9d3d59b" />
 <script data-cfasync="false" async src="https://cdn.shareaholic.net/assets/pub/shareaholic.js"></script>
+<script src='https://www.google.com/recaptcha/api.js'></script>
 <!-- END SHAREAHOLIC CODE -->
 @stop
 @section('content')
@@ -99,12 +100,20 @@
                                 </div>
                                 <div class="col-12 col-sm-6 px-2">
                                     <div class="form-group">
-                                        <input type="text" class="form-control d-block w-100" placeholder="{{ __('message.name') }}" name="name" required>
+                                        <input type="text" class="form-control d-block w-100" placeholder="{{ __('message.Name') }}" name="name" required>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-6 px-2">
                                     <div class="form-group">
                                         <input type="email" class="form-control d-block w-100" placeholder="{{ __('message.email') }}" name="email" required>
+                                    </div>
+                                </div>
+                                <div class="col-12 px-2">
+                                    <div class="form-group">
+                                        <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}"></div>
+                                        @if ($errors->has('g-recaptcha-response'))
+                                        <span class="text-danger">{{ $errors->first('g-recaptcha-response') }}</span>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -140,7 +149,7 @@
                                     <a href="{{ route('blog.category', $category->name) }}">{{ $category->name }}</a>
                                 </li>
                                 @empty
-                                {{ __('message.nothing') }}
+                                <p>{{ __('message.nothing') }}</p>
                                 @endforelse
                             </ul>
                         </nav>

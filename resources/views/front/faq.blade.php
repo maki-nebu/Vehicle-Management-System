@@ -96,6 +96,14 @@
                                         <textarea class="form-control w-100 d-block" name="message"></textarea>
                                     </div>
                                 </div>
+                                <div class="col-12 px-2">
+                                    <div class="form-group">
+                                        <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}"></div>
+                                        @if ($errors->has('g-recaptcha-response'))
+                                        <span class="text-danger">{{ $errors->first('g-recaptcha-response') }}</span>
+                                        @endif
+                                    </div>
+                                </div>
                             </div>
                             <button type="submit" class="btn btnTheme d-flex font-weight-bold text-capitalize position-relative border-0 p-0 mt-4 btnWidthSmall" data-hover="{{ __('message.send_message') }}">
                                 <span class="d-block btnText">{{ __('message.send_message') }}</span>

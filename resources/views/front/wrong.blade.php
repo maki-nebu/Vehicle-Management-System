@@ -12,11 +12,7 @@
 <section class="py-8 py-md-15 py-xl-22 noFoundContentBlock">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-12 col-sm-9 col-lg-6 col-xlwd-4 text-center">
-                <strong class="header-404 fontAlter d-flex align-items-center justify-content-center">4 <img class="px-3" src="/Smart/Front/images/ico-stop.png" alt="image description"> 4</strong>
-                <h2>{{ __('message.sorry') }}</h2>
-                <p>{{ __('message.sorry_desc') }} 🎮🔍.</p>
-            </div>
+            <lottie-player src="https://lottie.host/8ab29437-0106-4848-a091-88fa3b3732f8/3OUY0RPMmu.json" background="transparent" speed="1" style="width: 300px; height: 300px" loop autoplay direction="1" mode="normal"></lottie-player>
         </div>
     </div>
 </section>

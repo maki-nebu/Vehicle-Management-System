@@ -23,6 +23,7 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Testimony;
 use App\Models\Vacancy;
+use App\Models\Visibility;
 use App\Rules\PhoneNumberRule;
 use App\Rules\ReCaptcha;
 use Carbon\Carbon;
@@ -43,9 +44,11 @@ class UserHomeController extends Controller
             $publications = Publication::where('status', 1)->latest()->take(5)->get();
             $blogs = Blog::where('status', 1)->latest()->take(3)->get();
             $setting = Setting::find(1);
+            $testimonies = Testimony::latest()->get();
+            $visible = Visibility::find(1);
             $head_message = HeadMessage::find(1);
             $featured_news = Blog::latest()->take(3)->get();
-            return view('welcome', compact('featured_news', 'banners', 'setting', 'events', 'galleries', 'blogs', 'departments', 'head_message', 'publications', 'directorates', 'services'));
+            return view('welcome', compact('testimonies', 'featured_news', 'banners', 'setting', 'events', 'galleries', 'blogs', 'departments', 'head_message', 'publications', 'directorates', 'services', 'visible'));
         } catch (\Throwable $th) {
             $setting = Setting::find(1);
             return view('front.wrong', compact('setting'));
@@ -366,8 +369,9 @@ class UserHomeController extends Controller
                 'name' => 'string|max:255',
                 'email' => 'required|email',
                 'content' => 'required',
+                'g-recaptcha-response' => ['required', new ReCaptcha]
             ]);
-            // dd($request->all());
+            
             Comment::Create([
                 'name' => $request->name,
                 'email' => $request->email,
@@ -467,7 +471,8 @@ class UserHomeController extends Controller
             $testimonies = Testimony::all();
             $histories = History::all();
             // Retrieve department data with associated directorates
-            $departments = Department::with('directorates')->get();
+            $departments = Department::where('status', 1)->with(['directorates' => function ($query) {$query->where('status', 1);}])->get();
+
 
             return view('front.about', compact('setting', 'partners', 'testimonies', 'histories', 'departments', 'head'));
         } catch (\Throwable $th) {

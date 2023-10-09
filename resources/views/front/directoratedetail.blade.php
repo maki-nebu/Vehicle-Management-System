@@ -29,11 +29,13 @@
                 <div class="pl-xl-14">
                     <header class="fzMedium mb-9">
                         <h2 class="fwSemiBold h2vii">{{ $directorate->name }}</h2>
-                        <h3 class="mb-4">{{ __('message.Directorate_Director') }}</h3>
-                        <h3 class="mb-4">{{ $directorate->director_name }}</h3>
                     </header>
                     <div class="overflow-hidden mb-3 mb-lg-7">
                         <div class="dscInnerSliderWrap float-sm-right mb-7 mb-sm-0 mt-sm-2 ml-auto mr-auto mr-sm-0 ml-sm-12">
+                            
+                        
+                        <h3 class="mb-4 text-center">{{ __('message.Directorate_Director') }}</h3>
+                        <h3 class="mb-4 text-center">{{ $directorate->director_name }}</h3>
                             <div class="dcsInnSlider">
                                 <div>
                                     <div class="dcsisImageHolder">
@@ -56,7 +58,7 @@
                         <h3 class="mb-4">{{ __('message.Service_under_the_directorate') }}:</h3>
 
                         <div class="row mt-6 mt-lg-10">
-                            @foreach($services as $service)
+                            @forelse($services as $service)
                             <div class="col-12 col-md-6" href="{{ route('front.service.detail', $service->id) }}">
                                 <article class="dcsColumn d-flex position-relative bg-white overflow-hidden mb-6">
                                     <div class="alignHolder w-100 d-flex align-items-center">
@@ -73,7 +75,9 @@
                                     </div>
                                 </article>
                             </div>
-                            @endforeach
+                            @empty
+                            <p>{{ __('message.nothing') }}</p>
+                            @endforelse
                         </div>
                     </div>
 
@@ -93,7 +97,7 @@
                                 <a href="{{ route('front.directorate.detail', $directorate->slug) }}">{{ $directorate->name }}</a>
                             </li>
                             @empty
-                            {{ __('message.nothing') }}
+                            <p>{{ __('message.nothing') }}</p>
                             @endforelse
                         </ul>
                     </nav>

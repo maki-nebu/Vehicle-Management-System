@@ -98,7 +98,7 @@
                 </article>
             </div>
             @empty
-            {{ __('message.nothing') }}
+            <p>{{ __('message.nothing') }}</p>
             @endforelse
         </div>
 

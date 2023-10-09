@@ -13,7 +13,7 @@ return [
     'gallery' => 'galmee',
     'publications' => 'maxxansaalee',
     'faq' => 'Gaaffiiwwan Irra Deddeebiin Gaafataman',
-    'eng' => 'Ing',
+    'eng' => 'Eng',
     'am' => 'Ama',
     'or' => 'oro',
     'lang' => 'Afaan',

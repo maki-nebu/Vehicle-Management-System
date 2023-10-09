@@ -6,6 +6,7 @@ use App\Models\HeadMessage;
 use App\Models\Log;
 use App\Models\Setting;
 use App\Models\User;
+use App\Models\Visibility;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -27,8 +28,9 @@ class SettingController extends Controller
     {
         try {
             $setting = Setting::find(1);
+            $visible = Visibility::find(1);
             $head_message = HeadMessage::find(1);
-            return view('admin.setting.index', compact('setting', 'head_message'));
+            return view('admin.setting.index', compact('setting', 'head_message', 'visible'));
         } catch (\Throwable $th) {
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }
@@ -348,6 +350,88 @@ class SettingController extends Controller
         } catch (\Throwable $th) {
             return redirect()->back()->with('infoMsg', $th->getMessage());
         }
+    }
+    public function homesetting(Request $request)
+    {
+        // dd($request->input('home_counters'));
+        // try {
+        $home_counters = '0';
+        $home_departments = '0';
+        $home_directorates = '0';
+        $home_events = '0';
+        $home_services = '0';
+        $home_head = '0';
+        $home_testimony = '0';
+        $home_news = '0';
+        $home_popup = '0';
+        $home_gallery = '0';
+        $home_mission = '0';
+        $home_app = '0';
+        $home_address = '0';
+
+        if ($request->has('home_counters')) {
+            $home_counters = '1';
+        }
+        if ($request->has('home_departments')) {
+            $home_departments = '1';
+        }
+        if ($request->has('home_directorates')) {
+            $home_directorates = '1';
+        }
+        if ($request->has('home_events')) {
+            $home_events = '1';
+        }
+        if ($request->has('home_services')) {
+            $home_services = '1';
+        }
+        if ($request->has('home_head')) {
+            $home_head = '1';
+        }
+        if ($request->has('home_testimony')) {
+            $home_testimony = '1';
+        }
+        if ($request->has('home_news')) {
+            $home_news = '1';
+        }
+        if ($request->has('home_popup')) {
+            $home_popup = '1';
+        }
+        if ($request->has('home_gallery')) {
+            $home_gallery = '1';
+        }
+        if ($request->has('home_mission')) {
+            $home_mission = '1';
+        }
+        if ($request->has('home_app')) {
+            $home_app = '1';
+        }
+        if ($request->has('home_address')) {
+            $home_address = '1';
+        }
+
+        $visible = Visibility::find(1);
+        $visible->home_counters = $home_counters;
+        $visible->home_departments = $home_departments;
+        $visible->home_directorates = $home_directorates;
+        $visible->home_events = $home_events;
+        $visible->home_services = $home_services;
+        $visible->home_head = $home_head;
+        $visible->home_testimony = $home_testimony;
+        $visible->home_news = $home_news;
+        $visible->home_popup = $home_popup;
+        $visible->home_gallery = $home_gallery;
+        $visible->home_mission = $home_mission;
+        $visible->home_app = $home_app;
+        $visible->home_address = $home_address;
+        $visible->save();
+        $log = new Log();
+        $log->action = "Homepage settings changed";
+        $log->user_id = Auth::user()->id;
+        $log->save();
+        return redirect()->back()->with('successMsg', 'Contact Settings Successfully Updated!');
+        // } catch (\Throwable $th) {
+        //     return redirect()->back()->with('infoMsg', $th->getMessage());
+        // }
     }
     public function update(Request $request)
     {

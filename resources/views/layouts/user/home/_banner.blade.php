@@ -27,8 +27,8 @@
                                 @else
                                 <p>{{ $banner->subtitle_en }}</p>
                                 @endif
-                                <a href="{{ route('front.aboutus') }}" class="btn btnTheme font-weight-bold btnMinSm text-capitalize position-relative border-0 p-0 mt-6" data-hover="Discover More">
-                                    <span class="d-block btnText">Discover More</span>
+                                <a href="{{ route('front.aboutus') }}" class="btn btnTheme font-weight-bold btnMinSm text-capitalize position-relative border-0 p-0 mt-6" data-hover="{{ __('message.discover') }}">
+                                    <span class="d-block btnText">{{ __('message.discover') }}</span>
                                 </a>
                             </div>
                         </div>
@@ -48,8 +48,8 @@
                             <div class="col-12 col-md-9 col-xl-7 fzMedium">
                                 <h1 class="text-white mb-4 h1Large">Welcome to the Local Goverment Portal</h1>
                                 <p>The Most Exciting guide to living, working, visiting and investing business.</p>
-                                <a href="eventsList.html" class="btn btnTheme font-weight-bold btnMinSm text-capitalize position-relative border-0 p-0 mt-6" data-hover="Discover More">
-                                    <span class="d-block btnText">Discover More</span>
+                                <a href="eventsList.html" class="btn btnTheme font-weight-bold btnMinSm text-capitalize position-relative border-0 p-0 mt-6" data-hover="{{ __('message.discover') }}">
+                                    <span class="d-block btnText">{{ __('message.discover') }}</span>
                                 </a>
                             </div>
                         </div>
