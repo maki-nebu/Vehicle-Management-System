@@ -99,16 +99,16 @@ margin: auto;
 
 .tree li a:hover,
 .tree li a:hover+ul li a {
-    background: #0c645b;
+    background: #7eabdc;
     color: #fff;
-    border: 1px solid #0c645b;
+    border: 1px solid #88b3e1;
 }
 
 .tree li a:hover+ul li::after,
 .tree li a:hover+ul li::before,
 .tree li a:hover+ul::before,
 .tree li a:hover+ul ul::before {
-    border-color: #0c645b;
+    border-color: #6599d0;
 }
 
 @media only screen and (max-width: 768px) {

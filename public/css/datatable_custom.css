@@ -1,0 +1,278 @@
+/* ========================================
+   DATATABLE CONTROLS STYLING
+   ======================================== */
+
+/* DataTable wrapper improvements */
+.dataTables_wrapper {
+    padding: 20px 0;
+    clear: both;
+}
+
+.dataTables_wrapper::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Show Entries Dropdown */
+.dataTables_length {
+    float: left;
+    margin-bottom: 20px;
+}
+
+.dataTables_length label {
+    font-weight: 600;
+    color: #1a1a2e;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.dataTables_length select {
+    display: inline-block !important;
+    width: auto !important;
+    padding: 8px 35px 8px 15px !important;
+    border: 2px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    background-color: #ffffff !important;
+    background-image: url("data:image/svg+xml,%3Csvg fill='%23f1c40f' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 8px center !important;
+    background-size: 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #1a1a2e !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05) !important;
+}
+
+.dataTables_length select:hover {
+    border-color: #f1c40f !important;
+    box-shadow: 0 4px 12px rgba(241, 196, 15, 0.2) !important;
+    transform: translateY(-1px) !important;
+}
+
+.dataTables_length select:focus {
+    outline: none !important;
+    border-color: #f1c40f !important;
+    box-shadow: 0 0 0 4px rgba(241, 196, 15, 0.15) !important;
+}
+
+/* Search Input */
+.dataTables_filter {
+    float: right;
+    margin-bottom: 20px;
+}
+
+.dataTables_filter label {
+    font-weight: 600;
+    color: #1a1a2e;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.dataTables_filter input[type="search"] {
+    display: inline-block !important;
+    width: 250px !important;
+    padding: 10px 40px 10px 15px !important;
+    border: 2px solid #e0e0e0 !important;
+    border-radius: 25px !important;
+    background-color: #ffffff !important;
+    background-image: url("data:image/svg+xml,%3Csvg fill='%23f1c40f' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 18px !important;
+    font-size: 14px !important;
+    color: #1a1a2e !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05) !important;
+}
+
+.dataTables_filter input[type="search"]:hover {
+    border-color: #f1c40f !important;
+    box-shadow: 0 4px 12px rgba(241, 196, 15, 0.2) !important;
+}
+
+.dataTables_filter input[type="search"]:focus {
+    outline: none !important;
+    width: 300px !important;
+    border-color: #f1c40f !important;
+    box-shadow: 0 0 0 4px rgba(241, 196, 15, 0.15) !important;
+}
+
+.dataTables_filter input[type="search"]::placeholder {
+    color: #999 !important;
+    font-style: italic;
+}
+
+/* DataTable Info and Pagination */
+.dataTables_info {
+    padding-top: 15px;
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.dataTables_paginate {
+    padding-top: 15px;
+}
+
+/* Pagination buttons */
+.dataTables_paginate .paginate_button {
+    padding: 6px 12px !important;
+    margin: 0 2px !important;
+    border-radius: 6px !important;
+    border: 1px solid #e0e0e0 !important;
+    background: #ffffff !important;
+    color: #1a1a2e !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+}
+
+.dataTables_paginate .paginate_button:hover {
+    background: #f1c40f !important;
+    border-color: #f1c40f !important;
+    color: #ffffff !important;
+}
+
+.dataTables_paginate .paginate_button.current {
+    background: #f1c40f !important;
+    border-color: #f1c40f !important;
+    color: #ffffff !important;
+}
+
+.dataTables_paginate .paginate_button.disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .dataTables_length,
+    .dataTables_filter {
+        float: none !important;
+        text-align: left !important;
+        margin-bottom: 15px;
+    }
+
+    .dataTables_filter input[type="search"] {
+        width: 100% !important;
+    }
+
+    .dataTables_filter input[type="search"]:focus {
+        width: 100% !important;
+    }
+}
+
+/* ========================================
+   PREMIUM EXPORT DROPDOWN STYLING
+   ======================================== */
+.dt-buttons {
+    margin-bottom: 25px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    float: left;
+}
+
+.dt-export-dropdown {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+    color: #f1c40f !important;
+    border-radius: 30px !important;
+    padding: 10px 25px !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    border: none !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    box-shadow: 0 4px 15px rgba(26, 26, 46, 0.2) !important;
+    transition: all 0.3s ease !important;
+}
+
+.dt-export-dropdown:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(26, 26, 46, 0.3) !important;
+    filter: brightness(1.2) !important;
+}
+
+/* Dropdown Menu Positioning & Style */
+div.dt-button-collection {
+    width: 240px !important;
+    padding: 12px !important;
+    border-radius: 15px !important;
+    border: 1px solid rgba(241, 196, 15, 0.1) !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15) !important;
+    background: #ffffff !important;
+    margin-top: 10px !important;
+    animation: dtFadeInUp 0.3s ease-out !important;
+}
+
+@keyframes dtFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+div.dt-button-collection .dt-button {
+    width: 100% !important;
+    margin: 6px 0 !important;
+    justify-content: flex-start !important;
+    border-radius: 10px !important;
+    padding: 10px 18px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    border: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: all 0.2s ease !important;
+    background: #f8fafc !important;
+    color: #334155 !important;
+}
+
+div.dt-button-collection .dt-button:hover {
+    transform: translateX(5px) !important;
+    background: #f1c40f !important;
+    color: #1a1a2e !important;
+}
+
+/* Individual Button Colors inside dropdown */
+div.dt-button-collection .buttons-copy:hover {
+    border-left: 4px solid #6366f1 !important;
+}
+div.dt-button-collection .buttons-csv:hover {
+    border-left: 4px solid #10b981 !important;
+}
+div.dt-button-collection .buttons-excel:hover {
+    border-left: 4px solid #3b82f6 !important;
+}
+div.dt-button-collection .buttons-pdf:hover {
+    border-left: 4px solid #ef4444 !important;
+}
+div.dt-button-collection .buttons-html:hover {
+    border-left: 4px solid #06b6d4 !important;
+}
+div.dt-button-collection .buttons-print:hover {
+    border-left: 4px solid #f59e0b !important;
+}
+
+@media (max-width: 768px) {
+    .dt-buttons {
+        float: none !important;
+        justify-content: center !important;
+    }
+}

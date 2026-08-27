@@ -1,0 +1,323 @@
+/* Accessibility Controls */
+.accessibility-controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.accessibility-toggle {
+    background-color: #1a538e;
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.accessibility-toggle:hover {
+    background-color: #0d3c6e;
+    transform: scale(1.1);
+}
+
+.accessibility-panel {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+    width: 250px;
+    display: none;
+}
+
+.accessibility-panel h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #333;
+}
+
+.accessibility-option {
+    margin-bottom: 15px;
+}
+
+.accessibility-option label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+/* Font Size Classes */
+.accessibility-small {
+    font-size: 14px;
+}
+
+.accessibility-medium {
+    font-size: 16px;
+}
+
+.accessibility-large {
+    font-size: 18px;
+}
+
+.accessibility-xlarge {
+    font-size: 20px;
+}
+
+/* Color Contrast Classes */
+.accessibility-high-contrast {
+    --primary-text: #000000;
+    --secondary-text: #333333;
+    --primary-bg: #ffffff;
+    --secondary-bg: #f0f0f0;
+    --link-color: #0000ee;
+    --button-bg: #000000;
+    --button-text: #ffffff;
+}
+
+.accessibility-dark-mode {
+    --primary-text: #ffffff;
+    --secondary-text: #cccccc;
+    --primary-bg: #121212;
+    --secondary-bg: #1e1e1e;
+    --link-color: #4a9fe0;
+    --button-bg: #4a9fe0;
+    --button-text: #ffffff;
+}
+
+.accessibility-light-mode {
+    --primary-text: #333333;
+    --secondary-text: #666666;
+    --primary-bg: #ffffff;
+    --secondary-bg: #f5f5f5;
+    --link-color: #1a538e;
+    --button-bg: #1a538e;
+    --button-text: #ffffff;
+}
+
+/* Apply the variables */
+.accessibility-high-contrast,
+.accessibility-dark-mode,
+.accessibility-light-mode {
+    color: var(--primary-text);
+    background-color: var(--primary-bg);
+}
+
+.accessibility-high-contrast a,
+.accessibility-dark-mode a,
+.accessibility-light-mode a {
+    color: var(--link-color);
+}
+
+.accessibility-high-contrast .btn-primary,
+.accessibility-dark-mode .btn-primary,
+.accessibility-light-mode .btn-primary {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+}
+
+/* Make sure these styles don't conflict with your existing ones */
+.accessibility-high-contrast .hdTopBar,
+.accessibility-dark-mode .hdTopBar,
+.accessibility-light-mode .hdTopBar {
+    background-color: var(--secondary-bg) !important;
+}
+/* Accessibility Dropdown Styles */
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu .dropdown-menu {
+    top: 0;
+    left: 100%;
+    margin-top: -1px;
+    margin-left: -1px;
+    border-radius: 0 6px 6px 6px;
+}
+
+.dropdown-submenu:hover .dropdown-menu {
+    display: block;
+}
+
+.accessibility-option {
+    padding: 5px 15px;
+    white-space: nowrap;
+}
+
+.accessibility-option label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Font Size Classes */
+.accessibility-small {
+    font-size: 14px;
+}
+
+.accessibility-medium {
+    font-size: 16px;
+}
+
+.accessibility-large {
+    font-size: 18px;
+}
+
+.accessibility-xlarge {
+    font-size: 20px;
+}
+
+/* Color Mode Classes */
+.accessibility-high-contrast {
+    --primary-text: #000000;
+    --secondary-text: #333333;
+    --primary-bg: #ffffff;
+    --secondary-bg: #f0f0f0;
+    --link-color: #0000ee;
+    --button-bg: #000000;
+    --button-text: #ffffff;
+}
+
+.accessibility-dark-mode {
+    --primary-text: #ffffff;
+    --secondary-text: #cccccc;
+    --primary-bg: #121212;
+    --secondary-bg: #1e1e1e;
+    --link-color: #4a9fe0;
+    --button-bg: #4a9fe0;
+    --button-text: #ffffff;
+}
+
+/* Removed empty .accessibility-default ruleset */
+
+/* Apply color modes */
+.accessibility-high-contrast,
+.accessibility-dark-mode {
+    color: var(--primary-text);
+    background-color: var(--primary-bg);
+}
+
+.accessibility-high-contrast a,
+.accessibility-dark-mode a {
+    color: var(--link-color);
+}
+
+.accessibility-high-contrast .btn-primary,
+.accessibility-dark-mode .btn-primary {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+}
+
+/* Header specific adjustments */
+.accessibility-high-contrast .hdTopBar,
+.accessibility-dark-mode .hdTopBar {
+    background-color: var(--secondary-bg) !important;
+}
+/* Accessibility Widget */
+.accessibility-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.accessibility-panel {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    width: 250px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    display: none;
+    margin-bottom: 10px;
+}
+
+.accessibility-section {
+    margin-bottom: 15px;
+}
+
+.accessibility-section h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* Font Size Classes */
+.font-small {
+    font-size: 14px !important;
+}
+
+.font-medium {
+    font-size: 16px !important;
+}
+
+.font-large {
+    font-size: 18px !important;
+}
+
+.font-xlarge {
+    font-size: 20px !important;
+}
+
+/* Color Mode Classes */
+.color-high-contrast {
+    --text-color: #000 !important;
+    --bg-color: #fff !important;
+    --primary-color: #0056b3 !important;
+    filter: contrast(120%) !important;
+}
+
+.color-dark {
+    --text-color: #fff !important;
+    --bg-color: #222 !important;
+    --primary-color: #4a9fe0 !important;
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+.color-dark a {
+    color: var(--primary-color) !important;
+}
+
+/* Force these styles on all elements */
+body.color-high-contrast,
+body.color-high-contrast * {
+    color: var(--text-color) !important;
+    background-color: var(--bg-color) !important;
+    border-color: var(--text-color) !important;
+}
+
+body.color-dark,
+body.color-dark * {
+    color: var(--text-color) !important;
+    background-color: var(--bg-color) !important;
+    border-color: #444 !important;
+}
+.font-small { font-size: 14px !important; }
+.font-medium { font-size: 16px !important; }
+.font-large { font-size: 18px !important; }
+.font-xlarge { font-size: 20px !important; }
+
+.high-contrast {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+.dark-mode {
+  background-color: #121212 !important;
+  color: #e0e0e0 !important;
+}
+
+.light-mode {
+  background-color: #fefefe !important;
+  color: #222 !important;
+}

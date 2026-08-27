@@ -1,0 +1,80 @@
+@startuml VMS_Collaboration_Diagram
+
+!define ACTOR_COLOR #E3F2FD
+!define CONTROLLER_COLOR #FFF9C4
+!define MODEL_COLOR #F3E5F5
+!define SERVICE_COLOR #E8F5E9
+
+skinparam backgroundColor #FFFFFF
+skinparam objectBackgroundColor ACTOR_COLOR
+skinparam objectBorderColor #1976D2
+skinparam objectBorderThickness 2
+skinparam arrowColor #424242
+
+title VMS: Collaboration Diagram - Vehicle Request Workflow
+
+' ============ OBJECTS ============
+object ":Employee" as emp #ACTOR_COLOR
+object ":VehicleRequestController" as vrc #CONTROLLER_COLOR
+object ":VehicleRequest" as vr #MODEL_COLOR
+object ":DepartmentHead" as dh #ACTOR_COLOR
+object ":Director" as dir #ACTOR_COLOR
+object ":VehicleManager" as vm #ACTOR_COLOR
+object ":Vehicle" as veh #MODEL_COLOR
+object ":Driver" as drv #MODEL_COLOR
+object ":NotificationHelper" as nh #SERVICE_COLOR
+object ":Database" as db
+
+' ============ COLLABORATION: SUBMIT REQUEST ============
+emp -> vrc : 1: submitRequest(data)
+vrc -> vr : 2: create(data)
+vr -> db : 3: save()
+vr -> nh : 4: notifyDepartmentHead()
+nh -> dh : 5: sendNotification()
+
+' ============ COLLABORATION: DEPARTMENT HEAD APPROVAL ============
+dh -> vrc : 6: approveRequest(id)
+vrc -> vr : 7: updateStatus("dept_approved")
+vr -> db : 8: save()
+vr -> nh : 9: notifyDirector()
+nh -> dir : 10: sendNotification()
+
+' ============ COLLABORATION: DIRECTOR APPROVAL ============
+dir -> vrc : 11: approveRequest(id)
+vrc -> vr : 12: updateStatus("director_approved")
+vr -> db : 13: save()
+vr -> nh : 14: notifyVehicleManager()
+nh -> vm : 15: sendNotification()
+
+' ============ COLLABORATION: RESOURCE ASSIGNMENT ============
+vm -> vrc : 16: assignResources(requestId, vehicleId, driverId)
+vrc -> veh : 17: checkAvailability()
+veh --> vrc : 18: available=true
+vrc -> drv : 19: checkAvailability()
+drv --> vrc : 20: available=true
+vrc -> vr : 21: assignVehicle(vehicleId)
+vrc -> vr : 22: assignDriver(driverId)
+vr -> veh : 23: setAvailable(false)
+vr -> drv : 24: setAvailable(false)
+vr -> db : 25: save()
+vr -> nh : 26: notifyEmployee()
+nh -> emp : 27: sendNotification()
+vr -> nh : 28: notifyDriver()
+nh -> drv : 29: sendNotification()
+
+note right of vrc
+  Controller coordinates
+  the entire workflow
+end note
+
+note right of vr
+  VehicleRequest is the
+  central domain object
+end note
+
+note right of nh
+  NotificationHelper sends
+  notifications at each step
+end note
+
+@enduml

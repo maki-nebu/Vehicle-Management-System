@@ -1,0 +1,150 @@
+@startuml VMS_Image_Style
+
+!define BGCOLOR #FFFFFF
+!define BOXCOLOR #F0F0F0
+!define ACTORCOLOR #E8E8E8
+!define AICOLOR #FFE8E8
+!define DBCOLOR #E8F4F8
+
+skinparam backgroundColor BGCOLOR
+skinparam rectangleBorderColor #333333
+skinparam rectangleBackgroundColor BOXCOLOR
+skinparam activityBorderColor #666666
+skinparam activityBackgroundColor ACTORCOLOR
+skinparam arrowColor #333333
+skinparam noteBorderColor #999999
+skinparam noteBackgroundColor #FFFFCC
+
+title **VMS (Vehicle Management System)**\n**Workflow & AI Processing Model**
+
+' ============================================
+' SECTION 1: Vehicle Request Workflow
+' ============================================
+rectangle "**Vehicle Request Workflow (Primary)**" #FFFFFF {
+    
+    |Employee (E)|
+    :1. Submission;
+    
+    |Department Head (DH)|
+    note right
+        **Note over DH:**
+        Status: pending -> approved
+    end note
+    :Receive request;
+    
+    |Director (D)|
+    :2. Resource assignment;
+    
+    if (Anomaly?) then (yes)
+        :alt / Anomaly Detected;
+    else (no)
+        :alt / Normal;
+    endif
+    
+    |Vehicle Manager (VM)|
+    :3. Resource assignment;
+    :4. Vehicle assignment;
+    note right
+        **15. Trip start**
+        Mark resources as unavailable
+    end note
+    
+    |Driver (Dr)|
+    :Execute trip;
+    
+    |Fuel Actor (FA)|
+    :16. Signed completion;
+    
+    |SmartFleet Engine (AI)|
+    :14. SmartFleet Engine;
+    
+    |Notification System (N)|
+    :17. Trigger End;
+    :18. Event completion;
+    
+    |Employee (E)|
+    :Receive notification;
+}
+
+' ============================================
+' SECTION 2: Core AI Workflow Integration
+' ============================================
+rectangle "**Core AI Workflow Integration**" #FFFFFF {
+    
+    rectangle "**Fuel Anomaly Detection Logic**" #F0F8FF {
+        :Current Fuel Request;
+        :Previous Request Data;
+        :SmartFleet\nEngine;
+        :KM/L\nCalculation;
+        
+        if (KM/L < Threshold\n(Anomaly?)) then (true)
+            :Flag Anomaly\nis_anomaly = true\nRisk: Fuel leak/theft;
+            #FFE8E8
+        else (false)
+            :Normal Consumption\nis_anomaly = false\nUpdate baseline;
+            #E8FFE8
+        endif
+    }
+    
+    rectangle "**Complaint AI Triage**" #FFF8F0 {
+        :Engine making noise,\nBelt brake;
+        :Triage\nEngine;
+        #FFE8E8
+        
+        note right
+            **Category Detection** (keyword: brake -> Safety)
+            **Risk Scoring** (keyword: brake -> 9/10, high)
+            **Sentiment Analysis** (Negative: concerned)
+            **Suggested Action** (Immediate inspection)
+        end note
+        
+        :ai_category = 'Safety'\nai_risk_score = 9\nai_sentiment = 'Negative'\nai_suggested_action = 'Urgent inspection';
+        #E8FFE8
+    }
+}
+
+' ============================================
+' SECTION 3: Unified Multi-Tenant Persistence
+' ============================================
+rectangle "**Unified Multi-Tenant Persistence**" #FFFFFF {
+    
+    database "**super_admins**\nadmins\ndirectors\nvehicle_managers\nfuel_actors\ndepartment_heads\nemployees\ndrivers" as AUTH #DBCOLOR
+    
+    database "**admins**\ncompany_name" as ADMIN #DBCOLOR
+    
+    database "**directors**\ncompany_name" as DIR #DBCOLOR
+    
+    database "**vehicles**\nhealth_score" as VEH #DBCOLOR
+    
+    database "**department_heads**\ncompany_name" as DH_DB #DBCOLOR
+    
+    database "**drivers**\ncompany_name" as DR_DB #DBCOLOR
+    
+    database "**vehicles**\ncompany_name" as VEH2 #DBCOLOR
+    
+    database "**fuel_requests**\nPK vehicle_requests\nPK employee_requests\nPK health_key" as FUEL #DBCOLOR
+    
+    database "**complaints**\nai_category\nai AI triage scores\nai AI triage scores" as COMP #DBCOLOR
+    
+    database "**settings_sups**\nAI thresholds" as SET #DBCOLOR
+    
+    AUTH -[hidden]right- ADMIN
+    ADMIN -[hidden]right- DIR
+    DIR -[hidden]right- VEH
+    VEH -[hidden]right- DH_DB
+    DH_DB -[hidden]right- DR_DB
+    DR_DB -[hidden]right- VEH2
+    VEH2 -[hidden]right- FUEL
+    FUEL -[hidden]right- COMP
+    COMP -[hidden]right- SET
+    
+    note bottom of AUTH
+        **Laravel 10 Models**
+    end note
+}
+
+note bottom
+    **Based on VMS Documentation & Architecture - V 1.0**
+end note
+
+@enduml

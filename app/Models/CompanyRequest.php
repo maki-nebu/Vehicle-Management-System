@@ -1,0 +1,20 @@
+<?php
+
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class CompanyRequest extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'company_name',
+        'company_email',
+        'admin_name',
+        'auth_document',
+        'status'
+    ];
+}

@@ -1,0 +1,127 @@
+@startuml VMS_Workflow_Complete
+
+skinparam backgroundColor #FFFFFF
+skinparam rectangleBorderColor #000000
+skinparam rectangleBackgroundColor #F8F8F8
+skinparam actorBorderColor #666666
+skinparam actorBackgroundColor #E8E8E8
+skinparam arrowColor #333333
+skinparam noteBorderColor #999999
+skinparam noteBackgroundColor #FFFFDD
+skinparam databaseBorderColor #666666
+skinparam databaseBackgroundColor #E8F4F8
+
+title **VMS (Vehicle Management System)**\nWorkflow & AI Processing Model
+
+package "Vehicle Request Workflow (Primary)" #FFFFFF {
+    
+    actor "Employee\n(E)" as E #E8E8E8
+    actor "Department Head\n(DH)" as DH #E8E8E8
+    actor "Director\n(D)" as D #E8E8E8
+    actor "Vehicle Manager\n(VM)" as VM #E8E8E8
+    actor "Driver\n(Dr)" as Dr #E8E8E8
+    actor "Fuel Actor\n(FA)" as FA #E8E8E8
+    actor "SmartFleet Engine\n(AI)" as AI #FFE8E8
+    actor "Notification System\n(N)" as N #E8FFE8
+    
+    E -right-> DH : **1. Submission**
+    
+    note right of DH #FFFFCC
+        **Note over DH:**
+        Status: pending -> approved
+    end note
+    
+    DH -right-> D : **2. Resource assignment**
+    
+    note bottom of D #FFFFCC
+        **alt** / Anomaly Detected
+        ----
+        **alt** / Normal
+    end note
+    
+    D -right-> VM : **3. Resource assignment**
+    VM -right-> Dr : **4. Vehicle assignment**
+    
+    note right of VM #FFFFCC
+        **15. Trip start**
+        Mark resources as unavailable
+    end note
+    
+    Dr -right-> FA : **16. Signed completion**
+    FA -right-> AI : **14. SmartFleet Engine**
+    AI -right-> N : **17. Trigger End**
+    N -down-> E : **18. Event completion**
+}
+
+package "Core AI Workflow Integration" #FFFFFF {
+    
+    rectangle "Fuel Anomaly Detection Logic" #F0F8FF {
+        rectangle "Current Fuel Request" as CFR #FFFFFF
+        rectangle "Previous Request Data" as PRD #FFFFFF
+        rectangle "SmartFleet\nEngine" as SFE #FFE8E8
+        rectangle "KM/L\nCalculation" as KML #FFFFFF
+        rectangle "KM/L <\nThreshold\n(Anomaly?)" as THR #FFFFCC
+        
+        CFR -right-> SFE
+        PRD -right-> SFE
+        SFE -right-> KML
+        KML -right-> THR
+        
+        rectangle "Flag Anomaly\nis_anomaly = true\nRisk: Fuel leak/theft" as ANOM #FFE8E8
+        rectangle "Normal Consumption\nis_anomaly = false\nUpdate baseline" as NORM #E8FFE8
+        
+        THR -down-> ANOM : **true**
+        THR -down-> NORM : **false**
+    }
+    
+    rectangle "Complaint AI Triage" #FFF8F0 {
+        rectangle "Engine making noise,\nBelt brake" as INPUT #FFFFFF
+        rectangle "Triage\nEngine" as TE #FFE8E8
+        
+        INPUT -right-> TE
+        
+        note right of TE #FFFFCC
+            **Category Detection** (keyword: brake -> Safety)
+            **Risk Scoring** (keyword: brake -> 9/10, high)
+            **Sentiment Analysis** (Negative: concerned)
+            **Suggested Action** (Immediate inspection)
+        end note
+        
+        rectangle "ai_category = 'Safety'\nai_risk_score = 9\nai_sentiment = 'Negative'\nai_suggested_action = 'Urgent inspection'" as RESULT #E8FFE8
+        
+        TE -down-> RESULT
+    }
+}
+
+package "Unified Multi-Tenant Persistence" #FFFFFF {
+    
+    database "**super_admins**\nadmins\ndirectors\nvehicle_managers\nfuel_actors\ndepartment_heads\nemployees\ndrivers" as AUTH_DB #E8F4F8
+    
+    database "**admins**\ncompany_name" as ADMIN_DB #E8F4F8
+    
+    database "**directors**\ncompany_name" as DIR_DB #E8F4F8
+    
+    database "**vehicles**\nhealth_score" as VEH_DB #E8F4F8
+    
+    database "**department_heads**\ncompany_name" as DH_DB #E8F4F8
+    
+    database "**drivers**\ncompany_name" as DR_DB #E8F4F8
+    
+    database "**vehicles**\ncompany_name" as VEH2_DB #E8F4F8
+    
+    database "**fuel_requests**\nPK vehicle_requests\nPK employee_requests\nPK health_key" as FUEL_DB #E8F4F8
+    
+    database "**complaints**\nai_category\nai AI triage scores\nai AI triage scores" as COMP_DB #E8F4F8
+    
+    database "**settings_sups**\nAI thresholds" as SET_DB #E8F4F8
+    
+    note bottom of AUTH_DB #E8FFE8
+        **Laravel 10 Models**
+    end note
+}
+
+note bottom #F0F0F0
+    **Based on VMS Documentation & Architecture - V 1.0**
+end note
+
+@enduml

@@ -21,6 +21,10 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Support\Facades\Gate::before(function ($user, $ability) {
+            if ($user instanceof \App\Models\DepartmentHead && $user->hasRole('Primary Department Head')) {
+                return true;
+            }
+        });
     }
 }

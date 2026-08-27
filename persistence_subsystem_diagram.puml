@@ -1,0 +1,400 @@
+@startuml VMS_Persistence_Subsystem_Decomposition
+
+!define SUBSYSTEM_COLOR #E1F5FF
+!define ENTITY_COLOR #FFF9C4
+!define SERVICE_COLOR #F3E5F5
+!define BOUNDARY_COLOR #FFEBEE
+
+skinparam backgroundColor #FAFAFA
+skinparam componentStyle rectangle
+skinparam linetype ortho
+
+package "Vehicle Management System - Persistence & Subsystem Decomposition" {
+
+    ' ============ SUBSYSTEM 1: FLEET MANAGEMENT SUBSYSTEM ============
+    package "Fleet Management Subsystem" <<subsystem>> #SUBSYSTEM_COLOR {
+        component "Vehicle Entity" as VehicleEntity {
+            database "vehicles table" {
+                : id
+                : name
+                : plate_number
+                : fuel_capacity
+                : mileage
+                : health_score
+                : ai_status
+                : is_available
+            }
+        }
+        
+        component "Driver Entity" as DriverEntity {
+            database "drivers table" {
+                : id
+                : name
+                : license_number
+                : license_category
+                : license_stage
+                : available
+                : assigned_car_id
+            }
+        }
+        
+        component "Car-Driver Relationship" as CarDriverRel {
+            : One-to-One Assignment
+            : Vehicle → Driver
+        }
+        
+        VehicleEntity --> CarDriverRel
+        DriverEntity --> CarDriverRel
+    }
+
+    ' ============ SUBSYSTEM 2: REQUEST MANAGEMENT SUBSYSTEM ============
+    package "Request Management Subsystem" <<subsystem>> #SUBSYSTEM_COLOR {
+        component "Vehicle Request Entity" as VREntity {
+            database "vehicle_requests table" {
+                : id
+                : employee_id
+                : department_head_id
+                : director_id
+                : vehicle_id
+                : driver_id
+                : status (pending/approved/rejected/completed)
+                : trip_status (scheduled/started/finished)
+                : start_at, end_at
+                : start_location, end_location
+            }
+        }
+        
+        component "Employee Request Entity" as EREntity {
+            database "employee_requests table" {
+                : id
+                : employee_id
+                : vehicle_id
+                : driver_id
+                : status
+                : trip_status
+                : start_at, end_at
+            }
+        }
+        
+        component "Request Workflow" as ReqWorkflow {
+            : Approval Chain
+            : Employee → DeptHead → Director → VehicleManager
+            : Status Transitions
+        }
+        
+        VREntity --> ReqWorkflow
+        EREntity --> ReqWorkflow
+    }
+
+    ' ============ SUBSYSTEM 3: FUEL MANAGEMENT SUBSYSTEM ============
+    package "Fuel Management Subsystem" <<subsystem>> #SUBSYSTEM_COLOR {
+        component "Fuel Request Entity" as FREntity {
+            database "fuel_requests table" {
+                : id
+                : driver_id
+                : car_id
+                : vehicle_request_id
+                : liters_requested
+                : liters_given
+                : current_fuel_level
+                : current_mileage
+                : price_per_liter
+                : total_price
+                : status
+                : is_anomaly
+                : consumption_rate
+            }
+        }
+        
+        component "Fuel Card Pickup Entity" as FCEntity {
+            database "fuel_card_pickups table" {
+                : id
+                : director_id
+                : fuel_actor_id
+                : amount
+                : status
+                : approved_date
+            }
+        }
+        
+        component "Fuel Anomaly Detection" as FuelAnomaly {
+            : Consumption Rate Analysis
+            : Baseline Comparison
+            : Theft/Leak Detection
+        }
+        
+        FREntity --> FuelAnomaly
+    }
+
+    ' ============ SUBSYSTEM 4: COMPLAINT MANAGEMENT SUBSYSTEM ============
+    package "Complaint Management Subsystem" <<subsystem>> #SUBSYSTEM_COLOR {
+        component "Complaint Entity" as ComplaintEntity {
+            database "complaints table" {
+                : id
+                : complainer_id (polymorphic)
+                : complainer_type
+                : department_id
+                : subject, message
+                : status (pending/resolved)
+                : priority
+                : ai_category
+                : ai_risk_score
+                : ai_sentiment
+            }
+        }
+        
+        component "Complaint Reply Entity" as ReplyEntity {
+            database "complaint_replies table" {
+                : id
+                : complaint_id
+                : responder_id
+                : message
+                : created_at
+            }
+        }
+        
+        component "AI Triage Service" as TriageService {
+            : Keyword Analysis
+            : Risk Scoring
+            : Sentiment Detection
+            : Category Assignment
+        }
+        
+        ComplaintEntity --> TriageService
+        ComplaintEntity --> ReplyEntity
+    }
+
+    ' ============ SUBSYSTEM 5: ORGANIZATIONAL STRUCTURE SUBSYSTEM ============
+    package "Organizational Structure Subsystem" <<subsystem>> #SUBSYSTEM_COLOR {
+        component "Department Entity" as DeptEntity {
+            database "departments table" {
+                : id
+                : name
+                : company_name
+                : head_id
+            }
+        }
+        
+        component "Employee Entity" as EmpEntity {
+            database "employees table" {
+                : id
+                : name
+                : email
+                : department_id
+                : company_name
+            }
+        }
+        
+        component "Department Head Entity" as DeptHeadEntity {
+            database "department_heads table" {
+                : id
+                : name
+                : department_id
+                : company_name
+            }
+        }
+        
+        component "Director Entity" as DirectorEntity {
+            database "directors table" {
+                : id
+                : name
+                : company_name
+            }
+        }
+        
+        DeptEntity --> DeptHeadEntity
+        DeptEntity --> EmpEntity
+    }
+
+    ' ============ SUBSYSTEM 6: AUTHENTICATION & AUTHORIZATION SUBSYSTEM ============
+    package "Authentication & Authorization Subsystem" <<subsystem>> #SUBSYSTEM_COLOR {
+        component "Admin Entity" as AdminEntity {
+            database "admins table" {
+                : id
+                : name
+                : email
+                : password
+                : company_name
+            }
+        }
+        
+        component "Super Admin Entity" as SuperAdminEntity {
+            database "super_admins table" {
+                : id
+                : name
+                : email
+                : password
+            }
+        }
+        
+        component "Vehicle Manager Entity" as VMEntity {
+            database "vehicle_managers table" {
+                : id
+                : name
+                : email
+                : company_name
+            }
+        }
+        
+        component "Fuel Actor Entity" as FAEntity {
+            database "fuel_actors table" {
+                : id
+                : name
+                : employee_id
+                : company_name
+            }
+        }
+        
+        component "Multi-Guard Auth" as AuthGuard {
+            : Guard: super_admin
+            : Guard: admin
+            : Guard: director
+            : Guard: employee
+            : Guard: driver
+            : Guard: department_head
+            : Guard: vehicle_manager
+        }
+        
+        AdminEntity --> AuthGuard
+        SuperAdminEntity --> AuthGuard
+        VMEntity --> AuthGuard
+        FAEntity --> AuthGuard
+    }
+
+    ' ============ SUBSYSTEM 7: NOTIFICATION & REPORTING SUBSYSTEM ============
+    package "Notification & Reporting Subsystem" <<subsystem>> #SUBSYSTEM_COLOR {
+        component "Notification Entity" as NotifEntity {
+            database "notifications table" {
+                : id
+                : user_id
+                : user_type (polymorphic)
+                : type
+                : message
+                : link
+                : is_read
+            }
+        }
+        
+        component "Report Entity" as ReportEntity {
+            database "reports table" {
+                : id
+                : title
+                : description
+                : filters (JSON)
+                : statistics (JSON)
+                : created_by
+                : company_name
+            }
+        }
+        
+        component "Notification Link Entity" as NotifLinkEntity {
+            database "notification_links table" {
+                : id
+                : notification_id
+                : link_type
+                : link_id
+            }
+        }
+        
+        NotifEntity --> NotifLinkEntity
+    }
+
+    ' ============ SUBSYSTEM 8: SETTINGS & CONFIGURATION SUBSYSTEM ============
+    package "Settings & Configuration Subsystem" <<subsystem>> #SUBSYSTEM_COLOR {
+        component "Company Settings Entity" as SettingsEntity {
+            database "settings table" {
+                : id
+                : company_name
+                : logo_path
+                : colors (JSON)
+                : social_links (JSON)
+                : carousel_images
+            }
+        }
+        
+        component "Super Admin Settings Entity" as SupSettingsEntity {
+            database "setting_sups table" {
+                : id
+                : ai_enabled
+                : ai_fuel_anomaly_threshold
+                : ai_health_critical_threshold
+                : ai_health_warning_threshold
+            }
+        }
+    }
+
+    ' ============ SUBSYSTEM 9: SMART PROCESSING SUBSYSTEM ============
+    package "Smart Processing Subsystem" <<subsystem>> #SUBSYSTEM_COLOR {
+        component "SmartFleetEngine Service" as SmartEngine {
+            : analyzeFuelRequest()
+            : updateCarFuelBaseline()
+            : updateVehicleHealth()
+            : syncAvailability()
+            : triageComplaint()
+        }
+        
+        component "Maintenance Predictor Service" as MaintenanceService {
+            : runNightlyAnalysis()
+            : checkForServiceNeed()
+            : predictMaintenanceNeeds()
+        }
+        
+        component "AI Processing Logic" as AILogic {
+            : Fuel Anomaly Detection
+            : Vehicle Health Scoring
+            : Complaint Triage
+            : Maintenance Prediction
+        }
+        
+        SmartEngine --> AILogic
+        MaintenanceService --> AILogic
+    }
+
+    ' ============ CROSS-SUBSYSTEM RELATIONSHIPS ============
+    
+    VehicleEntity -.-> FREntity : "tracks fuel"
+    VREntity -.-> VehicleEntity : "requests"
+    VREntity -.-> DriverEntity : "assigns"
+    FREntity -.-> DriverEntity : "submitted by"
+    ComplaintEntity -.-> VehicleEntity : "about vehicle"
+    SmartEngine -.-> FREntity : "analyzes"
+    SmartEngine -.-> VehicleEntity : "updates health"
+    SmartEngine -.-> ComplaintEntity : "triages"
+    NotifEntity -.-> VREntity : "notifies on"
+    NotifEntity -.-> FREntity : "notifies on"
+
+}
+
+note right of "Fleet Management Subsystem"
+  **Persistence Layer**
+  - Manages vehicle and driver data
+  - Tracks availability status
+  - Maintains health metrics
+  - One-to-one vehicle-driver relationships
+end note
+
+note right of "Request Management Subsystem"
+  **Workflow Layer**
+  - Multi-level approval workflows
+  - Trip lifecycle management
+  - Location and date tracking
+  - Status transitions
+end note
+
+note right of "Fuel Management Subsystem"
+  **Fuel Tracking Layer**
+  - Consumption monitoring
+  - Anomaly detection
+  - Fuel card management
+  - Receipt tracking
+end note
+
+note right of "Smart Processing Subsystem"
+  **AI/ML Layer**
+  - Real-time anomaly detection
+  - Predictive maintenance
+  - Complaint triage
+  - Health scoring algorithms
+end note
+
+@enduml

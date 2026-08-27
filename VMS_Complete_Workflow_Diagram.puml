@@ -1,0 +1,127 @@
+@startuml VMS_Complete_Workflow
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam rectangleBorderColor #333333
+skinparam rectangleBackgroundColor #F5F5F5
+skinparam arrowColor #666666
+skinparam noteBorderColor #999999
+skinparam noteBackgroundColor #FFFFCC
+
+title VMS (Vehicle Management System)\nWorkflow & AI Processing Model
+
+' ============================================
+' SECTION 1: Vehicle Request Workflow (Primary)
+' ============================================
+rectangle "Vehicle Request Workflow (Primary)" {
+    
+    actor "Employee (E)" as E
+    actor "Department Head (DH)" as DH
+    actor "Director (D)" as D
+    actor "Vehicle Manager (VM)" as VM
+    actor "Driver (Dr)" as Dr
+    actor "Fuel Actor (FA)" as FA
+    actor "SmartFleet Engine (AI)" as AI
+    actor "Notification System (N)" as N
+    
+    E -> DH : 1. Submission
+    note right of DH
+        Note over DH:
+        Status: pending -> approved
+    end note
+    
+    DH -> D : 2. Resource assignment
+    
+    alt Anomaly Detected
+        D -> VM : 3. Resource assignment
+    else Normal
+        D -> VM : 4. Normal
+    end
+    
+    VM -> Dr : 4. Vehicle assignment
+    note right of VM
+        15. Trip start
+        Mark resources as unavailable
+    end note
+    
+    Dr -> FA : 16. Signed completion
+    
+    FA -> AI : 14. SmartFleet Engine
+    
+    AI -> N : 17. Trigger End
+    
+    N -> E : 18. Event completion
+}
+
+' ============================================
+' SECTION 2: Core AI Workflow Integration
+' ============================================
+rectangle "Core AI Workflow Integration" {
+    
+    ' Fuel Anomaly Detection Logic
+    rectangle "Fuel Anomaly Detection Logic" {
+        component "Current Fuel Request" as CFR
+        component "Previous Request Data" as PRD
+        component "SmartFleet\nEngine" as SFE
+        component "KM/L\nCalculation" as KML
+        component "KM/L <\nThreshold\n(Anomaly?)" as THR
+        
+        CFR -> SFE
+        PRD -> SFE
+        SFE -> KML
+        KML -> THR
+        
+        THR -> [Flag Anomaly\nis_anomaly = true\nRisk: Fuel leak/theft] : true
+        THR -> [Normal Consumption\nis_anomaly = false\nUpdate baseline] : false
+    }
+    
+    ' Complaint AI Triage
+    rectangle "Complaint AI Triage" {
+        component "Engine making noise,\nBelt brake" as INPUT
+        component "Triage\nEngine" as TE
+        
+        INPUT -> TE
+        
+        note right of TE
+            Category Detection (keyword: brake -> Safety)
+            Risk Scoring (keyword: brake -> 9/10, high)
+            Sentiment Analysis (Negative: concerned)
+            Suggested Action (Immediate inspection)
+        end note
+        
+        TE -> [ai_category = 'Safety'\nai_risk_score = 9\nai_sentiment = 'Negative'\nai_suggested_action = 'Urgent inspection']
+    }
+}
+
+' ============================================
+' SECTION 3: Unified Multi-Tenant Persistence
+' ============================================
+rectangle "Unified Multi-Tenant Persistence" {
+    
+    database "super_admins\nadmins\ndirectors\nvehicle_managers\nfuel_actors\ndepartment_heads\nemployees\ndrivers" as AUTH_DB
+    
+    database "admins\ncompany_name" as ADMIN_DB
+    
+    database "directors\ncompany_name" as DIR_DB
+    
+    database "vehicles\nhealth_score" as VEH_DB
+    
+    database "department_heads\ncompany_name" as DH_DB
+    
+    database "drivers\ncompany_name" as DR_DB
+    
+    database "vehicles\ncompany_name" as VEH2_DB
+    
+    database "fuel_requests\nPK vehicle_requests\nPK employee_requests\nPK health_key" as FUEL_DB
+    
+    database "complaints\nai_category\nai AI triage scores\nai AI triage scores" as COMP_DB
+    
+    database "settings_sups\nAI thresholds" as SET_DB
+    
+    note bottom of AUTH_DB
+        Laravel 10 Models
+    end note
+}
+
+@enduml

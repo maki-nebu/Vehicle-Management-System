@@ -18,10 +18,30 @@ class RedirectIfAuthenticated
     public function handle(Request $request, Closure $next, string ...$guards): Response
     {
         $guards = empty($guards) ? [null] : $guards;
+        $segments = $request->segments();
+        $isCompanyContext = count($segments) >= 1 && !in_array($segments[0], ['admin', 'super-admin', 'admin-site', 'login', 'logout']);
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                return redirect(RouteServiceProvider::HOME);
+                // Only redirect if the guard matches the context
+                
+                // Admin guards should only redirect when NOT in company context
+                if (($guard === 'super_admin' || $guard === 'admin') && !$isCompanyContext) {
+                    if ($guard === 'super_admin') return redirect()->route('super_admin.dashboard');
+                    if ($guard === 'admin') return redirect()->route('admin.dashboard');
+                }
+
+                // Company guards should only redirect when IN company context
+                if ($isCompanyContext) {
+                    if ($guard === 'director') return redirect()->route('director.dashboard');
+                    if ($guard === 'driver') return redirect()->route('driver.dashboard');
+                    if ($guard === 'department_head') return redirect()->route('department.dashboard');
+
+                    if ($guard === 'employee') return redirect()->route('employee.dashboard');
+                }
+                
+                // If we are logged in but in the wrong context, we let it pass to the next middleware
+                // (which shows the login form), allowing the user to log in to the other role too.
             }
         }
 

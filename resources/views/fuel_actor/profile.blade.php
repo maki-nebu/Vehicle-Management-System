@@ -1,0 +1,1 @@
+@extends('layouts.fuel_actor') @section('content') <h1>Profile</h1> @endsection

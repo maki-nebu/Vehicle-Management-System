@@ -3,75 +3,73 @@
 namespace Database\Seeders;
 
 use App\Models\Setting;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class SettingSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run()
+    public function run(): void
     {
-        $settings = [
+        Setting::updateOrCreate(
+            ['id' => 1],
             [
-                'siteTitle' => 'My Website',
-                'siteMoto' => 'Welcome to My Website',
-                'logo_transparent' => 'transparent_logo.png',
-                'logo_white' => 'white_logo.png',
-                'logo_footer' => 'footer_logo.png',
-                'favicon' => 'favicon.ico',
-                'keywords' => 'website, example, Laravel',
-                'sitedescription' => 'This is a sample website built with Laravel.',
-                'no_livers' => '100',
-                'no_projects' => '50',
-                'no_services' => '20',
-                'no_hours' => '24',
-                'no_social' => '5',
+                'siteTitle'        => 'CarServ',
+                'SiteMoto'         => 'Your trusted auto care partner',
+                'logo_transparent' => 'logo_transparent.png',
+                'logo_white'       => 'logo_white.png',
+                'logo_footer'      => 'logo_footer.png',
+                'favicon'          => 'favicon.png',
+                'keywords'         => 'car, service, auto, repair',
+                'sitedescription'  => 'Premium vehicle management system.',
+                // counters
+                'no_technicians'   => 100,
+                'no_clients'       => 50,
+                'no_projects'      => 20,
+                'no_experience'    => 24,
+                'no_social'        => 5,
 
-                'footer_note' => 'Copyright © 2023 My Website. All Rights Reserved.',
-                'contact_note' => 'Feel free to contact us for any inquiries.',
-                'about_note' => 'We are a leading company in the industry.',
-                'about_image' => 'about_image.jpg',
-                'vision' => 'To be a global leader in our field.',
-                'mission' => 'Providing high-quality services to our clients.',
-                'objectives' => 'Delivering innovative solutions and exceeding expectations.',
-                'values' => 'Integrity, Excellence, Collaboration.',
-                'focuses' => 'Customer satisfaction, Innovation.',
+                // English texts
+                'footer_note'      => '© 2025 CarServ. All rights reserved.',
+                'contact_note'     => 'Reach us anytime.',
+                'about_note'       => 'We have been serving the community for years.',
+                'vision'           => 'To be the leading auto‑care platform.',
+                'mission'          => 'Deliver reliable, fast, and affordable services.',
+                'objectives'       => 'Customer satisfaction, Innovation, Growth.',
+                'values'           => 'Integrity, Excellence, Teamwork.',
+                'focuses'          => 'Quality, Speed, Transparency.',
 
-                'footer_note_am' => 'Delivering innovative solutions and exceeding expectations',
-                'contact_note_am' => 'Delivering innovative solutions and exceeding expectations',
-                'about_note_am' => 'Delivering innovative solutions and exceeding expectations',
-                'vision_am' => 'Delivering innovative solutions and exceeding expectations',
-                'mission_am' => 'Delivering innovative solutions and exceeding expectations',
-                'objectives_am' => 'Delivering innovative solutions and exceeding expectations',
-                'values_am' => 'Delivering innovative solutions and exceeding expectations',
-                'focuses_am' => 'Delivering innovative solutions and exceeding expectations',
-                'footer_note_or' => 'Delivering innovative solutions and exceeding expectations',
-                'contact_note_or' => 'Delivering innovative solutions and exceeding expectations',
-                'about_note_or' => 'Delivering innovative solutions and exceeding expectations',
-                'vision_or' => 'Delivering innovative solutions and exceeding expectations',
-                'mission_or' => 'Delivering innovative solutions and exceeding expectations',
-                'objectives_or' => 'Delivering innovative solutions and exceeding expectations',
-                'values_or' => 'Delivering innovative solutions and exceeding expectations',
-                'focuses_or' => 'Delivering innovative solutions and exceeding expectations',
-                'phone' => '+1234567890',
-                'emailNoReply' => 'noreply@example.com',
-                'emailInfo' => 'info@example.com',
-                'google_map' => 'https://maps.google.com/example',
-                'about_us' => 'About us content goes here.',
-                'facebook' => 'https://www.facebook.com/example',
-                'instagram' => 'https://www.instagram.com/example',
-                'youtube' => 'https://www.youtube.com/example',
-                'telegram' => 'https://t.me/example',
-                'twitter' => 'https://twitter.com/example',
-                'whatsapp' => '+1234567890',
-            ],
-            // Add more dummy data arrays here
-        ];
+                // Amharic (am) placeholders – replace with real translations later
+                'footer_note_am'   => '',
+                'contact_note_am'  => '',
+                'about_note_am'    => '',
+                'vision_am'        => '',
+                'mission_am'       => '',
+                'objectives_am'    => '',
+                'values_am'        => '',
+                'focuses_am'       => '',
 
-        foreach ($settings as $setting) {
-            Setting::create($setting);
-        }
+                // Oromo (or) placeholders
+                'footer_note_or'   => '',
+                'contact_note_or'  => '',
+                'about_note_or'    => '',
+                'vision_or'        => '',
+                'mission_or'       => '',
+                'objectives_or'    => '',
+                'values_or'        => '',
+                'focuses_or'       => '',
+
+                // Contact / social
+                'phone'            => '+1234567890',
+                'emailNoReply'     => 'noreply@carserv.com',
+                'emailInfo'        => 'info@carserv.com',
+                'google_map'       => '<iframe src="https://www.google.com/maps/embed?..."></iframe>',
+                'about_us'         => 'We are a team of passionate automotive experts.',
+                'facebook'         => 'https://facebook.com/carserv',
+                'instagram'        => 'https://instagram.com/carserv',
+                'youtube'          => 'https://youtube.com/carserv',
+                'telegram'         => 'https://t.me/carserv',
+                'twitter'          => 'https://twitter.com/carserv',
+                'whatsapp'         => '+1234567890',
+            ]
+        );
     }
 }

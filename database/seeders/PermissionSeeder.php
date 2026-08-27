@@ -111,6 +111,16 @@ class PermissionSeeder extends Seeder
             'publicationcategory_show',
             'publicationcategory_edit',
             'publicationcategory_delete',
+            'tender_access',
+            'tender_create',
+            'tender_show',
+            'tender_edit',
+            'tender_delete',
+            'tendercategory_access',
+            'tendercategory_create',
+            'tendercategory_show',
+            'tendercategory_edit',
+            'tendercategory_delete',
             'service_access',
             'service_create',
             'service_show',
@@ -125,9 +135,16 @@ class PermissionSeeder extends Seeder
             'user_create',
             'user_show',
             'user_edit',
-            'user_delete'
+            'user_delete',
+            'initiative_access',
+            'initiative_create',
+            'initiative_edit',
+            'initiative_delete',
+
 
         ];
+
+         
 
         foreach ($permissions as $permission) {
             // Check if the permission already exists for the 'web' guard
@@ -150,10 +167,10 @@ class PermissionSeeder extends Seeder
                 $user->givePermissionTo($permission);
             }
         }
-          // Create the Super Admin role if it doesn't exist
-          $superAdminRole = Role::firstOrCreate(['name' => 'Super Admin']);
+        // Create the Super Admin role if it doesn't exist
+        $superAdminRole = Role::firstOrCreate(['name' => 'Super Admin']);
 
-          // Assign all permissions to the Super Admin role
-          $superAdminRole->syncPermissions($permissions);
+        // Assign all permissions to the Super Admin role
+        $superAdminRole->syncPermissions($permissions);
     }
 }

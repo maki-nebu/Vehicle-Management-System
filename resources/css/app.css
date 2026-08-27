@@ -1,0 +1,9 @@
+
+    :root {
+        --font-size: 16px;
+    }
+    body {
+        font-size: var(--font-size) !important;
+        transition: font-size 0.3s ease;
+    }
+

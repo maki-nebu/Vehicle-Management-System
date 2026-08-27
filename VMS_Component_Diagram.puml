@@ -1,0 +1,170 @@
+@startuml VMS_Component_Diagram
+
+!define COMPONENT_COLOR #E3F2FD
+!define PACKAGE_COLOR #FFF9C4
+
+skinparam backgroundColor #FFFFFF
+skinparam componentBackgroundColor COMPONENT_COLOR
+skinparam componentBorderColor #1976D2
+skinparam componentBorderThickness 2
+skinparam packageBackgroundColor PACKAGE_COLOR
+skinparam packageBorderColor #F57F17
+skinparam arrowColor #424242
+
+title VMS: Component Diagram
+
+' ============ FRONTEND COMPONENTS ============
+package "Frontend Layer" {
+    component "Blade Templates" as blade
+    component "JavaScript Assets" as js
+    component "CSS Stylesheets" as css
+    component "Public Assets" as assets
+}
+
+' ============ CONTROLLER COMPONENTS ============
+package "Controller Layer" {
+    component "AuthController" as auth_ctrl
+    component "VehicleRequestController" as vr_ctrl
+    component "FuelRequestController" as fr_ctrl
+    component "ComplaintController" as comp_ctrl
+    component "VehicleController" as veh_ctrl
+    component "DriverController" as drv_ctrl
+    component "NotificationController" as notif_ctrl
+    component "SettingsController" as set_ctrl
+}
+
+' ============ SERVICE COMPONENTS ============
+package "Service Layer" {
+    component "SmartFleetEngine" as sfe
+    component "MaintenancePredictorService" as mps
+    component "NotificationHelper" as nh
+    component "EthiopianDateHelper" as edh
+    component "DriverCompatibilityService" as dcs
+}
+
+' ============ MODEL COMPONENTS ============
+package "Model Layer" {
+    component "Authentication Models" as auth_models
+    component "Vehicle Model" as veh_model
+    component "VehicleRequest Model" as vr_model
+    component "FuelRequest Model" as fr_model
+    component "Complaint Model" as comp_model
+    component "Department Model" as dept_model
+    component "Notification Model" as notif_model
+    component "Settings Model" as set_model
+}
+
+' ============ MIDDLEWARE COMPONENTS ============
+package "Middleware Layer" {
+    component "Authentication Middleware" as auth_mw
+    component "Authorization Middleware" as authz_mw
+    component "Rate Limiting Middleware" as rate_mw
+    component "CORS Middleware" as cors_mw
+}
+
+' ============ EXTERNAL COMPONENTS ============
+package "External Systems" {
+    component "Laravel Framework" as laravel
+    component "MySQL Database" as mysql
+    component "Redis Cache" as redis
+    component "Queue System" as queue
+    component "Mail System" as mail
+}
+
+' ============ RELATIONSHIPS ============
+
+' Frontend to Controllers
+blade --> auth_ctrl
+blade --> vr_ctrl
+blade --> fr_ctrl
+blade --> comp_ctrl
+blade --> veh_ctrl
+blade --> notif_ctrl
+blade --> set_ctrl
+
+js --> vr_ctrl : AJAX
+js --> fr_ctrl : AJAX
+js --> notif_ctrl : AJAX
+
+' Controllers to Middleware
+auth_ctrl ..> auth_mw : uses
+vr_ctrl ..> auth_mw : uses
+vr_ctrl ..> authz_mw : uses
+fr_ctrl ..> auth_mw : uses
+comp_ctrl ..> auth_mw : uses
+
+' Controllers to Services
+vr_ctrl --> sfe : uses
+vr_ctrl --> nh : uses
+vr_ctrl --> dcs : uses
+fr_ctrl --> sfe : uses
+fr_ctrl --> nh : uses
+comp_ctrl --> sfe : uses
+comp_ctrl --> nh : uses
+veh_ctrl --> mps : uses
+set_ctrl --> edh : uses
+
+' Controllers to Models
+auth_ctrl --> auth_models
+vr_ctrl --> vr_model
+vr_ctrl --> veh_model
+fr_ctrl --> fr_model
+comp_ctrl --> comp_model
+veh_ctrl --> veh_model
+drv_ctrl --> auth_models
+notif_ctrl --> notif_model
+set_ctrl --> set_model
+
+' Services to Models
+sfe --> fr_model
+sfe --> comp_model
+sfe --> veh_model
+mps --> veh_model
+nh --> notif_model
+
+' Models to External Systems
+auth_models --> mysql
+veh_model --> mysql
+vr_model --> mysql
+fr_model --> mysql
+comp_model --> mysql
+dept_model --> mysql
+notif_model --> mysql
+set_model --> mysql
+
+vr_model --> redis : cache
+veh_model --> redis : cache
+set_model --> redis : cache
+
+sfe --> queue : async jobs
+mps --> queue : async jobs
+nh --> mail : send emails
+
+' Framework Dependencies
+auth_ctrl ..> laravel : extends
+vr_ctrl ..> laravel : extends
+fr_ctrl ..> laravel : extends
+comp_ctrl ..> laravel : extends
+veh_ctrl ..> laravel : extends
+
+auth_models ..> laravel : extends
+veh_model ..> laravel : extends
+vr_model ..> laravel : extends
+
+note right of sfe
+  AI-powered analytics
+  for fuel, complaints,
+  and maintenance
+end note
+
+note right of mysql
+  Primary data store
+  for all persistent data
+end note
+
+note right of redis
+  Caching layer for
+  performance optimization
+end note
+
+@enduml

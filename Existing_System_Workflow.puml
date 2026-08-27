@@ -1,0 +1,163 @@
+@startuml Existing_System_Workflow
+
+skinparam backgroundColor #FFFFFF
+skinparam activityBackgroundColor #F5F5F5
+skinparam activityBorderColor #666666
+skinparam activityDiamondBackgroundColor #FFFFCC
+skinparam activityDiamondBorderColor #999999
+skinparam arrowColor #333333
+skinparam noteBorderColor #FF6B6B
+skinparam noteBackgroundColor #FFE5E5
+
+title **Existing Manual Vehicle Management System**\n**Current Workflow (Paper-Based)**
+
+|Employee|
+start
+:Fill paper request form;
+note right
+  **Manual Process**
+  - Handwritten form
+  - 2 copies made
+  - Time: 10 minutes
+end note
+
+:Submit to Department Head;
+note right
+  **Physical Delivery**
+  - Walk to office
+  - Wait for availability
+  - Time: 30-60 minutes
+end note
+
+|Department Head|
+:Receive paper form;
+:Review request details;
+
+if (Approve?) then (yes)
+  :Sign form;
+  note right
+    **Manual Approval**
+    - Physical signature
+    - Date stamp
+    - Time: 1-2 days
+  end note
+else (no)
+  :Reject and return;
+  note right: **No notification**\nEmployee finds out later
+  stop
+endif
+
+if (Requires Director\napproval?) then (yes)
+  :Forward to Director;
+  |Director|
+  :Receive form;
+  :Review request;
+  
+  if (Approve?) then (yes)
+    :Sign form;
+    note right
+      **Final Approval**
+      - Physical signature
+      - Time: 1-2 days
+    end note
+  else (no)
+    :Reject;
+    stop
+  endif
+else (no)
+endif
+
+|Vehicle Manager|
+:Receive approved form;
+note right
+  **Single Point**
+  - All requests come here
+  - Bottleneck
+  - 20-30 requests/day
+end note
+
+:Check vehicle availability;
+note right
+  **Manual Check**
+  - Review logbook
+  - Make phone calls
+  - Check whiteboard
+  - Time: 15-30 minutes
+end note
+
+if (Vehicle available?) then (yes)
+  :Check driver availability;
+  note right
+    **Manual Check**
+    - Call drivers
+    - Check schedule
+    - Time: 10-20 minutes
+  end note
+  
+  if (Driver available?) then (yes)
+    :Assign vehicle & driver;
+    :Fill assignment form;
+    note right
+      **Manual Assignment**
+      - Handwrite details
+      - 3 copies
+      - Time: 10 minutes
+    end note
+    
+    :Call employee to notify;
+    note right
+      **Phone Notification**
+      - May not reach
+      - No confirmation
+      - Time: 5-10 minutes
+    end note
+    
+    |Driver|
+    :Receive assignment;
+    note right
+      **Last Minute**
+      - Often same day
+      - No advance notice
+    end note
+    
+    :Prepare vehicle;
+    :Execute trip;
+    :Fill trip completion form;
+    note right
+      **Manual Logging**
+      - Handwritten
+      - Mileage recorded
+      - Time: 10 minutes
+    end note
+    
+    :Submit form to Vehicle Manager;
+    
+    |Vehicle Manager|
+    :File documents;
+    note right
+      **Physical Filing**
+      - Manual sorting
+      - Storage space needed
+      - Difficult to search
+    end note
+    
+    stop
+    
+  else (no)
+    :Add to waiting list;
+    note right: **No notification**\nEmployee waits
+    stop
+  endif
+  
+else (no)
+  :Add to waiting list;
+  note right
+    **Manual Queue**
+    - Paper list
+    - No priority system
+    - No tracking
+  end note
+  stop
+endif
+
+@enduml

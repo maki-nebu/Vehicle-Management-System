@@ -1,0 +1,299 @@
+@startuml VMS_ER_Diagram
+
+!define ENTITY_COLOR #FFF9C4
+!define PK_COLOR #FFE082
+!define FK_COLOR #FFCCBC
+
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor ENTITY_COLOR
+skinparam classBorderColor #F57F17
+skinparam classBorderThickness 2
+skinparam arrowColor #666666
+
+title VMS: Persistence Modeling (Entity-Relationship Diagram)
+
+' ============ AUTHENTICATION ENTITIES ============
+entity "SuperAdmin" as SuperAdmin {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    email : VARCHAR
+    password : VARCHAR
+}
+
+entity "Admin" as Admin {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    email : VARCHAR
+    password : VARCHAR
+    company_name : VARCHAR <<FK>>
+}
+
+entity "Director" as Director {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    email : VARCHAR
+    password : VARCHAR
+    company_name : VARCHAR <<FK>>
+}
+
+entity "DepartmentHead" as DepartmentHead {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    email : VARCHAR
+    password : VARCHAR
+    department_id : INT <<FK>>
+    company_name : VARCHAR <<FK>>
+}
+
+entity "Employee" as Employee {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    email : VARCHAR
+    password : VARCHAR
+    department_id : INT <<FK>>
+    company_name : VARCHAR <<FK>>
+}
+
+entity "Driver" as Driver {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    email : VARCHAR
+    password : VARCHAR
+    license_number : VARCHAR
+    license_category : VARCHAR
+    available : BOOLEAN
+    assigned_car_id : INT <<FK>>
+    company_name : VARCHAR <<FK>>
+}
+
+entity "VehicleManager" as VehicleManager {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    email : VARCHAR
+    password : VARCHAR
+    company_name : VARCHAR <<FK>>
+}
+
+entity "FuelActor" as FuelActor {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    email : VARCHAR
+    password : VARCHAR
+    employee_id : INT <<FK>>
+    company_name : VARCHAR <<FK>>
+}
+
+' ============ ORGANIZATIONAL ENTITIES ============
+entity "Department" as Department {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    company_name : VARCHAR <<FK>>
+    head_id : INT <<FK>>
+}
+
+' ============ FLEET ENTITIES ============
+entity "Vehicle" as Vehicle {
+    *id : INT <<PK>>
+    --
+    name : VARCHAR
+    plate_number : VARCHAR
+    fuel_capacity : DECIMAL
+    mileage : INT
+    health_score : INT
+    is_available : BOOLEAN
+    fuel_efficiency_baseline : DECIMAL
+    company_name : VARCHAR <<FK>>
+}
+
+' ============ REQUEST ENTITIES ============
+entity "VehicleRequest" as VehicleRequest {
+    *id : INT <<PK>>
+    --
+    employee_id : INT <<FK>>
+    department_head_id : INT <<FK>>
+    director_id : INT <<FK>>
+    vehicle_id : INT <<FK>>
+    driver_id : INT <<FK>>
+    status : VARCHAR
+    trip_status : VARCHAR
+    start_at : DATETIME
+    end_at : DATETIME
+    start_location : VARCHAR
+    end_location : VARCHAR
+    trip_start_time : DATETIME
+    trip_end_time : DATETIME
+    initial_fuel : DECIMAL
+    fuel_waste : DECIMAL
+}
+
+entity "EmployeeRequest" as EmployeeRequest {
+    *id : INT <<PK>>
+    --
+    employee_id : INT <<FK>>
+    vehicle_id : INT <<FK>>
+    driver_id : INT <<FK>>
+    status : VARCHAR
+    trip_status : VARCHAR
+    start_at : DATETIME
+    end_at : DATETIME
+}
+
+' ============ FUEL ENTITIES ============
+entity "FuelRequest" as FuelRequest {
+    *id : INT <<PK>>
+    --
+    driver_id : INT <<FK>>
+    car_id : INT <<FK>>
+    vehicle_request_id : INT <<FK>>
+    liters_requested : DECIMAL
+    liters_given : DECIMAL
+    current_fuel_level : DECIMAL
+    current_mileage : INT
+    consumption_rate : DECIMAL
+    is_anomaly : BOOLEAN
+    price_per_liter : DECIMAL
+    total_price : DECIMAL
+    status : VARCHAR
+}
+
+entity "FuelCardPickup" as FuelCardPickup {
+    *id : INT <<PK>>
+    --
+    director_id : INT <<FK>>
+    fuel_actor_id : INT <<FK>>
+    amount : DECIMAL
+    status : VARCHAR
+    approved_date : DATETIME
+}
+
+' ============ COMPLAINT ENTITIES ============
+entity "Complaint" as Complaint {
+    *id : INT <<PK>>
+    --
+    complainer_id : INT <<FK>>
+    complainer_type : VARCHAR
+    department_id : INT <<FK>>
+    subject : VARCHAR
+    message : TEXT
+    status : VARCHAR
+    priority : VARCHAR
+    ai_category : VARCHAR
+    ai_risk_score : INT
+    ai_sentiment : VARCHAR
+    ai_suggested_action : TEXT
+    company_name : VARCHAR <<FK>>
+}
+
+entity "ComplaintReply" as ComplaintReply {
+    *id : INT <<PK>>
+    --
+    complaint_id : INT <<FK>>
+    responder_id : INT <<FK>>
+    message : TEXT
+    created_at : DATETIME
+}
+
+' ============ NOTIFICATION ENTITIES ============
+entity "Notification" as Notification {
+    *id : INT <<PK>>
+    --
+    user_id : INT <<FK>>
+    user_type : VARCHAR
+    type : VARCHAR
+    message : TEXT
+    link : VARCHAR
+    is_read : BOOLEAN
+    created_at : DATETIME
+}
+
+entity "Report" as Report {
+    *id : INT <<PK>>
+    --
+    title : VARCHAR
+    description : TEXT
+    filters : JSON
+    statistics : JSON
+    created_by : INT <<FK>>
+    company_name : VARCHAR <<FK>>
+    created_at : DATETIME
+}
+
+' ============ SETTINGS ENTITIES ============
+entity "Settings" as Settings {
+    *id : INT <<PK>>
+    --
+    company_name : VARCHAR <<FK>>
+    logo_path : VARCHAR
+    colors : JSON
+    social_links : JSON
+    carousel_images : JSON
+}
+
+entity "SettingSup" as SettingSup {
+    *id : INT <<PK>>
+    --
+    ai_enabled : BOOLEAN
+    ai_fuel_anomaly_threshold : INT
+    ai_health_critical_threshold : INT
+    ai_health_warning_threshold : INT
+}
+
+' ============ RELATIONSHIPS ============
+
+' Authentication to Organization
+DepartmentHead ||--o{ Department : "manages"
+Employee ||--o{ Department : "belongs to"
+Department ||--|| DepartmentHead : "has"
+
+' Authentication to Fleet
+Driver ||--o{ Vehicle : "assigned to"
+Vehicle ||--o| Driver : "has"
+
+' Authentication to Requests
+Employee ||--o{ VehicleRequest : "submits"
+DepartmentHead ||--o{ VehicleRequest : "approves"
+Director ||--o{ VehicleRequest : "approves"
+VehicleManager ||--o{ VehicleRequest : "assigns"
+Driver ||--o{ VehicleRequest : "executes"
+
+Employee ||--o{ EmployeeRequest : "submits"
+VehicleManager ||--o{ EmployeeRequest : "assigns"
+Driver ||--o{ EmployeeRequest : "executes"
+
+' Requests to Fleet
+VehicleRequest }o--|| Vehicle : "requests"
+VehicleRequest }o--|| Driver : "assigns"
+EmployeeRequest }o--|| Vehicle : "requests"
+EmployeeRequest }o--|| Driver : "assigns"
+
+' Fuel Relationships
+Driver ||--o{ FuelRequest : "submits"
+Vehicle ||--o{ FuelRequest : "tracked by"
+VehicleRequest ||--o{ FuelRequest : "triggers"
+FuelActor ||--o{ FuelRequest : "approves"
+Director ||--o{ FuelCardPickup : "authorizes"
+FuelActor ||--o{ FuelCardPickup : "manages"
+
+' Complaint Relationships
+Complaint }o--|| Department : "about"
+ComplaintReply }o--|| Complaint : "replies to"
+
+' Notification Relationships
+Notification }o--|| VehicleRequest : "notifies on"
+Notification }o--|| FuelRequest : "notifies on"
+Report }o--|| VehicleRequest : "reports on"
+
+' Settings Relationships
+Settings }o--|| Admin : "configured by"
+SettingSup }o--|| SuperAdmin : "configured by"
+
+@enduml

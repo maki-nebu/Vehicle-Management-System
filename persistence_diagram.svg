@@ -1,0 +1,290 @@
+<svg viewBox="0 0 1400 1200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .subsystem-box { fill: #E1F5FF; stroke: #01579B; stroke-width: 2; }
+      .entity-box { fill: #FFF9C4; stroke: #F57F17; stroke-width: 1.5; }
+      .service-box { fill: #F3E5F5; stroke: #4A148C; stroke-width: 2; }
+      .title-text { font-size: 14px; font-weight: bold; fill: #000; }
+      .label-text { font-size: 11px; fill: #333; }
+      .subsystem-title { font-size: 13px; font-weight: bold; fill: #01579B; }
+      .arrow { stroke: #666; stroke-width: 1.5; fill: none; }
+      .dashed-arrow { stroke: #999; stroke-width: 1; stroke-dasharray: 5,5; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="700" y="30" class="title-text" text-anchor="middle" font-size="20">
+    VMS: Persistence Modeling & Subsystem Decomposition
+  </text>
+
+  <!-- SUBSYSTEM 1: Fleet Management -->
+  <rect x="20" y="60" width="280" height="200" class="subsystem-box" rx="5"/>
+  <text x="160" y="80" class="subsystem-title" text-anchor="middle">🚗 Fleet Management</text>
+  
+  <!-- Vehicle Entity -->
+  <rect x="30" y="95" width="130" height="75" class="entity-box" rx="3"/>
+  <text x="95" y="110" class="title-text" text-anchor="middle">Vehicle</text>
+  <text x="35" y="125" class="label-text">• id, name</text>
+  <text x="35" y="137" class="label-text">• plate_number</text>
+  <text x="35" y="149" class="label-text">• fuel_capacity</text>
+  <text x="35" y="161" class="label-text">• health_score</text>
+  
+  <!-- Driver Entity -->
+  <rect x="170" y="95" width="120" height="75" class="entity-box" rx="3"/>
+  <text x="230" y="110" class="title-text" text-anchor="middle">Driver</text>
+  <text x="175" y="125" class="label-text">• id, name</text>
+  <text x="175" y="137" class="label-text">• license_number</text>
+  <text x="175" y="149" class="label-text">• available</text>
+  <text x="175" y="161" class="label-text">• assigned_car_id</text>
+  
+  <!-- Relationship -->
+  <line x1="95" y1="170" x2="230" y2="170" class="arrow" marker-end="url(#arrowhead)"/>
+  <text x="160" y="185" class="label-text" text-anchor="middle">1:1 Assignment</text>
+
+  <!-- SUBSYSTEM 2: Request Management -->
+  <rect x="320" y="60" width="280" height="200" class="subsystem-box" rx="5"/>
+  <text x="460" y="80" class="subsystem-title" text-anchor="middle">📋 Request Management</text>
+  
+  <!-- VehicleRequest Entity -->
+  <rect x="330" y="95" width="130" height="75" class="entity-box" rx="3"/>
+  <text x="395" y="110" class="title-text" text-anchor="middle">VehicleRequest</text>
+  <text x="335" y="125" class="label-text">• employee_id</text>
+  <text x="335" y="137" class="label-text">• vehicle_id</text>
+  <text x="335" y="149" class="label-text">• driver_id</text>
+  <text x="335" y="161" class="label-text">• status</text>
+  
+  <!-- EmployeeRequest Entity -->
+  <rect x="470" y="95" width="120" height="75" class="entity-box" rx="3"/>
+  <text x="530" y="110" class="title-text" text-anchor="middle">EmployeeReq</text>
+  <text x="475" y="125" class="label-text">• employee_id</text>
+  <text x="475" y="137" class="label-text">• vehicle_id</text>
+  <text x="475" y="149" class="label-text">• driver_id</text>
+  <text x="475" y="161" class="label-text">• status</text>
+  
+  <!-- Workflow -->
+  <rect x="330" y="180" width="260" height="50" class="entity-box" rx="3"/>
+  <text x="460" y="195" class="title-text" text-anchor="middle">Approval Workflow</text>
+  <text x="460" y="210" class="label-text" text-anchor="middle">pending → approved → completed/rejected</text>
+
+  <!-- SUBSYSTEM 3: Fuel Management -->
+  <rect x="620" y="60" width="280" height="200" class="subsystem-box" rx="5"/>
+  <text x="760" y="80" class="subsystem-title" text-anchor="middle">⛽ Fuel Management</text>
+  
+  <!-- FuelRequest Entity -->
+  <rect x="630" y="95" width="130" height="75" class="entity-box" rx="3"/>
+  <text x="695" y="110" class="title-text" text-anchor="middle">FuelRequest</text>
+  <text x="635" y="125" class="label-text">• driver_id</text>
+  <text x="635" y="137" class="label-text">• car_id</text>
+  <text x="635" y="149" class="label-text">• consumption_rate</text>
+  <text x="635" y="161" class="label-text">• is_anomaly</text>
+  
+  <!-- FuelCardPickup Entity -->
+  <rect x="770" y="95" width="120" height="75" class="entity-box" rx="3"/>
+  <text x="830" y="110" class="title-text" text-anchor="middle">FuelCardPickup</text>
+  <text x="775" y="125" class="label-text">• director_id</text>
+  <text x="775" y="137" class="label-text">• fuel_actor_id</text>
+  <text x="775" y="149" class="label-text">• amount</text>
+  <text x="775" y="161" class="label-text">• status</text>
+  
+  <!-- Anomaly Detection -->
+  <rect x="630" y="180" width="260" height="50" class="entity-box" rx="3"/>
+  <text x="760" y="195" class="title-text" text-anchor="middle">Anomaly Detection</text>
+  <text x="760" y="210" class="label-text" text-anchor="middle">Consumption Analysis • Baseline Comparison • Theft Detection</text>
+
+  <!-- SUBSYSTEM 4: Complaint Management -->
+  <rect x="920" y="60" width="280" height="200" class="subsystem-box" rx="5"/>
+  <text x="1060" y="80" class="subsystem-title" text-anchor="middle">🚨 Complaint Management</text>
+  
+  <!-- Complaint Entity -->
+  <rect x="930" y="95" width="130" height="75" class="entity-box" rx="3"/>
+  <text x="995" y="110" class="title-text" text-anchor="middle">Complaint</text>
+  <text x="935" y="125" class="label-text">• complainer_id</text>
+  <text x="935" y="137" class="label-text">• subject</text>
+  <text x="935" y="149" class="label-text">• ai_category</text>
+  <text x="935" y="161" class="label-text">• ai_risk_score</text>
+  
+  <!-- ComplaintReply Entity -->
+  <rect x="1070" y="95" width="120" height="75" class="entity-box" rx="3"/>
+  <text x="1130" y="110" class="title-text" text-anchor="middle">ComplaintReply</text>
+  <text x="1075" y="125" class="label-text">• complaint_id</text>
+  <text x="1075" y="137" class="label-text">• responder_id</text>
+  <text x="1075" y="149" class="label-text">• message</text>
+  <text x="1075" y="161" class="label-text">• created_at</text>
+  
+  <!-- AI Triage -->
+  <rect x="930" y="180" width="260" height="50" class="entity-box" rx="3"/>
+  <text x="1060" y="195" class="title-text" text-anchor="middle">AI Triage Service</text>
+  <text x="1060" y="210" class="label-text" text-anchor="middle">Categorization • Risk Scoring • Sentiment Analysis</text>
+
+  <!-- SUBSYSTEM 5: Organizational Structure -->
+  <rect x="20" y="290" width="280" height="200" class="subsystem-box" rx="5"/>
+  <text x="160" y="310" class="subsystem-title" text-anchor="middle">👥 Organizational Structure</text>
+  
+  <!-- Department Entity -->
+  <rect x="30" y="325" width="130" height="75" class="entity-box" rx="3"/>
+  <text x="95" y="340" class="title-text" text-anchor="middle">Department</text>
+  <text x="35" y="355" class="label-text">• id, name</text>
+  <text x="35" y="367" class="label-text">• company_name</text>
+  <text x="35" y="379" class="label-text">• head_id</text>
+  <text x="35" y="391" class="label-text">• employees</text>
+  
+  <!-- Employee Entity -->
+  <rect x="170" y="325" width="120" height="75" class="entity-box" rx="3"/>
+  <text x="230" y="340" class="title-text" text-anchor="middle">Employee</text>
+  <text x="175" y="355" class="label-text">• id, name</text>
+  <text x="175" y="367" class="label-text">• email</text>
+  <text x="175" y="379" class="label-text">• department_id</text>
+  <text x="175" y="391" class="label-text">• company_name</text>
+  
+  <!-- DepartmentHead & Director -->
+  <rect x="30" y="410" width="260" height="50" class="entity-box" rx="3"/>
+  <text x="160" y="425" class="title-text" text-anchor="middle">DepartmentHead • Director</text>
+  <text x="160" y="440" class="label-text" text-anchor="middle">Approval Chain: Employee → DeptHead → Director → VehicleManager</text>
+
+  <!-- SUBSYSTEM 6: Authentication & Authorization -->
+  <rect x="320" y="290" width="280" height="200" class="subsystem-box" rx="5"/>
+  <text x="460" y="310" class="subsystem-title" text-anchor="middle">🔐 Authentication & Authorization</text>
+  
+  <!-- Auth Entities -->
+  <rect x="330" y="325" width="260" height="130" class="entity-box" rx="3"/>
+  <text x="460" y="340" class="title-text" text-anchor="middle">Multi-Guard Authentication</text>
+  <text x="335" y="355" class="label-text">• Admin (Guard: admin)</text>
+  <text x="335" y="367" class="label-text">• SuperAdmin (Guard: super_admin)</text>
+  <text x="335" y="379" class="label-text">• VehicleManager (Guard: vehicle_manager)</text>
+  <text x="335" y="391" class="label-text">• FuelActor (Guard: fuel_actor)</text>
+  <text x="335" y="403" class="label-text">• Driver (Guard: driver)</text>
+  <text x="335" y="415" class="label-text">• Employee (Guard: employee)</text>
+  <text x="335" y="427" class="label-text">• DepartmentHead (Guard: department_head)</text>
+  <text x="335" y="442" class="label-text">Rate Limiting • Company Isolation • Security Questions</text>
+
+  <!-- SUBSYSTEM 7: Notification & Reporting -->
+  <rect x="620" y="290" width="280" height="200" class="subsystem-box" rx="5"/>
+  <text x="760" y="310" class="subsystem-title" text-anchor="middle">📢 Notification & Reporting</text>
+  
+  <!-- Notification Entity -->
+  <rect x="630" y="325" width="130" height="75" class="entity-box" rx="3"/>
+  <text x="695" y="340" class="title-text" text-anchor="middle">Notification</text>
+  <text x="635" y="355" class="label-text">• user_id</text>
+  <text x="635" y="367" class="label-text">• user_type</text>
+  <text x="635" y="379" class="label-text">• message</text>
+  <text x="635" y="391" class="label-text">• is_read</text>
+  
+  <!-- Report Entity -->
+  <rect x="770" y="325" width="120" height="75" class="entity-box" rx="3"/>
+  <text x="830" y="340" class="title-text" text-anchor="middle">Report</text>
+  <text x="775" y="355" class="label-text">• title</text>
+  <text x="775" y="367" class="label-text">• filters (JSON)</text>
+  <text x="775" y="379" class="label-text">• statistics</text>
+  <text x="775" y="391" class="label-text">• company_name</text>
+  
+  <!-- NotificationLink -->
+  <rect x="630" y="410" width="260" height="50" class="entity-box" rx="3"/>
+  <text x="760" y="425" class="title-text" text-anchor="middle">NotificationLink</text>
+  <text x="760" y="440" class="label-text" text-anchor="middle">Audit Trail • Link Tracking • Polymorphic Relations</text>
+
+  <!-- SUBSYSTEM 8: Settings & Configuration -->
+  <rect x="920" y="290" width="280" height="200" class="subsystem-box" rx="5"/>
+  <text x="1060" y="310" class="subsystem-title" text-anchor="middle">⚙️ Settings & Configuration</text>
+  
+  <!-- Settings Entity -->
+  <rect x="930" y="325" width="130" height="75" class="entity-box" rx="3"/>
+  <text x="995" y="340" class="title-text" text-anchor="middle">Settings</text>
+  <text x="935" y="355" class="label-text">• company_name</text>
+  <text x="935" y="367" class="label-text">• logo_path</text>
+  <text x="935" y="379" class="label-text">• colors (JSON)</text>
+  <text x="935" y="391" class="label-text">• social_links</text>
+  
+  <!-- SettingSup Entity -->
+  <rect x="1070" y="325" width="120" height="75" class="entity-box" rx="3"/>
+  <text x="1130" y="340" class="title-text" text-anchor="middle">SettingSup</text>
+  <text x="1075" y="355" class="label-text">• ai_enabled</text>
+  <text x="1075" y="367" class="label-text">• anomaly_threshold</text>
+  <text x="1075" y="379" class="label-text">• health_thresholds</text>
+  <text x="1075" y="391" class="label-text">• global config</text>
+  
+  <!-- Config Info -->
+  <rect x="930" y="410" width="260" height="50" class="entity-box" rx="3"/>
+  <text x="1060" y="425" class="title-text" text-anchor="middle">Company Branding & AI Configuration</text>
+  <text x="1060" y="440" class="label-text" text-anchor="middle">Per-Company Customization • Global AI Thresholds</text>
+
+  <!-- SUBSYSTEM 9: Smart Processing -->
+  <rect x="470" y="520" width="460" height="180" class="service-box" rx="5"/>
+  <text x="700" y="540" class="subsystem-title" text-anchor="middle">🤖 Smart Processing Subsystem (AI/ML Services)</text>
+  
+  <!-- SmartFleetEngine -->
+  <rect x="480" y="555" width="210" height="130" class="entity-box" rx="3"/>
+  <text x="585" y="570" class="title-text" text-anchor="middle">SmartFleetEngine</text>
+  <text x="485" y="585" class="label-text">• analyzeFuelRequest()</text>
+  <text x="485" y="597" class="label-text">• updateCarFuelBaseline()</text>
+  <text x="485" y="609" class="label-text">• updateVehicleHealth()</text>
+  <text x="485" y="621" class="label-text">• syncAvailability()</text>
+  <text x="485" y="633" class="label-text">• triageComplaint()</text>
+  <text x="485" y="645" class="label-text">• Event-driven triggers</text>
+  <text x="485" y="657" class="label-text">• Real-time processing</text>
+  <text x="485" y="669" class="label-text">• Scheduled jobs</text>
+  
+  <!-- MaintenancePredictorService -->
+  <rect x="700" y="555" width="210" height="130" class="entity-box" rx="3"/>
+  <text x="805" y="570" class="title-text" text-anchor="middle">MaintenancePredictorService</text>
+  <text x="705" y="585" class="label-text">• runNightlyAnalysis()</text>
+  <text x="705" y="597" class="label-text">• checkForServiceNeed()</text>
+  <text x="705" y="609" class="label-text">• predictMaintenanceNeeds()</text>
+  <text x="705" y="621" class="label-text">• Mileage-based prediction</text>
+  <text x="705" y="633" class="label-text">• Service interval tracking</text>
+  <text x="705" y="645" class="label-text">• Health score updates</text>
+  <text x="705" y="657" class="label-text">• Nightly scheduled</text>
+  <text x="705" y="669" class="label-text">• Automated alerts</text>
+
+  <!-- Cross-subsystem relationships -->
+  <line x1="160" y1="260" x2="160" y2="290" class="dashed-arrow" marker-end="url(#arrowhead-dashed)"/>
+  <line x1="460" y1="260" x2="460" y2="290" class="dashed-arrow" marker-end="url(#arrowhead-dashed)"/>
+  <line x1="760" y1="260" x2="760" y2="290" class="dashed-arrow" marker-end="url(#arrowhead-dashed)"/>
+  <line x1="1060" y1="260" x2="1060" y2="290" class="dashed-arrow" marker-end="url(#arrowhead-dashed)"/>
+  
+  <!-- Connections to Smart Processing -->
+  <line x1="160" y1="490" x2="400" y2="520" class="dashed-arrow" marker-end="url(#arrowhead-dashed)"/>
+  <line x1="460" y1="490" x2="550" y2="520" class="dashed-arrow" marker-end="url(#arrowhead-dashed)"/>
+  <line x1="760" y1="490" x2="700" y2="520" class="dashed-arrow" marker-end="url(#arrowhead-dashed)"/>
+  <line x1="1060" y1="490" x2="900" y2="520" class="dashed-arrow" marker-end="url(#arrowhead-dashed)"/>
+
+  <!-- Legend -->
+  <rect x="20" y="730" width="1360" height="430" fill="#F5F5F5" stroke="#999" stroke-width="1" rx="5"/>
+  
+  <text x="700" y="755" class="title-text" text-anchor="middle" font-size="16">Data Flow & Key Relationships</text>
+  
+  <!-- Data Flow Example -->
+  <text x="30" y="785" class="title-text" font-size="12">Vehicle Request Lifecycle:</text>
+  <text x="40" y="805" class="label-text">1. Employee submits VehicleRequest (Request Management)</text>
+  <text x="40" y="820" class="label-text">2. DepartmentHead approves (Organizational Structure)</text>
+  <text x="40" y="835" class="label-text">3. Director assigns Vehicle + Driver (Fleet Management)</text>
+  <text x="40" y="850" class="label-text">4. VehicleManager marks resources unavailable (Smart Processing - syncAvailability)</text>
+  <text x="40" y="865" class="label-text">5. Notification created for Employee (Notification Subsystem)</text>
+  <text x="40" y="880" class="label-text">6. Trip starts with initial fuel (Fuel Management)</text>
+  <text x="40" y="895" class="label-text">7. SmartFleetEngine analyzes fuel consumption (Smart Processing)</text>
+  <text x="40" y="910" class="label-text">8. If anomaly detected → Complaint filed (Complaint Management)</text>
+  <text x="40" y="925" class="label-text">9. SmartFleetEngine triages complaint (AI Triage)</text>
+  <text x="40" y="940" class="label-text">10. Report generated for analytics (Reporting Subsystem)</text>
+  
+  <!-- Key Patterns -->
+  <text x="30" y="970" class="title-text" font-size="12">Persistence Patterns:</text>
+  <text x="40" y="990" class="label-text">✓ Eloquent ORM with automatic timestamps</text>
+  <text x="40" y="1005" class="label-text">✓ Multi-tenancy via company_name field on all user-facing entities</text>
+  <text x="40" y="1020" class="label-text">✓ State machines for status transitions (pending → approved → completed)</text>
+  <text x="40" y="1035" class="label-text">✓ Polymorphic relationships for flexible complaints and notifications</text>
+  <text x="40" y="1050" class="label-text">✓ JSON storage for complex configurations and filters</text>
+  <text x="40" y="1065" class="label-text">✓ Audit trails via receipt paths and notification links</text>
+  <text x="40" y="1080" class="label-text">✓ Event-driven architecture with model events triggering AI processing</text>
+  <text x="40" y="1095" class="label-text">✓ Eager loading with with() to prevent N+1 queries</text>
+  <text x="40" y="1110" class="label-text">✓ Rate limiting and company isolation for security</text>
+  <text x="40" y="1125" class="label-text">✓ Scheduled jobs for nightly maintenance prediction and health analysis</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#666"/>
+    </marker>
+    <marker id="arrowhead-dashed" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#999"/>
+    </marker>
+  </defs>
+</svg>

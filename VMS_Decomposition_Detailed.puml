@@ -1,0 +1,201 @@
+@startuml VMS_Decomposition_Detailed
+
+!define LAYER_COLOR #E8F4F8
+!define SUBSYSTEM_COLOR #FFF9C4
+!define COMPONENT_COLOR #F3E5F5
+
+skinparam backgroundColor #FFFFFF
+skinparam packageBackgroundColor LAYER_COLOR
+skinparam packageBorderColor #01579B
+skinparam packageBorderThickness 2
+skinparam componentBackgroundColor COMPONENT_COLOR
+skinparam componentBorderColor #4A148C
+skinparam componentBorderThickness 1.5
+skinparam arrowColor #666666
+
+title VMS [package] System Decomposition [Decomposition]
+
+package "Vehicle Management System" as VMS <<system>> {
+
+    ' ============ PRESENTATION LAYER ============
+    package "Presentation Layer" as PL <<layer>> {
+        component [Web Interface] as WEB
+        component [API Layer] as API
+        component [Public Pages] as PUBLIC
+    }
+
+    ' ============ APPLICATION LAYER ============
+    package "Application Layer" as AL <<layer>> {
+
+        package "Authentication & Authorization" as AUTH <<subsystem>> {
+            component [AuthController] as AC
+            component [Multi-Guard System] as MGS
+            component [Rate Limiter] as RL
+            component [Company Isolation] as CI
+        }
+
+        package "Request Management" as REQ <<subsystem>> {
+            component [VehicleRequestController] as VRC
+            component [Approval Engine] as AE
+            component [Trip Tracking] as TT
+        }
+
+        package "Fuel Management" as FUEL <<subsystem>> {
+            component [FuelRequestController] as FRC
+            component [FuelCardController] as FCC
+            component [Consumption Analyzer] as CA
+        }
+
+        package "Complaint Management" as COMP <<subsystem>> {
+            component [ComplaintController] as CC
+            component [AI Triage Engine] as ATE
+            component [Resolution Tracker] as RT
+        }
+
+        package "Fleet Management" as FLEET <<subsystem>> {
+            component [VehicleController] as VC
+            component [DriverController] as DC
+            component [Availability Manager] as AM
+            component [Health Scoring] as HS
+        }
+
+        package "Notification & Reporting" as NOTIF <<subsystem>> {
+            component [NotificationController] as NC
+            component [ReportController] as RC
+            component [Notification Engine] as NE
+            component [Report Engine] as RE
+        }
+
+        package "Settings & Configuration" as SETTINGS <<subsystem>> {
+            component [SettingsController] as SC
+            component [Branding Engine] as BE
+            component [AI Config Engine] as ACE
+        }
+    }
+
+    ' ============ BUSINESS LOGIC LAYER ============
+    package "Business Logic Layer" as BL <<layer>> {
+
+        package "Smart Processing" as SMART <<subsystem>> {
+            component [SmartFleetEngine] as SFE
+            component [MaintenancePredictorService] as MPS
+            component [AI Processing Logic] as APL
+        }
+
+        package "Validation & Rules" as VAL <<subsystem>> {
+            component [Driver Compatibility] as DC_VAL
+            component [Request Validation] as RV
+            component [Fuel Validation] as FV
+        }
+
+        package "Event Handling" as EH <<subsystem>> {
+            component [Model Events] as ME
+            component [Event Listeners] as EL
+            component [Event Dispatcher] as ED
+        }
+    }
+
+    ' ============ PERSISTENCE LAYER ============
+    package "Persistence Layer" as PERSIST <<layer>> {
+
+        package "Authentication Models" as AUTH_M <<subsystem>> {
+            component [SuperAdmin] as SA_M
+            component [Admin] as AD_M
+            component [Director] as DIR_M
+            component [VehicleManager] as VM_M
+            component [FuelActor] as FA_M
+            component [DepartmentHead] as DH_M
+            component [Employee] as EMP_M
+            component [Driver] as DR_M
+        }
+
+        package "Organizational Models" as ORG_M <<subsystem>> {
+            component [Department] as DEPT_M
+            component [Employee] as EMP_M2
+        }
+
+        package "Fleet Models" as FLEET_M <<subsystem>> {
+            component [Vehicle/Car] as VEH_M
+            component [Driver] as DR_M2
+        }
+
+        package "Request Models" as REQ_M <<subsystem>> {
+            component [VehicleRequest] as VR_M
+            component [EmployeeRequest] as ER_M
+        }
+
+        package "Fuel Models" as FUEL_M <<subsystem>> {
+            component [FuelRequest] as FR_M
+            component [FuelCardPickup] as FCP_M
+        }
+
+        package "Complaint Models" as COMP_M <<subsystem>> {
+            component [Complaint] as COMP_M2
+            component [ComplaintReply] as CR_M
+        }
+
+        package "Notification Models" as NOTIF_M <<subsystem>> {
+            component [Notification] as NOT_M
+            component [Report] as REP_M
+        }
+
+        package "Settings Models" as SETTINGS_M <<subsystem>> {
+            component [Settings] as SET_M
+            component [SettingSup] as SETSUP_M
+        }
+    }
+
+    ' ============ DATA LAYER ============
+    package "Data Layer" as DL <<layer>> {
+        component [MySQL Database] as DB
+        component [Cache Layer] as CACHE
+    }
+}
+
+' ============ LAYER DEPENDENCIES ============
+PL -down-> AL : uses
+AL -down-> BL : uses
+BL -down-> PERSIST : uses
+PERSIST -down-> DL : uses
+
+' ============ PRESENTATION TO APPLICATION ============
+WEB -down-> AUTH : authenticates
+API -down-> AUTH : authenticates
+PUBLIC -down-> SETTINGS : reads config
+
+' ============ APPLICATION TO BUSINESS LOGIC ============
+AUTH -down-> SMART : triggers
+REQ -down-> SMART : triggers
+FUEL -down-> SMART : triggers
+COMP -down-> SMART : triggers
+FLEET -down-> SMART : triggers
+
+' ============ APPLICATION TO PERSISTENCE ============
+AUTH -down-> AUTH_M : maps to
+REQ -down-> REQ_M : maps to
+FUEL -down-> FUEL_M : maps to
+COMP -down-> COMP_M : maps to
+FLEET -down-> FLEET_M : maps to
+NOTIF -down-> NOTIF_M : maps to
+SETTINGS -down-> SETTINGS_M : maps to
+
+' ============ PERSISTENCE TO DATA ============
+AUTH_M -down-> DB : persists
+ORG_M -down-> DB : persists
+FLEET_M -down-> DB : persists
+REQ_M -down-> DB : persists
+FUEL_M -down-> DB : persists
+COMP_M -down-> DB : persists
+NOTIF_M -down-> DB : persists
+SETTINGS_M -down-> DB : persists
+
+DB -down-> CACHE : caches
+
+' ============ CROSS-SUBSYSTEM DEPENDENCIES ============
+REQ -right-> FLEET : assigns
+REQ -right-> FUEL : creates
+FUEL -right-> COMP : triggers
+COMP -right-> NOTIF : notifies
+NOTIF -left-> SETTINGS : reads config
+
+@enduml

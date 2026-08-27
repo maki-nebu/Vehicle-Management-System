@@ -1,0 +1,139 @@
+@extends('layouts.department_head')
+
+@section('title', 'Departmental Report Preview')
+
+@section('content')
+    <div class="block-header no-print">
+        <div class="row align-items-center">
+            <div class="col-md-6 col-sm-12">
+                <h2 class="mb-0 font-weight-bold" style="color: #1a1a1a; font-size: 24px;">Departmental Report Preview</h2>
+                <ul class="breadcrumb" style="background: transparent; padding: 0; margin-top: 5px;">
+                    <li class="breadcrumb-item"><a href="{{ route('department.dashboard') }}"><i class="zmdi zmdi-home"></i> Home</a></li>
+                    <li class="breadcrumb-item active">Preview</li>
+                </ul>
+            </div>
+            <div class="col-md-6 text-right">
+                <button type="button" onclick="window.print()" class="btn btn-outline-primary btn-round mr-2"><i class="zmdi zmdi-print"></i> Print</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <form action="{{ route('department.reports.store') }}" method="POST">
+            @csrf
+            <input type="hidden" name="reference_no" value="{{ $reference_no }}">
+            <input type="hidden" name="start_date" value="{{ $start }}">
+            <input type="hidden" name="end_date" value="{{ $end }}">
+            <input type="hidden" name="filters" value="{{ json_encode($filters) }}">
+            <input type="hidden" name="stats" value="{{ json_encode($stats) }}">
+            <input type="hidden" name="report_type" value="{{ $type }}">
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10 col-md-12">
+                    <div class="paper-sheet shadow-lg" id="print-area" style="background: #fff; padding: 20mm; border-radius: 8px; position: relative; min-height: 297mm; color: #000 !important;">
+                        <div class="report-header d-flex justify-content-between mb-4">
+                            <div class="logo-area">
+                                <h1 class="company-name" style="font-size: 24px; font-weight: 700; text-transform: uppercase;">{{ __('message.vehicle_management_system') }}</h1>
+                                <p class="department-name" style="font-size: 16px; color: #333;">{{ __('message.department_head_office') }}</p>
+                            </div>
+                            <div class="report-meta text-right">
+                                <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 5px;">Departmental Activity Report</h2>
+                                <p style="margin: 0;">Ref: #{{ $reference_no }}</p>
+                                <p style="margin: 0;">Period: {{ ($start && $end) ? $start . ' - ' . $end : 'All Time' }}</p>
+                            </div>
+                        </div>
+
+                        <hr style="border-top: 2px solid #000; margin-bottom: 30px;">
+
+                        <div class="report-summary mb-5">
+                            <h4 class="summary-title" style="font-weight: 700; border-bottom: 1px solid #000; padding-bottom: 5px; margin-bottom: 15px;">Executive Summary Analysis</h4>
+                            <div class="row text-center">
+                                <div class="col-md-3 border-right">
+                                    <h5 class="mb-0 text-primary font-weight-bold">{{ $stats['total'] }}</h5>
+                                    <p class="small text-muted text-uppercase">Total Requests</p>
+                                </div>
+                                <div class="col-md-3 border-right text-success">
+                                    <h5 class="mb-0 font-weight-bold">{{ $stats['approved'] }}</h5>
+                                    <p class="small text-muted text-uppercase">Approved</p>
+                                </div>
+                                <div class="col-md-3 border-right text-warning">
+                                    <h5 class="mb-0 font-weight-bold">{{ $stats['pending'] }}</h5>
+                                    <p class="small text-muted text-uppercase">Pending</p>
+                                </div>
+                                <div class="col-md-3 text-danger">
+                                    <h5 class="mb-0 font-weight-bold">{{ $stats['rejected'] }}</h5>
+                                    <p class="small text-muted text-uppercase">Rejected</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-title mb-3" style="font-weight: 700; border-bottom: 2px solid #000;">Departmental Request Details</div>
+                        <table class="table table-bordered report-table" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr class="bg-light">
+                                    <th>ID</th>
+                                    <th>Employee</th>
+                                    <th>Destination</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @forelse($results as $res)
+                                    <tr>
+                                        <td>#{{ $res->id }}</td>
+                                        <td>{{ $res->employee->name ?? 'N/A' }}</td>
+                                        <td>{{ $res->destination }}</td>
+                                        <td>{{ $res->created_at->format('Y-m-d') }}</td>
+                                        <td>{{ ucfirst($res->status) }}</td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="5" class="text-center">No departmental requests found.</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+
+                        <div class="remarks-section mt-5 no-print">
+                            <h4 style="font-size: 16px; font-weight: 700; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Head of Department Remarks</h4>
+                            <div class="form-group">
+                                <textarea name="admin_remarks" class="form-control" rows="4" placeholder="Enter formal observations or comments regarding department vehicle usage..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="report-footer mt-5 pt-5 text-center">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p style="margin-bottom: 60px;">__________________________</p>
+                                    <p class="font-weight-bold">{{ Auth::guard('department_head')->user()->name }}</p>
+                                    <p class="small">Head of Department</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p style="margin-bottom: 60px;">__________________________</p>
+                                    <p class="font-weight-bold">Authorized Official Stamp</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4 mb-5 no-print">
+                        <div class="col-12 text-center">
+                            <a href="{{ route('department.reports.create') }}" class="btn btn-outline-secondary btn-round mr-2">Back</a>
+                            <button type="submit" class="btn btn-primary btn-round btn-lg shadow-lg px-5">Archive Departmental Report</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <style>
+    @media print {
+        body * { visibility: hidden; }
+        #print-area, #print-area * { visibility: visible; }
+        #print-area { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 10mm; box-shadow: none !important; }
+        .no-print { display: none !important; }
+    }
+    .paper-sheet * { color: #000 !important; }
+    </style>
+@endsection

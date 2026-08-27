@@ -1,0 +1,819 @@
+/* 
+================================================================================
+   ADMIN LAYOUT - CLEAN OVERRIDE
+   The original style.min.css sets: section.content { margin: 20px 70px 20px 260px }
+   We override it here to match our sidebar (280px) and fixed header (60px)
+================================================================================
+*/
+
+:root {
+    --admin-primary: #6366f1;
+    --admin-sidebar: #0f172a;
+    --admin-accent: #ffb300;
+    --admin-bg: #f9fafc;
+    --sidebar-width: 280px;
+    --nav-height: 70px;
+    
+    /* Modern Soft UI Tokens */
+    --soft-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.02);
+    --premium-radius: 24px;
+    --card-padding: 30px;
+    --text-main: #1e293b;
+    --text-muted: #94a3b8;
+}
+
+/* Reset body */
+body.theme-blush {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--admin-bg) !important;
+    overflow-x: hidden !important;
+}
+
+/* Fixed top header */
+.top-navbar.dark-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: var(--nav-height) !important;
+    z-index: 1060 !important;
+    background: #1e222d !important;
+}
+
+/* Fixed left sidebar */
+.sidebar {
+    position: fixed !important;
+    top: var(--nav-height) !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: var(--sidebar-width) !important;
+    z-index: 1000 !important;
+}
+
+/* Main content area - adjusted for fixed header and sidebar */
+section.content {
+    margin-top: var(--nav-height) !important;
+    margin-left: var(--sidebar-width) !important;
+    padding: 20px !important;
+    min-height: calc(100vh - var(--nav-height)) !important;
+    background: var(--admin-bg) !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Page container reset */
+.page-container {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1199px) {
+    section.content {
+        margin-left: 0 !important;
+    }
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+}
+    background: var(--admin-sidebar) !important;
+    z-index: 1055 !important;
+    overflow-y: auto !important;
+    transition: transform 0.3s ease !important;
+    border-right: 1px solid rgba(255,255,255,0.05) !important;
+}
+
+/* 
+   THE CORE FIX:
+   Override the original template's section.content margin.
+   Original: margin: 20px 70px 20px 260px
+   We need:  margin-left = sidebar width (280px), margin-top = header height (60px)
+*/
+section.content {
+    margin-left: var(--sidebar-width) !important;
+    margin-top: var(--nav-height) !important; /* Fixed at 70px */
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    background: var(--admin-bg) !important;
+    border-radius: 20px 20px 0 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-height: calc(100vh - var(--nav-height)) !important;
+}
+
+/* Breadcrumb bar inside section.content */
+.sub-header-bar {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 25px !important;
+    height: 60px !important;
+    background: #fff !important;
+    border-bottom: 2px solid #f1f5f9 !important;
+    margin-bottom: 20px !important;
+    position: sticky !important;
+    top: var(--nav-height) !important; /* Stick below the fixed 60px header */
+    z-index: 100 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.sub-header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+/* Mobile */
+@media (max-width: 991px) {
+    .sidebar { transform: translateX(-100%) !important; }
+    .sidebar.open { transform: translateX(0) !important; }
+    section.content {
+        margin-left: 0 !important;
+        margin-top: var(--nav-height) !important;
+    }
+}
+
+
+.main-wrapper .container-fluid,
+section.content .container-fluid {
+    max-width: 1300px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    padding: 0 15px !important;
+}
+
+.container-fluid > .card, 
+.container-fluid > .card.settings-card,
+.modern-soft-card {
+    background: #ffffff !important;
+    border-radius: var(--premium-radius) !important;
+    box-shadow: var(--soft-shadow) !important;
+    margin: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(0,0,0,0.01) !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    font-family: 'Outfit', sans-serif !important;
+}
+
+.modern-soft-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Icon Circle Utilities */
+.icon-circle-soft {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s;
+}
+
+.bg-soft-orange { background: #fff7ed; color: #f97316; }
+.bg-soft-purple { background: #faf5ff; color: #a855f7; }
+.bg-soft-blue   { background: #eff6ff; color: #3b82f6; }
+.bg-soft-green  { background: #f0fdf4; color: #22c55e; }
+.bg-soft-red    { background: #fef2f2; color: #ef4444; }
+.bg-soft-yellow { background: #fefce8; color: #eab308; }
+
+/* ROLE-SPECIFIC TWEAKS: Hide Breadcrumb Bar when not needed */
+body[data-role="super"] .sub-header-bar,
+body[data-role="super-admin"] .sub-header-bar,
+body[data-role="department_head"] .sub-header-bar,
+body[data-role="employee"] .sub-header-bar {
+    display: none !important;
+}
+
+/* Super Admin Right-Sidebar Compensation */
+body[data-role="super"] .page-container,
+body[data-role="super-admin"] .page-container {
+    padding-right: 0 !important;
+
+}
+
+@media (max-width: 1024px) {
+    body[data-role="super"] .page-container,
+    body[data-role="super-admin"] .page-container {
+        padding-right: 0 !important;
+    }
+}
+
+/* 5. KILL NESTED SHIFTS (REFINED) */
+/* This ensures that inner containers don't add their own margins on top of the layout's margin */
+/* Specifically targeting admin views to maintain consistency */
+.admin-content-box {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    margin-right: 0 !important;
+    border-left: none !important;
+}
+/* 6. COMPONENT OVERRIDES */
+
+/* Premium Tables */
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 10px !important;
+}
+
+table thead th {
+    background: #1e293b !important;
+    color: var(--admin-accent) !important;
+    padding: 18px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+    border: none !important;
+}
+
+table tbody tr {
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02) !important;
+    transition: all 0.2s ease;
+}
+
+table tbody tr:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important;
+}
+
+/* 11. SIDEBAR NAVIGATION SYSTEM (PREMIUM) */
+.sidebar .menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.sidebar .menu-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 25px;
+    color: #cbd5e1 !important;
+    text-decoration: none !important;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 0 50px 50px 0;
+    margin-right: 15px;
+}
+
+.sidebar .menu-link i {
+    font-size: 18px;
+    width: 25px;
+    text-align: center;
+    opacity: 0.8;
+}
+
+.sidebar .menu-link:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff !important;
+    transform: translateX(5px);
+}
+
+.sidebar .menu-link.active {
+    background: var(--admin-hover-gradient) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(255, 179, 0, 0.2);
+}
+
+.sidebar .menu-link.active i {
+    color: #ffffff !important;
+    opacity: 1;
+}
+
+/* Sidebar Logout & Dropdown Icons */
+.sidebar .sidebar-dropdown .dropdown-icon {
+    margin-left: auto;
+    font-size: 14px !important;
+    transition: transform 0.3s ease;
+    opacity: 0.7;
+    z-index: 5;
+}
+
+/* REMOVE THE REDUNDANT SECOND ARROW (Theme Default Override) */
+.sidebar-dropdown .dropdown-toggle::after {
+    display: none !important;
+}
+
+.sidebar .sidebar-dropdown.open .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+.sidebar .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100% - 120px); /* Adjust for user panel height */
+    padding-bottom: 30px;
+}
+
+.sidebar .logout-section {
+    margin-top: auto;
+    padding: 20px 25px 40px 25px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar .logout-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #ef4444 !important;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.3s;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.sidebar .logout-link:hover {
+    background: #ef4444;
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* Scrollbar Sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+}
+
+/* Sidebar User Profile */
+.sidebar-user-panel {
+    padding: 25px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 10px;
+}
+
+.user-panel-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar-img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--admin-accent);
+}
+
+.user-name-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+}
+
+.user-role-text {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Submenu Styling - FIXED DROPDOWN LOGIC */
+.submenu {
+    list-style: none !important;
+    padding-left: 0 !important;
+    display: none; /* Hidden by default */
+    background: rgba(0,0,0,0.35) !important;
+    margin: 5px 0 10px 0 !important;
+}
+
+.sidebar-dropdown.open > .submenu {
+    display: block !important; /* Shown when parent has .open class */
+    animation: submenuFadeDown 0.3s ease;
+}
+
+@keyframes submenuFadeDown {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.submenu-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 25px 10px 60px !important;
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+    transition: all 0.2s;
+}
+
+.submenu-link i {
+    font-size: 11px !important;
+    width: 15px !important;
+    text-align: center !important;
+}
+
+.submenu-link:hover, .submenu-link.active {
+    color: var(--admin-accent) !important;
+    background: rgba(255,255,255,0.03) !important;
+}
+
+/* Dropdown Caret Rotation */
+.sidebar-dropdown .dropdown-icon {
+    transition: transform 0.3s ease !important;
+}
+
+.sidebar-dropdown.open .dropdown-icon {
+    transform: rotate(180deg) !important;
+}
+
+/* Card Header Calibration */
+.card .header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    color: #fff !important;
+    padding: 20px 25px !important;
+    border-bottom: 3px solid var(--admin-accent) !important;
+    border-radius: 20px 20px 0 0 !important;
+}
+
+/* Forms */
+.section-title {
+    font-weight: 800 !important;
+    color: var(--admin-sidebar) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    border-bottom: 2px solid var(--admin-accent) !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 30px !important;
+    width: 100%;
+    overflow: visible !important;
+    white-space: normal !important; /* Ensure titles dont cut off */
+}
+
+.form-control {
+    border-radius: 12px !important;
+    padding: 0 16px !important; 
+    border: 1px solid var(--admin-border) !important;
+    background: #f8fafc !important;
+    height: 48px !important; 
+    font-size: 14px !important;
+    box-shadow: none !important;
+    color: var(--admin-text-main) !important;
+    display: block !important;
+    width: 100% !important;
+    transition: all 0.3s ease !important;
+    appearance: none !important; /* Premium native select look */
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+}
+
+select.form-control {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 15px center !important;
+    background-size: 18px !important;
+    padding-right: 45px !important;
+    cursor: pointer !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+.form-control:focus {
+    border-color: var(--admin-accent) !important;
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.1) !important;
+    outline: none !important;
+}
+
+/* PRESERVE DROPDOWN VISIBILITY (Surgical Overrides) */
+.form-group, 
+.card.settings-card, 
+.card.settings-card .body {
+    overflow: visible !important;
+}
+
+.card.settings-card .body .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* BETTER SELECT MANAGEMENT: Hide only the library UI, not the container that might hold the native select */
+.bootstrap-select > .btn, 
+.bootstrap-select > .dropdown-toggle,
+.bootstrap-select .dropdown-menu,
+.bootstrap-select .inner,
+.bs-container.dropdown {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.bootstrap-select {
+    background: transparent !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.form-group {
+    margin-bottom: 25px !important;
+    position: relative;
+    width: 100%;
+}
+
+.form-group label {
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    color: #475569 !important;
+    margin-bottom: 10px !important;
+    display: block !important;
+}
+
+/* 7. PREMIUM BUTTONS SYSTEM */
+.btn {
+    padding: 12px 25px !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    border: none !important;
+    cursor: pointer !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25) !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4) !important;
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+}
+
+.btn-primary:active {
+    transform: translateY(0) !important;
+}
+
+.btn-round {
+    border-radius: 50px !important;
+}
+
+.btn-simple, .btn-default {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.btn-simple:hover, .btn-default:hover {
+    background: #e2e8f0 !important;
+    color: #1e293b !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn i {
+    font-size: 16px !important;
+}
+
+/* 8. PREMIUM TABLE ACTIONS - SOFT PASTEL SYSTEM */
+/* We target the button/link containers to ensure they get the ROUNDED SHAPE and BACKGROUND */
+td .btn, 
+td a[class*="btn"], 
+td button[class*="btn"],
+.btn-action-admin,
+.btn-icon-mini {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    margin: 0 4px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    text-decoration: none !important;
+    border-width: 1.5px !important;
+    border-style: solid !important;
+    position: relative !important;
+    background: #f8fafc !important; /* Default soft fallback */
+    border-color: #e2e8f0 !important;
+}
+
+/* 1. VIEW ACTION (Blue) */
+td .btn-info, .btn-admin-view, td a[class*="eye"], td a[href*="show"], td a[href*="view"] {
+    background: rgba(37, 99, 235, 0.12) !important;
+    border-color: rgba(37, 99, 235, 0.35) !important;
+    color: #2563eb !important;
+}
+
+/* 2. EDIT ACTION (Amber) */
+td .btn-warning, .btn-admin-edit, td a[class*="edit"], td a[href*="edit"] {
+    background: rgba(245, 158, 11, 0.12) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #f59e0b !important;
+}
+
+/* 3. DELETE ACTION (Red) */
+td .btn-danger, .btn-admin-danger, td a[class*="delete"], td a[class*="trash"] {
+    background: rgba(239, 68, 68, 0.12) !important;
+    border-color: rgba(239, 68, 68, 0.35) !important;
+    color: #ef4444 !important;
+}
+
+/* 4. CAR ACTION (Orange) */
+td .btn-success, .btn-admin-success, td a[class*="car"], td a[class*="check"] {
+    background: rgba(249, 115, 22, 0.12) !important;
+    border-color: rgba(249, 115, 22, 0.35) !important;
+    color: #f97316 !important;
+}
+
+/* 5. DARK/OTHER ACTION (Slate) */
+td .btn-dark, td .delete-fuel-btn, td [class*="trash-alt"] {
+    background: rgba(30, 41, 59, 0.12) !important;
+    border-color: rgba(30, 41, 59, 0.35) !important;
+    color: #0f172a !important;
+}
+
+/* Icon Resizing */
+td .btn i, td a i {
+    font-size: 16px !important;
+    margin: 0 !important;
+}
+
+/* Premium Hover Interaction */
+td .btn:hover, td a[class*="btn"]:hover {
+    transform: translateY(-3px) scale(1.08) !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06) !important;
+    filter: brightness(1.02) !important;
+}
+
+/* Hover Background Deepen */
+td .btn-info:hover, .btn-admin-view:hover { background: rgba(37, 99, 235, 0.12) !important; }
+td .btn-warning:hover, .btn-admin-edit:hover { background: rgba(245, 158, 11, 0.12) !important; }
+td .btn-danger:hover, .btn-admin-danger:hover { background: rgba(239, 68, 68, 0.12) !important; }
+td .btn-success:hover, .btn-admin-success:hover { background: rgba(249, 115, 22, 0.12) !important; }
+
+/* 11. STATUS PILLS - CUSTOM SYSTEM */
+.status-pill-admin {
+    padding: 6px 14px !important;
+    border-radius: 50px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    border-width: 1.5px !important;
+    border-style: solid !important;
+}
+
+.spa-approved { background: rgba(34, 197, 94, 0.1) !important; color: #16a34a !important; border-color: rgba(34, 197, 94, 0.3) !important; }
+.spa-pending  { background: rgba(245, 158, 11, 0.1) !important; color: #d97706 !important; border-color: rgba(245, 158, 11, 0.3) !important; }
+.spa-danger   { background: rgba(239, 68, 68, 0.1) !important; color: #dc2626 !important; border-color: rgba(239, 68, 68, 0.3) !important; }
+.spa-info     { background: rgba(59, 130, 246, 0.1) !important; color: #2563eb !important; border-color: rgba(59, 130, 246, 0.3) !important; }
+.spa-primary  { background: rgba(99, 102, 241, 0.1) !important; color: #4f46e5 !important; border-color: rgba(99, 102, 241, 0.3) !important; }
+.spa-dark     { background: rgba(30, 41, 59, 0.1) !important; color: #1e293b !important; border-color: rgba(30, 41, 59, 0.3) !important; }
+
+.status-pill-admin i { font-size: 14px !important; }
+
+/* 9. PREMIUM SETTINGS & WEBSITE MANAGEMENT SYSTEM */
+.btn-premium {
+    background: linear-gradient(135deg, #facc15 0%, #eab308 100%) !important;
+    color: #1e293b !important;
+    border-radius: 12px !important;
+    padding: 14px 28px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 15px rgba(250, 204, 21, 0.3) !important;
+    border: none !important;
+}
+
+.btn-premium:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 25px rgba(250, 204, 21, 0.4) !important;
+    filter: brightness(1.05);
+}
+
+.premium-counter-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.premium-counter-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+    border-color: var(--admin-primary);
+}
+
+.pcc-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.pcc-content {
+    flex-grow: 1;
+}
+
+.pcc-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.pcc-input {
+    width: 100% !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    font-weight: 800 !important;
+    font-size: 24px !important;
+    color: #1e293b !important;
+    height: auto !important;
+}
+
+.pcc-input:focus {
+    color: var(--admin-primary) !important;
+    outline: none !important;
+}
+
+/* Color Themes for PCC Icons */
+.icon-blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+.icon-green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+.icon-orange { background: rgba(249, 115, 22, 0.1); color: #f97316; }
+.icon-purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+.icon-teal { background: rgba(20, 184, 166, 0.1); color: #14b8a6; }
+
+/* 10. RESPONSIVE HOOKS */
+@media (max-width: 991px) {
+    .content-page, 
+    section.content { 
+        padding: 0 15px 15px 15px !important; 
+    }
+    .sub-header-bar {
+        padding: 0 !important;
+        margin-bottom: 15px !important;
+    }
+    .sub-header-container {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+    }
+    .sub-header-left {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+    .sub-header-left h4 {
+        border-right: none !important;
+        border-bottom: 1px solid #eee !important;
+        padding-bottom: 5px !important;
+        margin-bottom: 5px !important;
+        width: 100% !important;
+    }
+    .vms-breadcrumb {
+        padding-left: 0 !important;
+    }
+}
+
+/* Hide legacy mobile menu toggle from old theme */
+.mobile_menu { display: none !important; }
+

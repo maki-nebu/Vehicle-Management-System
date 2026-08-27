@@ -2,6 +2,7 @@
 
 return [
 
+    
     /*
     |--------------------------------------------------------------------------
     | Authentication Defaults
@@ -12,10 +13,12 @@ return [
     | as required, but they're a perfect start for most applications.
     |
     */
+    
 
     'defaults' => [
-        'guard' => 'web',
-        'passwords' => 'users',
+        // Use a guard that actually exists in the system
+        'guard' => 'driver', // default guard can be any role you consider primary
+        'passwords' => 'users', // keep password reset config (will be unused if no users table)
     ],
 
     /*
@@ -35,12 +38,54 @@ return [
     |
     */
 
-    'guards' => [
-        'web' => [
-            'driver' => 'session',
-            'provider' => 'users',
-        ],
+   'guards' => [
+    // The default 'web' guard is not usable because there is no `users` table.
+    // If you later add a generic users table you can uncomment this section.
+    // 'web' => [
+    //     'driver' => 'session',
+    //     'provider' => 'users',
+    // ],
+
+    'super_admin' => [
+        'driver' => 'session',
+        'provider' => 'super_admins',
     ],
+
+    'admin' => [
+        'driver' => 'session',
+        'provider' => 'admins',
+    ],
+
+    'director' => [
+        'driver' => 'session',
+        'provider' => 'directors',
+    ],
+
+    'employee' => [
+        'driver' => 'session',
+        'provider' => 'employees',
+    ],
+     'driver' => [
+        'driver' => 'session',
+        'provider' => 'drivers',
+    ],
+    
+       'department_head' => [
+        'driver' => 'session',
+        'provider' => 'department_heads',
+    ],
+
+
+
+    'vehicle_manager' => [
+        'driver' => 'session',
+        'provider' => 'vehicle_managers',
+    ],
+    'fuel_actor' => [
+        'driver' => 'session',
+        'provider' => 'fuel_actors',
+    ],
+],
 
     /*
     |--------------------------------------------------------------------------
@@ -59,11 +104,52 @@ return [
     |
     */
 
-    'providers' => [
-        'users' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\User::class,
-        ],
+   'providers' => [
+
+    'users' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\User::class,
+    ],
+
+    'super_admins' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\SuperAdmin::class,
+    ],
+
+    'admins' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\Admin::class,
+    ],
+
+    'directors' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\Director::class,
+    ],
+
+    'employees' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\Employee::class,
+    ],
+ 'drivers' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\Driver::class,
+    ],
+        'department_heads' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\DepartmentHead::class,
+    ],
+
+
+
+    'vehicle_managers' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\VehicleManager::class,
+    ],
+    'fuel_actors' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\FuelActor::class,
+    ],
+    
 
         // 'users' => [
         //     'driver' => 'database',
@@ -111,5 +197,7 @@ return [
     */
 
     'password_timeout' => 10800,
+    
 
 ];
+

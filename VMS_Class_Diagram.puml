@@ -1,0 +1,281 @@
+@startuml VMS_Class_Diagram
+
+!define CLASS_COLOR #E3F2FD
+!define SERVICE_COLOR #FFF9C4
+!define MODEL_COLOR #F3E5F5
+
+skinparam backgroundColor #FFFFFF
+skinparam classBackgroundColor CLASS_COLOR
+skinparam classBorderColor #1976D2
+skinparam classBorderThickness 2
+skinparam arrowColor #424242
+
+title VMS: Class Diagram
+
+' ============ AUTHENTICATION CLASSES ============
+abstract class Authenticatable {
+    #id : int
+    #name : string
+    #email : string
+    #password : string
+    #created_at : timestamp
+    #updated_at : timestamp
+    --
+    +authenticate() : bool
+    +logout() : void
+}
+
+class SuperAdmin {
+    --
+    +viewAllCompanies() : Collection
+    +configureAISettings() : void
+    +viewSystemReports() : Collection
+}
+
+class Admin {
+    +company_name : string
+    --
+    +manageEmployees() : void
+    +manageVehicles() : void
+    +configureSettings() : void
+}
+
+class Director {
+    +company_name : string
+    --
+    +approveRequest(id) : bool
+    +approveFuelCard(id) : bool
+    +viewReports() : Collection
+}
+
+class DepartmentHead {
+    +company_name : string
+    +department_id : int
+    --
+    +approveRequest(id) : bool
+    +viewDepartmentEmployees() : Collection
+    +submitComplaint() : void
+}
+
+class Employee {
+    +company_name : string
+    +department_id : int
+    --
+    +submitRequest() : VehicleRequest
+    +viewMyRequests() : Collection
+    +submitComplaint() : Complaint
+}
+
+class Driver {
+    +company_name : string
+    +license_number : string
+    +license_category : string
+    +license_stage : int
+    +available : bool
+    +assigned_car_id : int
+    --
+    +submitFuelRequest() : FuelRequest
+    +checkAvailability() : bool
+    +updateStatus(status) : void
+}
+
+class VehicleManager {
+    +company_name : string
+    --
+    +assignVehicle(requestId, vehicleId, driverId) : void
+    +startTrip(requestId) : void
+    +endTrip(requestId) : void
+    +viewActiveTrips() : Collection
+}
+
+class FuelActor {
+    +company_name : string
+    +employee_id : int
+    --
+    +approveFuelRequest(id) : bool
+    +manageFuelCard(id) : void
+    +viewFuelReports() : Collection
+}
+
+' ============ CORE BUSINESS CLASSES ============
+class Vehicle {
+    +id : int
+    +name : string
+    +plate_number : string
+    +fuel_capacity : decimal
+    +mileage : int
+    +health_score : int
+    +is_available : bool
+    +fuel_efficiency_baseline : decimal
+    +company_name : string
+    --
+    +checkAvailability() : bool
+    +updateHealthScore(score) : void
+    +calculateFuelEfficiency() : decimal
+    +assignDriver(driverId) : void
+}
+
+class VehicleRequest {
+    +id : int
+    +employee_id : int
+    +department_head_id : int
+    +director_id : int
+    +vehicle_id : int
+    +driver_id : int
+    +status : string
+    +trip_status : string
+    +start_at : datetime
+    +end_at : datetime
+    +start_location : string
+    +end_location : string
+    --
+    +submit() : bool
+    +approve(actorType) : bool
+    +reject(reason) : bool
+    +assignResources(vehicleId, driverId) : void
+    +startTrip() : void
+    +endTrip() : void
+}
+
+class FuelRequest {
+    +id : int
+    +driver_id : int
+    +car_id : int
+    +vehicle_request_id : int
+    +liters_requested : decimal
+    +liters_given : decimal
+    +current_fuel_level : decimal
+    +current_mileage : int
+    +consumption_rate : decimal
+    +is_anomaly : bool
+    +status : string
+    --
+    +submit() : bool
+    +calculateConsumptionRate() : decimal
+    +detectAnomaly() : bool
+    +approve() : bool
+    +reject(reason) : bool
+}
+
+class Complaint {
+    +id : int
+    +complainer_id : int
+    +complainer_type : string
+    +department_id : int
+    +subject : string
+    +message : text
+    +status : string
+    +priority : string
+    +ai_category : string
+    +ai_risk_score : int
+    +ai_sentiment : string
+    +company_name : string
+    --
+    +submit() : bool
+    +triageWithAI() : void
+    +assignCategory(category) : void
+    +updateStatus(status) : void
+}
+
+class Department {
+    +id : int
+    +name : string
+    +company_name : string
+    +head_id : int
+    --
+    +getEmployees() : Collection
+    +getHead() : DepartmentHead
+}
+
+class Notification {
+    +id : int
+    +user_id : int
+    +user_type : string
+    +type : string
+    +message : text
+    +link : string
+    +is_read : bool
+    --
+    +send() : bool
+    +markAsRead() : void
+}
+
+' ============ SERVICE CLASSES ============
+class SmartFleetEngine <<Service>> {
+    --
+    +analyzeFuelConsumption(fuelRequest) : array
+    +triageComplaint(complaint) : array
+    +calculateHealthScore(vehicle) : int
+    +predictMaintenance(vehicle) : array
+    +detectAnomalies(data) : bool
+}
+
+class MaintenancePredictorService <<Service>> {
+    --
+    +predictNextMaintenance(vehicle) : date
+    +analyzeVehicleHealth(vehicle) : array
+    +generateMaintenanceReport(vehicle) : Report
+}
+
+class NotificationHelper <<Helper>> {
+    --
+    +{static} sendNotification(user, message) : void
+    +{static} notifyApproval(request) : void
+    +{static} notifyRejection(request, reason) : void
+    +{static} notifyAnomaly(fuelRequest) : void
+}
+
+class EthiopianDateHelper <<Helper>> {
+    --
+    +{static} toEthiopian(gregorianDate) : string
+    +{static} toGregorian(ethiopianDate) : date
+    +{static} format(date, format) : string
+}
+
+' ============ RELATIONSHIPS ============
+
+' Inheritance
+Authenticatable <|-- SuperAdmin
+Authenticatable <|-- Admin
+Authenticatable <|-- Director
+Authenticatable <|-- DepartmentHead
+Authenticatable <|-- Employee
+Authenticatable <|-- Driver
+Authenticatable <|-- VehicleManager
+Authenticatable <|-- FuelActor
+
+' Associations
+Employee "1" --> "*" VehicleRequest : submits
+DepartmentHead "1" --> "*" VehicleRequest : approves
+Director "1" --> "*" VehicleRequest : approves
+VehicleManager "1" --> "*" VehicleRequest : assigns
+Driver "1" --> "*" VehicleRequest : executes
+
+Driver "1" --> "*" FuelRequest : submits
+FuelActor "1" --> "*" FuelRequest : approves
+Vehicle "1" --> "*" FuelRequest : tracked by
+
+Employee "1" --> "*" Complaint : submits
+Driver "1" --> "*" Complaint : submits
+DepartmentHead "1" --> "*" Complaint : submits
+
+Department "1" o-- "*" Employee : contains
+Department "1" -- "1" DepartmentHead : managed by
+
+VehicleRequest "*" --> "1" Vehicle : requests
+VehicleRequest "*" --> "1" Driver : assigns
+VehicleRequest "1" --> "*" FuelRequest : triggers
+
+Driver "1" --> "0..1" Vehicle : assigned to
+
+' Dependencies
+VehicleRequest ..> SmartFleetEngine : uses
+FuelRequest ..> SmartFleetEngine : uses
+Complaint ..> SmartFleetEngine : uses
+Vehicle ..> MaintenancePredictorService : uses
+
+VehicleRequest ..> NotificationHelper : uses
+FuelRequest ..> NotificationHelper : uses
+Complaint ..> NotificationHelper : uses
+
+@enduml

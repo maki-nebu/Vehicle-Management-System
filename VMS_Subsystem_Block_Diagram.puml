@@ -1,0 +1,188 @@
+@startuml VMS_Subsystem_Block_Diagram
+
+!define SUBSYSTEM_COLOR #E1F5FF
+!define COMPONENT_COLOR #FFF9C4
+!define SERVICE_COLOR #F3E5F5
+
+skinparam backgroundColor #FFFFFF
+skinparam componentBackgroundColor COMPONENT_COLOR
+skinparam componentBorderColor #F57F17
+skinparam componentBorderThickness 2
+skinparam arrowColor #01579B
+skinparam arrowThickness 2
+
+title VMS: Subsystem Decomposition (Component/Block Diagram)
+
+' ============ PRESENTATION LAYER ============
+component "User Interface" as UI {
+    component "Web Interface" as WEB
+    component "API Endpoints" as API
+    component "Public Pages" as PUBLIC
+}
+
+' ============ APPLICATION LAYER - SUBSYSTEMS ============
+component "Authentication Subsystem" as AUTH {
+    component "AuthController" as AC
+    component "Multi-Guard System" as MGS
+    component "Rate Limiter" as RL
+}
+
+component "Request Management Subsystem" as REQ {
+    component "VehicleRequestController" as VRC
+    component "Approval Engine" as AE
+    component "Trip Tracking" as TT
+}
+
+component "Fuel Management Subsystem" as FUEL {
+    component "FuelRequestController" as FRC
+    component "Consumption Analyzer" as CA
+    component "Anomaly Detection" as AD
+}
+
+component "Complaint Management Subsystem" as COMP {
+    component "ComplaintController" as CC
+    component "AI Triage Engine" as ATE
+    component "Resolution Tracker" as RT
+}
+
+component "Fleet Management Subsystem" as FLEET {
+    component "VehicleController" as VC
+    component "DriverController" as DC
+    component "Availability Manager" as AM
+    component "Health Scoring" as HS
+}
+
+component "Notification Subsystem" as NOTIF {
+    component "NotificationController" as NC
+    component "Notification Engine" as NE
+}
+
+component "Settings Subsystem" as SETTINGS {
+    component "SettingsController" as SC
+    component "Branding Engine" as BE
+    component "AI Config Engine" as ACE
+}
+
+' ============ BUSINESS LOGIC LAYER ============
+component "Smart Processing Service" as SMART {
+    component "SmartFleetEngine" as SFE
+    component "MaintenancePredictorService" as MPS
+    component "AI Processing Logic" as APL
+}
+
+component "Validation & Rules" as VAL {
+    component "Driver Compatibility" as DC_VAL
+    component "Request Validation" as RV
+    component "Fuel Validation" as FV
+}
+
+component "Event Handling" as EH {
+    component "Model Events" as ME
+    component "Event Listeners" as EL
+    component "Event Dispatcher" as ED
+}
+
+' ============ PERSISTENCE LAYER ============
+component "Authentication Models" as AUTH_M {
+    component "SuperAdmin Model" as SA_M
+    component "Admin Model" as AD_M
+    component "Director Model" as DIR_M
+    component "Employee Model" as EMP_M
+    component "Driver Model" as DR_M
+    component "Other Actor Models" as OTH_M
+}
+
+component "Organizational Models" as ORG_M {
+    component "Department Model" as DEPT_M
+}
+
+component "Fleet Models" as FLEET_M {
+    component "Vehicle Model" as VEH_M
+}
+
+component "Request Models" as REQ_M {
+    component "VehicleRequest Model" as VR_M
+    component "EmployeeRequest Model" as ER_M
+}
+
+component "Fuel Models" as FUEL_M {
+    component "FuelRequest Model" as FR_M
+    component "FuelCardPickup Model" as FCP_M
+}
+
+component "Complaint Models" as COMP_M {
+    component "Complaint Model" as COMP_M2
+    component "ComplaintReply Model" as CR_M
+}
+
+component "Notification Models" as NOTIF_M {
+    component "Notification Model" as NOT_M
+    component "Report Model" as REP_M
+}
+
+component "Settings Models" as SETTINGS_M {
+    component "Settings Model" as SET_M
+    component "SettingSup Model" as SETSUP_M
+}
+
+' ============ DATA LAYER ============
+component "Data Storage" as DATA {
+    component "MySQL Database" as DB
+    component "Cache Layer" as CACHE
+}
+
+' ============ LAYER CONNECTIONS ============
+UI --> AUTH : authenticates
+UI --> REQ : submits requests
+UI --> FUEL : requests fuel
+UI --> COMP : submits complaints
+UI --> FLEET : views fleet
+UI --> NOTIF : receives notifications
+UI --> SETTINGS : reads config
+
+' ============ APPLICATION TO BUSINESS LOGIC ============
+AUTH --> SMART : triggers
+REQ --> SMART : triggers
+FUEL --> SMART : triggers
+COMP --> SMART : triggers
+FLEET --> SMART : triggers
+
+AUTH --> VAL : validates
+REQ --> VAL : validates
+FUEL --> VAL : validates
+
+AUTH --> EH : triggers events
+REQ --> EH : triggers events
+FUEL --> EH : triggers events
+COMP --> EH : triggers events
+
+' ============ SUBSYSTEM INTERACTIONS ============
+REQ --> FLEET : assigns vehicle/driver
+REQ --> FUEL : creates fuel request
+FUEL --> COMP : triggers complaint if anomaly
+COMP --> NOTIF : notifies on resolution
+REQ --> NOTIF : notifies on approval
+FUEL --> NOTIF : notifies on approval
+
+' ============ APPLICATION TO PERSISTENCE ============
+AUTH --> AUTH_M : maps to
+REQ --> REQ_M : maps to
+FUEL --> FUEL_M : maps to
+COMP --> COMP_M : maps to
+FLEET --> FLEET_M : maps to
+NOTIF --> NOTIF_M : maps to
+SETTINGS --> SETTINGS_M : maps to
+
+' ============ PERSISTENCE TO DATA ============
+AUTH_M --> DB : persists
+ORG_M --> DB : persists
+FLEET_M --> DB : persists
+REQ_M --> DB : persists
+FUEL_M --> DB : persists
+COMP_M --> DB : persists
+NOTIF_M --> DB : persists
+SETTINGS_M --> DB : persists
+
+DB --> CACHE : caches
+
+@enduml

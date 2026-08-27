@@ -2,40 +2,34 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Department extends Model
 {
-    use HasFactory;
+    protected $fillable = ['name', 'description', 'company_name'];
 
-    protected $fillable = [
-        'department_name',
-        'slug',
-        'description',
-        'director_name',
-        'director_photo',
-        'department_photo',
-        'vice_director',
-        'icon',
-        'vice_director_photo',
-    ];
-    public function directorates()
+    /**
+     * Get the department head for this department.
+     */
+    public function departmentHead()
     {
-        return $this->hasMany(Directorate::class);
+        return $this->hasOne(DepartmentHead::class, 'department_id', 'id');
     }
 
 
-    public function getAcronymAttribute($name)
+    /**
+     * Get all employees in this department.
+     */
+    public function employees()
     {
-        $words = explode(' ', $name);
-        $acronym = '';
-
-        foreach ($words as $word) {
-            $acronym .= strtoupper(substr($word, 0, 1));
-        }
-
-        return $acronym;
+        return $this->hasMany(Employee::class);
     }
 
+    /**
+     * Check if department is assigned to a department head.
+     */
+    public function isAssigned()
+    {
+        return $this->departmentHead()->exists();
+    }
 }

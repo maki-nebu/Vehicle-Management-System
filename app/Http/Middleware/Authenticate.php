@@ -12,6 +12,25 @@ class Authenticate extends Middleware
      */
     protected function redirectTo(Request $request): ?string
     {
-        return $request->expectsJson() ? null : route('login');
+        if ($request->expectsJson()) {
+            return null;
+        }
+
+        // Detect company context from the URL
+        // Patterns: /{company_name}/dashboard, /{company_name}/requests, etc.
+        $segments = $request->segments();
+        
+        if (count($segments) >= 1) {
+            $firstSegment = $segments[0];
+            
+            // If the first segment is not a reserved platform keyword, it's likely a company name
+            $reserved = ['admin', 'super-admin', 'admin-site', 'login', 'logout', 'register', 'api', 'localization', 'locale'];
+            
+            if (!in_array($firstSegment, $reserved)) {
+                return route('company.login', ['company_name' => $firstSegment]);
+            }
+        }
+
+        return route('login');
     }
 }

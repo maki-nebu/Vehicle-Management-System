@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Visibility extends Model
 {
-    use HasFactory;
+    use SoftDeletes, HasFactory;
+
     protected $fillable = [
         'home_counters',
         'home_departments',
@@ -23,5 +25,4 @@ class Visibility extends Model
         'home_app',
         'home_address',
     ];
-
 }

@@ -1,0 +1,184 @@
+@startuml VMS_Deployment_Diagram
+
+!define NODE_COLOR #E3F2FD
+!define DEVICE_COLOR #FFF9C4
+
+skinparam backgroundColor #FFFFFF
+skinparam nodeBackgroundColor NODE_COLOR
+skinparam nodeBorderColor #1976D2
+skinparam nodeBorderThickness 2
+skinparam deviceBackgroundColor DEVICE_COLOR
+skinparam arrowColor #424242
+
+title VMS: Deployment Diagram
+
+' ============ CLIENT DEVICES ============
+node "Client Browser" as client {
+    component "Web Interface" as web_ui
+    component "JavaScript" as js
+}
+
+node "Mobile Device" as mobile {
+    component "Mobile Browser" as mobile_ui
+}
+
+' ============ LOAD BALANCER ============
+node "Load Balancer" as lb {
+    component "Nginx Load Balancer" as nginx_lb
+}
+
+' ============ WEB SERVERS ============
+node "Web Server 1" as web1 {
+    component "Nginx" as nginx1
+    component "PHP-FPM" as php1
+    component "VMS Application" as app1
+}
+
+node "Web Server 2" as web2 {
+    component "Nginx" as nginx2
+    component "PHP-FPM" as php2
+    component "VMS Application" as app2
+}
+
+' ============ APPLICATION SERVER ============
+node "Application Server" as app_server {
+    component "Laravel Application" as laravel_app
+    component "SmartFleetEngine" as sfe
+    component "Controllers" as controllers
+    component "Services" as services
+}
+
+' ============ DATABASE SERVER ============
+node "Database Server" as db_server {
+    database "MySQL 8.0" as mysql {
+        component "VMS Database" as vms_db
+    }
+}
+
+' ============ CACHE SERVER ============
+node "Cache Server" as cache_server {
+    component "Redis" as redis
+}
+
+' ============ QUEUE SERVER ============
+node "Queue Server" as queue_server {
+    component "Laravel Queue Worker" as queue_worker
+    component "Background Jobs" as bg_jobs
+}
+
+' ============ MAIL SERVER ============
+node "Mail Server" as mail_server {
+    component "SMTP Service" as smtp
+}
+
+' ============ FILE STORAGE ============
+node "File Storage" as storage {
+    component "Public Files" as public_files
+    component "Private Files" as private_files
+    component "Logs" as logs
+}
+
+' ============ CONNECTIONS ============
+
+' Client to Load Balancer
+client --> lb : HTTPS
+mobile --> lb : HTTPS
+
+' Load Balancer to Web Servers
+lb --> web1 : HTTP
+lb --> web2 : HTTP
+
+' Web Servers to Application Server
+web1 --> app_server : FastCGI
+web2 --> app_server : FastCGI
+
+' Application Server to Database
+app_server --> db_server : MySQL Protocol\n(Port 3306)
+
+' Application Server to Cache
+app_server --> cache_server : Redis Protocol\n(Port 6379)
+
+' Application Server to Queue
+app_server --> queue_server : Queue Jobs
+
+' Queue Server to Database
+queue_server --> db_server : MySQL Protocol
+
+' Queue Server to Mail
+queue_server --> mail_server : SMTP\n(Port 587)
+
+' Application Server to Storage
+app_server --> storage : File I/O
+
+' Web Servers to Storage
+web1 --> storage : Static Files
+web2 --> storage : Static Files
+
+' ============ NOTES ============
+note right of lb
+  SSL Termination
+  Load Distribution
+  Health Checks
+end note
+
+note right of web1
+  Specifications:
+  - 4 CPU cores
+  - 8GB RAM
+  - Ubuntu 22.04
+end note
+
+note right of app_server
+  Specifications:
+  - 8 CPU cores
+  - 16GB RAM
+  - PHP 8.1+
+end note
+
+note right of db_server
+  Specifications:
+  - 8 CPU cores
+  - 32GB RAM
+  - SSD Storage
+  - Master-Slave Replication
+end note
+
+note right of cache_server
+  Specifications:
+  - 4 CPU cores
+  - 8GB RAM
+  - In-Memory Storage
+end note
+
+note right of queue_server
+  Specifications:
+  - 4 CPU cores
+  - 8GB RAM
+  - Processes AI jobs
+end note
+
+' ============ NETWORK ZONES ============
+rectangle "Public Network" {
+    client
+    mobile
+}
+
+rectangle "DMZ" {
+    lb
+    web1
+    web2
+}
+
+rectangle "Private Network" {
+    app_server
+    db_server
+    cache_server
+    queue_server
+    storage
+}
+
+rectangle "External Services" {
+    mail_server
+}
+
+@enduml

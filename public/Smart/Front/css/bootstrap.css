@@ -18,7 +18,7 @@
 	--white: #fff;
 	--gray: #62718d;
 	--gDark: #132244;
-	--gray-dark: #0c645b;
+	--gray-dark: #1a538e;
 	--primary: #132244;
 	--secondary: #0067da;
 	--success: #77a464;
@@ -28,7 +28,7 @@
 	--light: #f8f5f4;
 	--lDark: #202b5d;
 	--gDark: #132244;
-	--dark: #0c645b;
+	--dark: #79a4d2;
 	--breakpoint-xs: 0;
 	--breakpoint-sm: 576px;
 	--breakpoint-md: 768px;
@@ -3118,7 +3118,7 @@ pre code {
 	font-size: 1.125rem;
 	font-weight: "Cabin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 	line-height: 1.5;
-	color: #0c645b;
+	color: #1a538e;
 	background-color: #fff;
 	background-clip: padding-box;
 	border: 1px solid #e5e5e5;
@@ -3139,12 +3139,12 @@ pre code {
 }
 .form-control:-moz-focusring {
 	color: transparent;
-	text-shadow: 0 0 0 #0c645b;
+	text-shadow: 0 0 0 #1a538e;
 }
 .form-control:focus {
-	color: #0c645b;
+	color: #1a538e;
 	background-color: #fff;
-	border-color: #0c645b;
+	border-color: #79ade3;
 	outline: 0;
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0), 0 0 0 0 rgba(0, 103, 218, 0);
 }
@@ -3175,7 +3175,7 @@ input[type="month"].form-control {
 }
 
 select.form-control:focus::-ms-value {
-	color: #0c645b;
+	color: #1a538e;
 	background-color: #fff;
 }
 
@@ -3694,7 +3694,7 @@ fieldset:disabled a.btn {
 
 .btn-secondary {
 	color: #fff;
-	background-color: #0067da;
+	background-color: #90b5df;
 	border-color: #0067da;
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0);
 }
@@ -3706,21 +3706,21 @@ fieldset:disabled a.btn {
 .btn-secondary:focus,
 .btn-secondary.focus {
 	color: #fff;
-	background-color: #0055b4;
+	background-color: #6b8eb5;
 	border-color: #004fa7;
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0), 0 0 0 0 rgba(38, 126, 224, .5);
 }
 .btn-secondary.disabled,
 .btn-secondary:disabled {
 	color: #fff;
-	background-color: #0067da;
+	background-color: #688bb3;
 	border-color: #0067da;
 }
 .btn-secondary:not(:disabled):not(.disabled):active,
 .btn-secondary:not(:disabled):not(.disabled).active,
 .show > .btn-secondary.dropdown-toggle {
 	color: #fff;
-	background-color: #004fa7;
+	background-color: #7d9dc2;
 	border-color: #00499a;
 }
 .btn-secondary:not(:disabled):not(.disabled):active:focus,
@@ -3990,8 +3990,8 @@ fieldset:disabled a.btn {
 
 .btn-dark {
 	color: #fff;
-	background-color: #0c645b;
-	border-color: #0c645b;
+	background-color: #7aa6d4;
+	border-color: #1a538e;
 	box-shadow: 0 0 10px rgba(0, 0, 0, 0);
 }
 .btn-dark:hover {
@@ -4009,8 +4009,8 @@ fieldset:disabled a.btn {
 .btn-dark.disabled,
 .btn-dark:disabled {
 	color: #fff;
-	background-color: #0c645b;
-	border-color: #0c645b;
+	background-color: #85a9cf;
+	border-color: #1a538e;
 }
 .btn-dark:not(:disabled):not(.disabled):active,
 .btn-dark:not(:disabled):not(.disabled).active,
@@ -4046,7 +4046,7 @@ fieldset:disabled a.btn {
 .btn-outline-primary:not(:disabled):not(.disabled):active,
 .btn-outline-primary:not(:disabled):not(.disabled).active,
 .show > .btn-outline-primary.dropdown-toggle {
-	color: #fff;
+	color: #2b0f9d;
 	background-color: #132244;
 	border-color: #132244;
 }
@@ -4078,7 +4078,7 @@ fieldset:disabled a.btn {
 .btn-outline-secondary:not(:disabled):not(.disabled).active,
 .show > .btn-outline-secondary.dropdown-toggle {
 	color: #fff;
-	background-color: #0067da;
+	background-color: #81a7d3;
 	border-color: #0067da;
 }
 .btn-outline-secondary:not(:disabled):not(.disabled):active:focus,
@@ -4088,29 +4088,29 @@ fieldset:disabled a.btn {
 }
 
 .btn-outline-success {
-	color: #77a464;
-	border-color: #77a464;
+	color: #004b84;
+	border-color: #004b84;
 }
 .btn-outline-success:hover {
 	color: #fff;
-	background-color: #77a464;
-	border-color: #77a464;
+	background-color: #2f28ac;
+	border-color: #130d47;
 }
 .btn-outline-success:focus,
 .btn-outline-success.focus {
-	box-shadow: 0 0 0 0 rgba(119, 164, 100, .5);
+	box-shadow: 0 0 0 0 rgba(109, 86, 198, 0.5);
 }
 .btn-outline-success.disabled,
 .btn-outline-success:disabled {
 	color: #77a464;
-	background-color: transparent;
+	background-color: white;
 }
 .btn-outline-success:not(:disabled):not(.disabled):active,
 .btn-outline-success:not(:disabled):not(.disabled).active,
 .show > .btn-outline-success.dropdown-toggle {
 	color: #fff;
-	background-color: #77a464;
-	border-color: #77a464;
+	background-color: #2a53aa;
+	border-color: #0f27ad;
 }
 .btn-outline-success:not(:disabled):not(.disabled):active:focus,
 .btn-outline-success:not(:disabled):not(.disabled).active:focus,
@@ -4305,13 +4305,13 @@ fieldset:disabled a.btn {
 }
 
 .btn-outline-dark {
-	color: #0c645b;
-	border-color: #0c645b;
+	color: #1a538e;
+	border-color: #1a538e;
 }
 .btn-outline-dark:hover {
 	color: #fff;
-	background-color: #0c645b;
-	border-color: #0c645b;
+	background-color: #1a538e;
+	border-color: #1a538e;
 }
 .btn-outline-dark:focus,
 .btn-outline-dark.focus {
@@ -4319,15 +4319,15 @@ fieldset:disabled a.btn {
 }
 .btn-outline-dark.disabled,
 .btn-outline-dark:disabled {
-	color: #0c645b;
+	color: #1a538e;
 	background-color: transparent;
 }
 .btn-outline-dark:not(:disabled):not(.disabled):active,
 .btn-outline-dark:not(:disabled):not(.disabled).active,
 .show > .btn-outline-dark.dropdown-toggle {
 	color: #fff;
-	background-color: #0c645b;
-	border-color: #0c645b;
+	background-color: #1a538e;
+	border-color: #1a538e;
 }
 .btn-outline-dark:not(:disabled):not(.disabled):active:focus,
 .btn-outline-dark:not(:disabled):not(.disabled).active:focus,
@@ -5123,7 +5123,7 @@ input[type="button"].btn-block {
 	font-size: 1.125rem;
 	font-weight: "Cabin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 	line-height: 1.5;
-	color: #0c645b;
+	color: #1a538e;
 	vertical-align: middle;
 	background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right .75rem center/8px 10px;
 	border: 1px solid #e5e5e5;
@@ -5133,12 +5133,12 @@ input[type="button"].btn-block {
 	appearance: none;
 }
 .custom-select:focus {
-	border-color: #0c645b;
+	border-color: #1a538e;
 	outline: 0;
 	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0), 0 0 0 0 rgba(0, 103, 218, 0);
 }
 .custom-select:focus::-ms-value {
-	color: #0c645b;
+	color: #1a538e;
 	background-color: #fff;
 }
 .custom-select[multiple],
@@ -5156,7 +5156,7 @@ input[type="button"].btn-block {
 }
 .custom-select:-moz-focusring {
 	color: transparent;
-	text-shadow: 0 0 0 #0c645b;
+	text-shadow: 0 0 0 #1a538e;
 }
 
 .custom-select-sm {
@@ -6698,7 +6698,7 @@ a.badge-gDark.focus {
 
 .badge-dark {
 	color: #fff;
-	background-color: #0c645b;
+	background-color: #1a538e;
 }
 a.badge-dark:hover,
 a.badge-dark:focus {
@@ -8413,7 +8413,7 @@ button.bg-gDark:focus {
 }
 
 .bg-dark {
-	background-color: #0c645b !important;
+	background-color: #1a538e !important;
 }
 
 a.bg-dark:hover,
@@ -8508,7 +8508,7 @@ button.bg-dark:focus {
 }
 
 .border-dark {
-	border-color: #0c645b !important;
+	border-color: #1a538e !important;
 }
 
 .border-white {
@@ -39541,7 +39541,7 @@ a.text-gDark:focus {
 }
 
 .text-dark {
-	color: #0c645b !important;
+	color: #1a538e !important;
 }
 
 a.text-dark:hover,

@@ -1,0 +1,471 @@
+@startuml VMS_Persistence_Modeling
+
+!define TABLE_BG #E8F4F8
+!define MODEL_BG #FFF9C4
+!define MECHANISM_BG #F3E5F5
+!define STORAGE_BG #FFE8E8
+
+skinparam backgroundColor #FFFFFF
+skinparam classBorderColor #01579B
+skinparam classBackgroundColor TABLE_BG
+skinparam arrowColor #666666
+skinparam noteBorderColor #999999
+skinparam noteBackgroundColor #FFFFCC
+
+title **VMS: Persistence Modeling**\n**Data Storage & Persistence Mechanisms**
+
+' ============================================
+' PERSISTENCE LAYER - ELOQUENT ORM MODELS
+' ============================================
+
+package "Persistence Layer - Eloquent ORM Models" <<Rectangle>> {
+
+    ' Authentication Models
+    class SuperAdmin <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Attributes**
+        + name : VARCHAR(255)
+        + email : VARCHAR(255) <<UNIQUE>>
+        + password : VARCHAR(255) <<HASHED>>
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: super_admins
+        - Guard: super_admin
+        - Scope: Global
+    }
+
+    class Admin <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Attributes**
+        + name : VARCHAR(255)
+        + email : VARCHAR(255) <<UNIQUE>>
+        + password : VARCHAR(255) <<HASHED>>
+        + company_name : VARCHAR(255) <<FK>>
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: admins
+        - Guard: admin
+        - Scope: Company
+        - Multi-tenant: company_name
+    }
+
+    class Employee <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Attributes**
+        + name : VARCHAR(255)
+        + email : VARCHAR(255) <<UNIQUE>>
+        + password : VARCHAR(255) <<HASHED>>
+        + department_id : INT <<FK>>
+        + company_name : VARCHAR(255) <<FK>>
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: employees
+        - Guard: employee
+        - Scope: Department
+        - Multi-tenant: company_name
+    }
+
+    class Driver <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Attributes**
+        + name : VARCHAR(255)
+        + email : VARCHAR(255) <<UNIQUE>>
+        + password : VARCHAR(255) <<HASHED>>
+        + license_number : VARCHAR(100)
+        + license_category : ENUM('cargo','public')
+        + license_stage : INT
+        + available : BOOLEAN <<DEFAULT: true>>
+        + assigned_car_id : INT <<FK, NULLABLE>>
+        + company_name : VARCHAR(255) <<FK>>
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: drivers
+        - Guard: driver
+        - Scope: Company
+        - Multi-tenant: company_name
+        - Real-time sync: available flag
+    }
+
+    class Vehicle <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Attributes**
+        + name : VARCHAR(255)
+        + plate_number : VARCHAR(50) <<UNIQUE>>
+        + fuel_capacity : DECIMAL(8,2)
+        + mileage : INT
+        + health_score : INT <<DEFAULT: 100>>
+        + fuel_efficiency_baseline : DECIMAL(5,2)
+        + ai_status : ENUM('optimal','warning','critical')
+        + is_available : BOOLEAN <<DEFAULT: true>>
+        + company_name : VARCHAR(255) <<FK>>
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: vehicles
+        - Scope: Company
+        - Multi-tenant: company_name
+        - AI-updated: health_score, ai_status
+        - Real-time sync: is_available flag
+    }
+
+    class VehicleRequest <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Foreign Keys**
+        + employee_id : INT <<FK>>
+        + department_head_id : INT <<FK, NULLABLE>>
+        + director_id : INT <<FK, NULLABLE>>
+        + vehicle_id : INT <<FK, NULLABLE>>
+        + driver_id : INT <<FK, NULLABLE>>
+        --
+        **Attributes**
+        + status : ENUM('pending','approved','rejected','completed')
+        + trip_status : ENUM('scheduled','started','finished')
+        + start_at : DATETIME
+        + end_at : DATETIME
+        + start_location : VARCHAR(255)
+        + end_location : VARCHAR(255)
+        + trip_start_time : DATETIME <<NULLABLE>>
+        + trip_end_time : DATETIME <<NULLABLE>>
+        + initial_fuel : DECIMAL(5,2) <<NULLABLE>>
+        + fuel_waste : DECIMAL(5,2) <<NULLABLE>>
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: vehicle_requests
+        - Scope: Company (via employee)
+        - State Machine: status transitions
+        - Workflow: Multi-level approval
+        - Triggers: Notification events
+    }
+
+    class FuelRequest <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Foreign Keys**
+        + driver_id : INT <<FK>>
+        + car_id : INT <<FK>>
+        + vehicle_request_id : INT <<FK, NULLABLE>>
+        --
+        **Attributes**
+        + liters_requested : DECIMAL(5,2)
+        + liters_given : DECIMAL(5,2) <<NULLABLE>>
+        + current_fuel_level : DECIMAL(5,2)
+        + current_mileage : INT
+        + consumption_rate : DECIMAL(5,2) <<NULLABLE>>
+        + is_anomaly : BOOLEAN <<DEFAULT: false>>
+        + anomaly_details : TEXT <<NULLABLE>>
+        + price_per_liter : DECIMAL(6,2)
+        + total_price : DECIMAL(8,2)
+        + status : ENUM('pending','approved','rejected')
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: fuel_requests
+        - Scope: Company (via driver)
+        - AI-analyzed: consumption_rate, is_anomaly
+        - Event-driven: SmartFleetEngine trigger
+        - Audit trail: receipt_path
+    }
+
+    class Complaint <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Polymorphic Keys**
+        + complainer_id : INT <<FK>>
+        + complainer_type : VARCHAR(255)
+        --
+        **Foreign Keys**
+        + department_id : INT <<FK, NULLABLE>>
+        --
+        **Attributes**
+        + subject : VARCHAR(255)
+        + message : TEXT
+        + status : ENUM('pending','resolved')
+        + priority : ENUM('low','medium','high')
+        + ai_category : VARCHAR(100) <<NULLABLE>>
+        + ai_risk_score : INT <<NULLABLE>>
+        + ai_sentiment : VARCHAR(50) <<NULLABLE>>
+        + ai_suggested_action : TEXT <<NULLABLE>>
+        + ai_triaged : BOOLEAN <<DEFAULT: false>>
+        + company_name : VARCHAR(255) <<FK>>
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: complaints
+        - Scope: Company
+        - Multi-tenant: company_name
+        - Polymorphic: complainer (Driver/Employee/DeptHead)
+        - AI-triaged: On creation event
+        - Event-driven: SmartFleetEngine.triageComplaint()
+    }
+
+    class Notification <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Polymorphic Keys**
+        + user_id : INT <<FK>>
+        + user_type : VARCHAR(255)
+        --
+        **Attributes**
+        + type : VARCHAR(100)
+        + message : TEXT
+        + link : VARCHAR(255) <<NULLABLE>>
+        + is_read : BOOLEAN <<DEFAULT: false>>
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: notifications
+        - Polymorphic: user (any actor type)
+        - Real-time: is_read flag
+        - Soft delete: deleted_at
+    }
+
+    class Settings <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Attributes**
+        + company_name : VARCHAR(255) <<UNIQUE>>
+        + logo_path : VARCHAR(255) <<NULLABLE>>
+        + colors : JSON
+        + social_links : JSON
+        + carousel_images : JSON
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: settings
+        - Scope: Company
+        - JSON storage: Complex configurations
+        - Cached: For performance
+    }
+
+    class SettingSup <<Persistent>> {
+        **Primary Key**
+        + id : INT <<PK>>
+        --
+        **Attributes**
+        + ai_enabled : BOOLEAN <<DEFAULT: true>>
+        + ai_fuel_anomaly_threshold : INT <<DEFAULT: 30>>
+        + ai_health_critical_threshold : INT <<DEFAULT: 40>>
+        + ai_health_warning_threshold : INT <<DEFAULT: 75>>
+        --
+        **Timestamps**
+        + created_at : TIMESTAMP
+        + updated_at : TIMESTAMP
+        --
+        **Persistence Mechanism**
+        - Table: setting_sups
+        - Scope: Global
+        - Singleton: Only one record
+        - Cached: For AI processing
+    }
+}
+
+' ============================================
+' RELATIONSHIPS - PERSISTENCE MAPPINGS
+' ============================================
+
+Driver "1" -- "0..1" Vehicle : assigned_car_id >
+Employee "1" -- "*" VehicleRequest : submits >
+Driver "1" -- "*" FuelRequest : submits >
+Vehicle "1" -- "*" FuelRequest : tracked by >
+VehicleRequest "1" -- "*" FuelRequest : triggers >
+Complaint "*" -- "1" Employee : complainer (polymorphic) >
+Notification "*" -- "1" Employee : notifies (polymorphic) >
+Settings "1" -- "1" Admin : configured by >
+SettingSup "1" -- "1" SuperAdmin : configured by >
+
+' ============================================
+' PERSISTENCE MECHANISMS
+' ============================================
+
+package "Persistence Mechanisms" <<Rectangle>> {
+    
+    component "Eloquent ORM" as ORM #MODEL_BG {
+        [Model-to-Table Mapping]
+        [Automatic Timestamps]
+        [Relationship Loading]
+        [Query Builder]
+    }
+    
+    component "Multi-Tenancy" as MT #MECHANISM_BG {
+        [Company Isolation]
+        [Scoped Queries]
+        [company_name Filter]
+    }
+    
+    component "State Machines" as SM #MECHANISM_BG {
+        [Status Transitions]
+        [Workflow States]
+        [Validation Rules]
+    }
+    
+    component "Event-Driven" as ED #MECHANISM_BG {
+        [Model Events]
+        [created/updated/deleted]
+        [AI Trigger on Create]
+    }
+    
+    component "Caching Layer" as CACHE #STORAGE_BG {
+        [Settings Cache]
+        [Query Cache]
+        [Session Cache]
+    }
+    
+    component "JSON Storage" as JSON #STORAGE_BG {
+        [Complex Configurations]
+        [Flexible Schema]
+        [colors, filters, stats]
+    }
+    
+    component "Polymorphic Relations" as POLY #MECHANISM_BG {
+        [Flexible Associations]
+        [complainer_type]
+        [user_type]
+    }
+    
+    component "Soft Deletes" as SD #MECHANISM_BG {
+        [Logical Deletion]
+        [deleted_at Timestamp]
+        [Audit Trail]
+    }
+}
+
+' ============================================
+' DATA STORAGE LAYER
+' ============================================
+
+database "MySQL Database" as DB #STORAGE_BG {
+    **30+ Tables**
+    --
+    Authentication Tables (8)
+    Organizational Tables (2)
+    Fleet Tables (2)
+    Request Tables (2)
+    Fuel Tables (2)
+    Complaint Tables (2)
+    Notification Tables (2)
+    Settings Tables (2)
+    --
+    **Indexes**
+    - Primary Keys
+    - Foreign Keys
+    - Unique Constraints
+    - company_name (multi-tenant)
+    --
+    **Constraints**
+    - NOT NULL
+    - UNIQUE
+    - FOREIGN KEY CASCADE
+    - CHECK constraints
+}
+
+' ============================================
+' CONNECTIONS
+' ============================================
+
+SuperAdmin ..> ORM : uses
+Admin ..> ORM : uses
+Employee ..> ORM : uses
+Driver ..> ORM : uses
+Vehicle ..> ORM : uses
+VehicleRequest ..> ORM : uses
+FuelRequest ..> ORM : uses
+Complaint ..> ORM : uses
+Notification ..> ORM : uses
+Settings ..> ORM : uses
+SettingSup ..> ORM : uses
+
+Admin ..> MT : scoped by
+Employee ..> MT : scoped by
+Driver ..> MT : scoped by
+Vehicle ..> MT : scoped by
+
+VehicleRequest ..> SM : uses
+FuelRequest ..> SM : uses
+Complaint ..> SM : uses
+
+FuelRequest ..> ED : triggers
+Complaint ..> ED : triggers
+
+Settings ..> CACHE : cached
+SettingSup ..> CACHE : cached
+
+Settings ..> JSON : stores
+VehicleRequest ..> JSON : stores (filters)
+
+Complaint ..> POLY : uses
+Notification ..> POLY : uses
+
+Notification ..> SD : uses
+
+ORM --> DB : persists to
+MT --> DB : queries
+SM --> DB : updates
+ED --> DB : triggers
+CACHE --> DB : caches from
+JSON --> DB : stores in
+POLY --> DB : queries
+SD --> DB : soft deletes
+
+note bottom of DB
+    **Persistence Strategy**
+    - Relational Database (MySQL)
+    - ORM Pattern (Eloquent)
+    - Multi-tenant Isolation
+    - Event-driven Updates
+    - Cached Configurations
+    - JSON for Flexibility
+    - Audit Trail Support
+end note
+
+@enduml

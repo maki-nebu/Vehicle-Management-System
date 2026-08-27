@@ -1,0 +1,126 @@
+@startuml VMS_Exact_Workflow
+
+skinparam backgroundColor #FFFFFF
+skinparam sequenceBoxBorderColor #000000
+skinparam participantBorderColor #666666
+skinparam participantBackgroundColor #F0F0F0
+skinparam arrowColor #333333
+skinparam noteBackgroundColor #FFFFCC
+skinparam noteBorderColor #999999
+
+title **VMS (Vehicle Management System)**\n**Workflow & AI Processing Model**
+
+box "Vehicle Request Workflow (Primary)" #FFFFFF
+    participant "Employee\n(E)" as E
+    participant "Department Head\n(DH)" as DH
+    participant "Director\n(D)" as D
+    participant "Vehicle Manager\n(VM)" as VM
+    participant "Driver\n(Dr)" as Dr
+    participant "Fuel Actor\n(FA)" as FA
+    participant "SmartFleet Engine\n(AI)" as AI
+    participant "Notification System\n(N)" as N
+end box
+
+E -> DH : **1. Submission**
+note over DH
+    **Note over DH:**
+    Status: pending -> approved
+end note
+
+DH -> D : **2. Resource assignment**
+
+alt **Anomaly Detected**
+    D -> VM : **3. Resource assignment**
+else **Normal**
+    D -> VM : **4. Normal**
+end
+
+VM -> Dr : **4. Vehicle assignment**
+note over VM
+    **15. Trip start**
+    Mark resources as unavailable
+end note
+
+Dr -> FA : **16. Signed completion**
+
+FA -> AI : **14. SmartFleet Engine**
+
+AI -> N : **17. Trigger End**
+
+N -> E : **18. Event completion**
+
+newpage Core AI Workflow Integration
+
+box "Fuel Anomaly Detection Logic" #F0F8FF
+    participant "Current Fuel\nRequest" as CFR
+    participant "Previous\nRequest Data" as PRD
+    participant "SmartFleet\nEngine" as SFE
+    participant "KM/L\nCalculation" as KML
+    participant "KM/L <\nThreshold\n(Anomaly?)" as THR
+end box
+
+CFR -> SFE
+PRD -> SFE
+SFE -> KML : Calculate
+KML -> THR : Compare
+
+alt **true**
+    THR -> THR : **Flag Anomaly**\nis_anomaly = true\nRisk: Fuel leak/theft
+else **false**
+    THR -> THR : **Normal Consumption**\nis_anomaly = false\nUpdate baseline
+end
+
+|||
+
+box "Complaint AI Triage" #FFF8F0
+    participant "Engine making noise,\nBelt brake" as INPUT
+    participant "Triage\nEngine" as TE
+end box
+
+INPUT -> TE : Analyze
+
+note over TE
+    **Category Detection** (keyword: brake -> Safety)
+    **Risk Scoring** (keyword: brake -> 9/10, high)
+    **Sentiment Analysis** (Negative: concerned)
+    **Suggested Action** (Immediate inspection)
+end note
+
+TE -> TE : **Output:**\nai_category = 'Safety'\nai_risk_score = 9\nai_sentiment = 'Negative'\nai_suggested_action = 'Urgent inspection'
+
+newpage Unified Multi-Tenant Persistence
+
+box "Authentication Models" #E8F4F8
+    database "super_admins\nadmins\ndirectors\nvehicle_managers\nfuel_actors\ndepartment_heads\nemployees\ndrivers" as AUTH
+end box
+
+box "Company Models" #E8F4F8
+    database "admins\ncompany_name" as ADMIN
+    database "directors\ncompany_name" as DIR
+    database "department_heads\ncompany_name" as DH_M
+    database "drivers\ncompany_name" as DR_M
+end box
+
+box "Fleet Models" #E8F4F8
+    database "vehicles\nhealth_score" as VEH
+    database "vehicles\ncompany_name" as VEH2
+end box
+
+box "Request Models" #E8F4F8
+    database "fuel_requests\nPK vehicle_requests\nPK employee_requests\nPK health_key" as FUEL
+end box
+
+box "Complaint Models" #E8F4F8
+    database "complaints\nai_category\nai AI triage scores\nai AI triage scores" as COMP
+end box
+
+box "Settings Models" #E8F4F8
+    database "settings_sups\nAI thresholds" as SET
+end box
+
+note bottom
+    **Laravel 10 Models**
+    Based on VMS Documentation & Architecture - V 1.0
+end note
+
+@enduml
