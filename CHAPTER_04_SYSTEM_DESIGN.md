@@ -139,63 +139,8 @@ The VMS persistence model illustrates how application objects map to database ta
 
 **Reference**: The platform persistence model is documented in `VMS_Persistence_Modeling.puml`
 
-### 4.6.3. Mapping with Normalization
 
-Database normalization is a systematic approach to organizing data in a database to reduce redundancy and improve data integrity. The normalization process involves decomposing tables to eliminate data anomalies and ensure that data dependencies make sense.
 
-**1. First Normal Form (1NF):**
-
-Objective: Ensure that each column in a table contains atomic (indivisible) values, and each row is unique, which means there are no repeating groups or arrays in columns.
-
-For example:
-- **Drivers Table**: All attributes are atomic. Sample data:
-
-| id | name | email | license_number | license_category | available | company_name | phone | created_at | updated_at |
-|----|------|-------|----------------|------------------|-----------|--------------|-------|------------|------------|
-| 1 | John Doe | john@vms.com | ET-12345 | Cargo | 1 | CompanyA | +251911234567 | 2024-01-01 10:00 | 2024-01-02 12:00 |
-
-- **Vehicle Requests Table**: Separate from Vehicles, avoiding repeating data for multiple requests in a single row. Sample data:
-
-| id | employee_id | vehicle_id | driver_id | start_location | end_location | status | start_at | end_at | created_at |
-|----|-------------|------------|-----------|----------------|--------------|--------|----------|--------|------------|
-| 1 | 5 | 3 | 1 | Addis Ababa | Bahir Dar | approved | 2024-01-05 08:00 | 2024-01-05 18:00 | 2024-01-01 10:00 |
-
-**2. Second Normal Form (2NF):**
-
-Objective: Remove partial dependencies. Each non-key attribute must depend on the whole primary key.
-
-- For example, in the **Fuel Requests** table, the attributes liters_requested, current_mileage, and consumption_rate depend on the primary key fuel_request_id, ensuring no partial dependencies.
-- Normalize **Vehicles** table with sample data:
-
-| id | name | plate_number | fuel_capacity | mileage | health_score | is_available | company_name |
-|----|------|--------------|---------------|---------|--------------|--------------|--------------|
-| 1 | Toyota Hilux | AA-12345 | 80.00 | 45000 | 85 | 1 | CompanyA |
-
-**3. Third Normal Form (3NF):**
-
-Objective: Remove transitive dependencies. Non-primary key attributes must not depend on other non-primary key attributes.
-
-- For instance, in the **Employees** table, all attributes (e.g., name, email, department_id) depend directly on the primary key employee_id.
-- In **Vehicle Requests**, attributes like status, trip_status, and created_at depend only on the primary key id and not on other non-key columns.
-- Sample Data for **Departments**:
-
-| id | name | company_name | head_id | created_at |
-|----|------|--------------|---------|------------|
-| 1 | IT Department | CompanyA | 2 | 2024-01-01 10:00 |
-
-- Sample Data for **Complaints**:
-
-| id | complainer_id | complainer_type | subject | message | status | ai_category | ai_risk_score | company_name |
-|----|---------------|-----------------|---------|---------|--------|-------------|---------------|--------------|
-| 1 | 5 | App\Models\Driver | Engine Issue | Strange noise from engine | pending | Mechanical | 8 | CompanyA |
-
-- Sample Data for **Complaint Replies**:
-
-| id | complaint_id | responder_id | message | created_at |
-|----|--------------|--------------|---------|------------|
-| 1 | 1 | 3 | We will inspect the vehicle tomorrow | 2024-01-02 09:00 |
-
----
 
 ## 4.7. Subsystem Decomposition
 
