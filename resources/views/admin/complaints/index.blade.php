@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', __('message.complaints'))
+@section('title', ('message.complaints'))
 
 @section('css')
 <style>
@@ -89,7 +89,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-md-2 mb-2">
+<div class="col-md-2 mb-2">
                                     <label class="font-weight-bold small text-muted">STATUS</label>
                                     <select name="status" class="form-control form-control-sm">
                                         <option value="">All Statuses</option>
@@ -135,19 +135,18 @@
                             @endif
                         </form>
                     </div>
-
-                    <div class="body">
+<div class="body">
                         <div class="table-responsive">
                             <table class="table table-hover table-custom mb-0 js-exportable">
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>{{ __('message.complainer') ?? 'Complainer' }}</th>
-                                        <th>{{ __('message.subject_message') ?? 'Subject & Message' }}</th>
-                                        <th>{{ __('message.priority') }}</th>
-                                        <th>{{ __('message.status') }}</th>
-                                        <th>{{ __('message.admin_reply') }}</th>
-                                        <th>{{ __('message.actions') }}</th>
+                                        <th>{{ ('message.complainer') ?? 'Complainer' }}</th>
+                                        <th>{{ ('message.subject_message') ?? 'Subject & Message' }}</th>
+                                        <th>{{ ('message.priority') }}</th>
+                                        <th>{{ ('message.status') }}</th>
+                                        <th>{{ ('message.admin_reply') }}</th>
+                                        <th>{{ ('message.actions') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -171,18 +170,18 @@
                                         </td>
                                         <td>
                                             @if($complaint->priority == 'high')
-                                                <span class="badge-premium badge-priority-high"><i class="zmdi zmdi-alert-circle"></i> {{ __('message.high') }}</span>
+                                                <span class="badge-premium badge-priority-high"><i class="zmdi zmdi-alert-circle"></i> {{ ('message.high') }}</span>
                                             @elseif($complaint->priority == 'medium')
-                                                <span class="badge-premium badge-priority-medium"><i class="zmdi zmdi-alert-polygon"></i> {{ __('message.medium') }}</span>
+                                                <span class="badge-premium badge-priority-medium"><i class="zmdi zmdi-alert-polygon"></i> {{ ('message.medium') }}</span>
                                             @else
-                                                <span class="badge-premium badge-priority-low"><i class="zmdi zmdi-info"></i> {{ __('message.low') }}</span>
+                                                <span class="badge-premium badge-priority-low"><i class="zmdi zmdi-info"></i> {{ ('message.low') }}</span>
                                             @endif
                                         </td>
                                         <td>
                                             @if($complaint->status == 'pending')
-                                                <span class="badge-premium badge-status-pending"><i class="zmdi zmdi-time"></i> {{ __('message.pending') }}</span>
+                                                <span class="badge-premium badge-status-pending"><i class="zmdi zmdi-time"></i> {{ ('message.pending') }}</span>
                                             @elseif($complaint->status == 'in_progress')
-                                                <span class="badge-premium badge-status-in-progress"><i class="zmdi zmdi-spinner"></i> {{ __('message.in_progress') }}</span>
+<span class="badge-premium badge-status-in-progress"><i class="zmdi zmdi-spinner"></i> {{ ('message.in_progress') }}</span>
                                             @elseif($complaint->status == 'resolved')
                                                 <span class="badge-premium badge-status-resolved"><i class="zmdi zmdi-check-circle"></i> {{ __('message.resolved') }}</span>
                                             @elseif($complaint->status == 'rejected')
@@ -218,8 +217,7 @@
                                                         <a class="dropdown-item small" href="{{ route('admin.complaints.status', ['id' => $complaint->id, 'status' => 'rejected']) }}">Rejected</a>
                                                     </div>
                                                 </div>
-
-                                                <form action="{{ route('admin.complaints.destroy', $complaint->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this complaint?');" class="d-inline">
+<form action="{{ route('admin.complaints.destroy', $complaint->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this complaint?');" class="d-inline">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn-action btn-action-delete" title="Delete">
