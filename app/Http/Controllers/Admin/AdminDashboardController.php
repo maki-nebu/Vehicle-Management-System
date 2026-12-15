@@ -1,7 +1,13 @@
 <?php
 namespace App\Http\Controllers\Admin;
 
+use App\Helpers\NotificationHelper;
 use App\Http\Controllers\Controller;
+use App\Models\BureauInactivityAlert;
+use App\Models\Log;
+use App\Models\SuperAdmin;
+use App\Services\BureauInactivityService;
+use Illuminate\Http\Request;
 
 class AdminDashboardController extends Controller
 {
@@ -14,6 +20,21 @@ class AdminDashboardController extends Controller
     {
         $user = auth()->user();
         $company_name = $user->company_name ?? null;
+
+        BureauInactivityService::syncAndCheck();
+        $inactivityAlert = null;
+        if ($company_name) {
+            $inactivityAlert = BureauInactivityAlert::where('company_name', $company_name)
+                ->where(function ($q) {
+                    $q->where('status', 'pending')
+                      ->orWhere(function ($q2) {
+                          $q2->where('status', 'responded')
+                             ->where('responded_at', '>=', now()->subDays(7));
+                      });
+                })
+                ->orderBy('id', 'desc')
+                ->first();
+        }
 
         // General Administration Metrics
         $query_directors = \App\Models\Director::query();
@@ -72,7 +93,69 @@ class AdminDashboardController extends Controller
             ? round(($counts['resolvedComplaints'] / $counts['allComplaints']) * 100, 2) 
             : 0;
 
-        return view('admin.dashboard', compact('counts', 'months', 'staffGrowth', 'complaintVolume', 'resolutionRate'));
+        return view('admin.dashboard', compact('counts', 'months', 'staffGrowth', 'complaintVolume', 'resolutionRate', 'inactivityAlert'));
+    }
+
+    public function respondInactivity(Request $request)
+    {
+        $request->validate([
+            'response_reason' => 'required|string|min:5|max:2000',
+        ]);
+
+        $user = auth()->user();
+        $companyName = $user->company_name ?? null;
+        if (!$companyName) {
+            return redirect()->back()->with('error', 'Bureau information not found.');
+        }
+
+        $alert = BureauInactivityAlert::where('company_name', $companyName)
+            ->where('status', 'pending')
+            ->orderBy('id', 'desc')
+            ->first();
+
+        if (!$alert) {
+            $alert = BureauInactivityAlert::create([
+                'company_name' => $companyName,
+                'last_activity_at' => now(),
+                'days_inactive' => BureauInactivityService::INACTIVITY_DAYS,
+                'status' => 'responded',
+                'notified_at' => now(),
+                'response_reason' => $request->response_reason,
+                'responded_by' => $user->name ?? 'Bureau Admin',
+                'responded_at' => now(),
+            ]);
+        } else {
+            $alert->update([
+                'status' => 'responded',
+                'response_reason' => $request->response_reason,
+                'responded_by' => $user->name ?? 'Bureau Admin',
+                'responded_at' => now(),
+            ]);
+        }
+
+        $superAdmins = SuperAdmin::all();
+        foreach ($superAdmins as $sa) {
+            NotificationHelper::create(
+                $sa->id,
+                'App\Models\SuperAdmin',
+                'bureau_inactivity_response',
+                "{$companyName} ({$user->name}) submitted an inactivity reason: " . \Illuminate\Support\Str::limit($request->response_reason, 120),
+                route('super_admin.information.show', $companyName),
+                'Bureau Inactivity Reason Submitted',
+                [
+                    'alert_id' => $alert->id,
+                    'company_name' => $companyName,
+                    'reason' => $request->response_reason,
+                ]
+            );
+        }
+
+        Log::create([
+            'action' => "Bureau Inactivity Reason Submitted: {$companyName}",
+            'user_id' => $user->id,
+        ]);
+
+        return redirect()->route('admin.dashboard', ['company_name' => $companyName])->with('inactivity_success', 'Your inactivity reason has been submitted to Super Admin.');
     }
 
 }
