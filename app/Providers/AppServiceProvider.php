@@ -18,9 +18,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Paginator::useBootstrapFive();
-        // --------------------------------------------------------------------------
+        // ----------
         // DYNAMIC SESSION ISOLATION
-        // --------------------------------------------------------------------------
+        
         // If we're not running in console, separate Admin and Company sessions
         if (!$this->app->runningInConsole()) {
             $request = request();
