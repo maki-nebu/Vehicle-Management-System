@@ -201,6 +201,27 @@ class RequestController extends Controller
             }
         }
 
+        // Always notify Super Admins about new requests
+        $superAdmins = \App\Models\SuperAdmin::all();
+        foreach ($superAdmins as $superAdmin) {
+            $urgentLabel = $vehicleRequest->is_urgent ? '[URGENT] ' : '';
+            \App\Helpers\NotificationHelper::create(
+                $superAdmin->id,
+                'App\Models\SuperAdmin',
+                'request',
+                $urgentLabel . "New vehicle request from {$employee->name} at {$employee->company_name}. From: {$request->start_location} to {$request->end_location}",
+                route('super_admin.requests.index'),
+                $urgentLabel . 'Vehicle Request Submitted',
+                [
+                    'employee_name' => $employee->name,
+                    'company_name' => $employee->company_name,
+                    'start_location' => $request->start_location,
+                    'end_location' => $request->end_location,
+                    'is_urgent' => $vehicleRequest->is_urgent
+                ]
+            );
+        }
+
         return redirect()->route('employee.requests')->with('success', 'Request submitted successfully.');
     }
 

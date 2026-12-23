@@ -293,8 +293,7 @@
     <div class="container">
         <!-- Header -->
         <div class="about-header wow fadeInUp" data-wow-delay="0.1s">
-            <h6>{{ $setting->SiteMoto ?? 'Global Fleet Authority' }}</h6>
-            <h1>{{ __('message.about_us') }}</h1>
+            <h1>{{ app()->getLocale() == 'am' ? 'ስለ እኛ' : 'About Us' }}</h1>
             <p>
                 @php
                     $locale = app()->getLocale();
@@ -320,7 +319,7 @@
                         <div class="section-icon">
                             <i class="fa fa-eye"></i>
                         </div>
-                        <h2>{{ __('message.our_vision') }}</h2>
+                        <h2>{{ app()->getLocale() == 'am' ? 'እይታችን' : 'Our Vision' }}</h2>
                         <p>{{ $vision_note }}</p>
                     </div>
                 </div>
@@ -340,7 +339,7 @@
                         <div class="section-icon">
                             <i class="fa fa-bullseye"></i>
                         </div>
-                        <h2>{{ __('message.our_mission') }}</h2>
+                        <h2>{{ app()->getLocale() == 'am' ? 'ተልዕኮአችን' : 'Our Mission' }}</h2>
                         <p>{{ $mission_note }}</p>
                     </div>
                 </div>
@@ -360,7 +359,7 @@
                         <div class="section-icon">
                             <i class="fa fa-tasks"></i>
                         </div>
-                        <h2>{{ __('message.our_objectives') }}</h2>
+                        <h2>{{ app()->getLocale() == 'am' ? 'ዓላማዎቻችን' : 'Our Objectives' }}</h2>
                         <p>{{ $objectives_note }}</p>
                     </div>
                 </div>

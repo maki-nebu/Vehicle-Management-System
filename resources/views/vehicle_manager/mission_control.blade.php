@@ -51,6 +51,14 @@
         border-radius: 20px;
         z-index: 1;
         border: 2px solid rgba(16, 185, 129, 0.2);
+        background: #0f172a; /* Fallback background to show map container */
+    }
+    
+    /* Ensure map container is visible */
+    .leaflet-container {
+        height: 100%;
+        width: 100%;
+        background: #0f172a !important;
     }
 
     /* Custom Scrollbar for Cyber Look */
@@ -206,71 +214,108 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
     $(document).ready(function() {
+        console.log('Mission Control: Initializing...');
+        
         // 1. Initialize Map with Dark Mode Tiles
         var map = L.map('mission-map').setView([9.0192, 38.7525], 13); // Default to Addis Ababa HQ
+        console.log('Mission Control: Map object created');
 
         L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
             attribution: '&copy; OpenStreetMap &copy; CARTO',
             subdomains: 'abcd',
             maxZoom: 20
         }).addTo(map);
+        console.log('Mission Control: Map tiles loaded');
 
-        // 2. Custom Icons
-        var carIcon = L.divIcon({
-            className: 'custom-div-icon',
-            html: "<div style='background-color:#10b981; width:12px; height:12px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 10px #10b981;'></div>",
-            iconSize: [12, 12],
-            iconAnchor: [6, 6]
-        });
+        // Map layer for active markers
+        var markersLayer = L.layerGroup().addTo(map);
 
-        // 3. Populate Map with Active Trips
-        var activeTrips = @json($activeTrips);
+        // Fetch Live Locations function
+        function fetchLiveLocations() {
+            console.log('Mission Control: Fetching live locations...');
+            $.ajax({
+                url: "{{ route('vehicle_manager.mission_control.live_locations') }}",
+                method: "GET",
+                success: function(locations) {
+                    console.log('Mission Control: Received locations:', locations);
+                    markersLayer.clearLayers(); // Clear old locations
+                    
+                    if (!locations || locations.length === 0) {
+                        console.log('Mission Control: No active trips with GPS data');
+                        return;
+                    }
 
-        activeTrips.forEach(function(trip) {
-            // Determine Color based on AI Status
-            var statusColor = '#10b981'; // Default Emerald
-            var glowColor = 'rgba(16, 185, 129, 0.5)';
-            var health = trip.vehicle ? trip.vehicle.health_score : 100;
-            var ai_status = trip.vehicle ? trip.vehicle.ai_status : 'optimal';
+                    var latlngs = [];
 
-            if (ai_status === 'warning' || (health < 75 && health >= 40)) {
-                statusColor = '#f59e0b'; // Amber
-                glowColor = 'rgba(245, 158, 11, 0.5)';
-            } else if (ai_status === 'critical' || health < 40) {
-                statusColor = '#f43f5e'; // Rose
-                glowColor = 'rgba(244, 63, 94, 0.5)';
-            }
+                    locations.forEach(function(trip) {
+                        try {
+                            var lat = parseFloat(trip.latitude);
+                            var lng = parseFloat(trip.longitude);
+                            if (isNaN(lat) || isNaN(lng)) return; // Skip invalid
+                            
+                            latlngs.push([lat, lng]);
 
-            var customIcon = L.divIcon({
-                className: 'custom-div-icon',
-                html: `<div style='background-color:${statusColor}; width:14px; height:14px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 15px ${statusColor};'></div>`,
-                iconSize: [14, 14],
-                iconAnchor: [7, 7]
+                            var statusColor = '#10b981'; // Default Emerald
+                            var health = trip.health_score || 100;
+                            var ai_status = trip.ai_status || 'optimal';
+
+                            if (ai_status === 'warning' || (health < 75 && health >= 40)) {
+                                statusColor = '#f59e0b'; // Amber
+                            } else if (ai_status === 'critical' || health < 40) {
+                                statusColor = '#f43f5e'; // Rose
+                            }
+
+                            var customIcon = L.divIcon({
+                                className: 'custom-div-icon',
+                                html: `<div style='background-color:${statusColor}; width:14px; height:14px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 15px ${statusColor};'></div>`,
+                                iconSize: [14, 14],
+                                iconAnchor: [7, 7]
+                            });
+                            
+                            var marker = L.marker([lat, lng], {icon: customIcon}).addTo(markersLayer);
+                            
+                            var healthClass = health >= 75 ? 'text-success' : (health >= 40 ? 'text-warning' : 'text-danger');
+                            var popupContent = `
+                                <div style="min-width: 170px; padding: 5px;">
+                                    <h6 class="mb-1 font-weight-bold" style="color:${statusColor}">${trip.plate_number}</h6>
+                                    <small class="text-muted d-block mb-2 font-weight-bold text-uppercase" style="font-size:9px">${trip.vehicle_type}</small>
+                                    <div class="small mb-1 text-white"><strong>Driver:</strong> ${trip.driver_name}</div>
+                                    <div class="small text-white"><strong>Condition:</strong> <span class="${healthClass} font-weight-bold">${health}% Health</span></div>
+                                    <div class="mt-2 pt-2 border-top border-secondary small text-muted italic">
+                                        <i class="fas fa-satellite-dish mr-1"></i> Live GPS
+                                    </div>
+                                </div>
+                            `;
+                            marker.bindPopup(popupContent);
+                        } catch(e) {
+                            console.error('Mission Control: Error adding marker:', e);
+                        }
+                    });
+
+                    console.log('Mission Control: Added', locations.length, 'markers to map');
+
+                    // Auto-adjust zoom to fit all markers if toggleAI isn't zooming crazy
+                    if (latlngs.length > 0 && document.getElementById('toggleAI').checked) {
+                        map.fitBounds(latlngs, { padding: [50, 50], maxZoom: 15 });
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Mission Control: Failed to fetch locations:', error);
+                }
             });
+        }
 
-            // Mocking random coordinates near the HQ for demo
-            var lat = 9.0192 + (Math.random() - 0.5) * 0.05;
-            var lng = 38.7525 + (Math.random() - 0.5) * 0.1;
+        // Run once immediately, then every 5 seconds
+        fetchLiveLocations();
+        setInterval(fetchLiveLocations, 5000);
+        
+        // Force map to refresh size after a moment (fixes rendering issues)
+        setTimeout(function() {
+            map.invalidateSize();
+            console.log('Mission Control: Map size refreshed');
+        }, 300);
 
-            var marker = L.marker([lat, lng], {icon: customIcon}).addTo(map);
-            
-            var healthClass = health >= 75 ? 'text-success' : (health >= 40 ? 'text-warning' : 'text-danger');
-
-            var popupContent = `
-                <div style="min-width: 170px; padding: 5px;">
-                    <h6 class="mb-1 font-weight-bold" style="color:${statusColor}">${trip.vehicle ? trip.vehicle.plate_number : 'N/A'}</h6>
-                    <small class="text-muted d-block mb-2 font-weight-bold text-uppercase" style="font-size:9px">${trip.vehicle ? trip.vehicle.type : ''}</small>
-                    <div class="small mb-1 text-white"><strong>Driver:</strong> ${trip.driver ? trip.driver.name : 'N/A'}</div>
-                    <div class="small text-white"><strong>Condition:</strong> <span class="${healthClass} font-weight-bold">${health}% Health</span></div>
-                    <div class="mt-2 pt-2 border-top border-secondary small text-muted italic">
-                        <i class="fas fa-clock mr-1"></i> Mission Active
-                    </div>
-                </div>
-            `;
-            marker.bindPopup(popupContent);
-        });
-
-        // 4. Live Clock
+        // Live Clock
         setInterval(function() {
             var now = new Date();
             var time = now.getHours().toString().padStart(2, '0') + ":" + 
@@ -278,19 +323,6 @@
                        now.getSeconds().toString().padStart(2, '0');
             $('#live-clock').text(time);
         }, 1000);
-
-        // 5. Mock Movement (Simulation of live movement)
-        setInterval(function() {
-            map.eachLayer(function(layer) {
-                if (layer instanceof L.Marker) {
-                    var latlng = layer.getLatLng();
-                    layer.setLatLng([
-                        latlng.lat + (Math.random() - 0.5) * 0.0005,
-                        latlng.lng + (Math.random() - 0.5) * 0.0005
-                    ]);
-                }
-            });
-        }, 2000);
     });
 </script>
 @endsection

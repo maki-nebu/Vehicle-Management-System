@@ -3,7 +3,6 @@
 @section('content')
 
 
-<section class="content">
     <div class="body_scroll">
         <div class="block-header">
             <div class="row">

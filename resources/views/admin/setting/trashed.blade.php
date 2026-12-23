@@ -4,7 +4,6 @@
 <link rel="stylesheet" href="/Smart/Admin/assets/plugins/jquery-datatable/dataTables.bootstrap4.min.css" />
 @stop
 @section('content')
-
 <section class="content">
     <div class="body_scroll">
         <div class="block-header">
@@ -71,6 +70,8 @@
         </div>
     </div>
 </section>
+@endsection
+
 @section('javascript')
 <script src="/Smart/Admin/assets/bundles/libscripts.bundle.js"></script>
 <script src="/Smart/Admin/assets/bundles/vendorscripts.bundle.js"></script>
@@ -83,6 +84,4 @@
 <script src="/Smart/Admin/assets/plugins/jquery-datatable/buttons/buttons.print.min.js"></script>
 <script src="/Smart/Admin/assets/bundles/mainscripts.bundle.js"></script>
 <script src="/Smart/Admin/assets/js/pages/tables/jquery-datatable.js"></script>
-
-@stop
 @endsection

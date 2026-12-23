@@ -50,6 +50,22 @@
             </ul>
         </div>
         
+        <!-- Font color -->
+        <div class="settings-card">
+            <h6><i class="zmdi zmdi-format-color-text"></i> Font Color</h6>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <input type="color" id="fontColorPicker" value="#1e293b" style="width:52px;height:40px;border:none;background:transparent;cursor:pointer;">
+                <span id="fontColorValue" style="font-weight:700;letter-spacing:0.4px;">#1E293B</span>
+            </div>
+        </div>
+
+        <!-- Brightness -->
+        <div class="settings-card">
+            <h6><i class="zmdi zmdi-brightness-6"></i> Brightness</h6>
+            <input type="range" id="brightnessRange" min="60" max="140" value="100" style="width:100%;">
+            <div style="margin-top:8px;font-weight:700;"><span id="brightnessValue">100</span>%</div>
+        </div>
+
         <!-- Font Style -->
         <div class="settings-card">
             <h6><i class="zmdi zmdi-format-size"></i> Font Style</h6>
@@ -1774,6 +1790,52 @@ body.dark-mode .navbar-right .dropdown-menu .menu li a:hover {
     color: #58a6ff !important;
 }
 
+html.dark-mode span.badge,
+html.dark-mode .badge,
+html.dark-mode .nav-badge,
+body.dark-mode span.badge,
+body.dark-mode .nav-badge,
+body.dark-mode .status-pill,
+body.dark-mode .status-pill-admin {
+    background: #facc15 !important;
+    color: #0f172a !important;
+}
+body.dark-mode span.badge.badge-danger,
+body.dark-mode .badge-danger,
+body.dark-mode .bg-danger,
+body.dark-mode .nav-badge.bg-danger {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+}
+body.dark-mode span.badge.badge-success,
+body.dark-mode .badge-success,
+body.dark-mode .bg-success {
+    background: #15803d !important;
+    color: #ffffff !important;
+}
+body.dark-mode span.badge.badge-info,
+body.dark-mode .badge-info,
+body.dark-mode .bg-info {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
+}
+body.dark-mode span.badge.badge-primary,
+body.dark-mode .badge-primary,
+body.dark-mode .bg-primary {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+}
+body.dark-mode .card,
+body.dark-mode .card .body,
+body.dark-mode .card .header,
+body.dark-mode section.content,
+body.dark-mode .sub-header-bar,
+body.dark-mode .stat-card,
+body.dark-mode .dashboard-card,
+body.dark-mode .modern-soft-card {
+    background: #0b1220 !important;
+    color: var(--ui-font-color, #e5e7eb) !important;
+}
 
 </style>
 <script>
@@ -1781,14 +1843,29 @@ body.dark-mode .navbar-right .dropdown-menu .menu li a:hover {
 const role = document.body.getAttribute('data-role') || 'guest';
 
 // ✅ GLOBAL STORAGE KEYS (SHARED ACROSS ACTORS)
-const THEME_KEY = 'app_theme';
-const MODE_KEY  = 'app_mode';
-const FONT_KEY  = 'app_font';
+const THEME_KEY = 'app_theme_' + role;
+const MODE_KEY  = 'app_mode_' + role;
+const FONT_KEY  = 'app_font_' + role;
+const FONT_COLOR_KEY = 'app_font_color_' + role;
+const BRIGHTNESS_KEY = 'app_brightness_' + role;
+
+const themeColors = {
+    purple: '#7c3aed',
+    blue: '#2563eb',
+    cyan: '#0891b2',
+    green: '#16a34a',
+    orange: '#ea580c',
+    blush: '#facc15',
+    brown: '#92400e',
+    teal: '#0f766e'
+};
 
 // Pending settings (preview only)
 let pendingTheme = null;
 let pendingMode = null;
 let pendingFont = null;
+let pendingFontColor = null;
+let pendingBrightness = 100;
 
 // ✅ GLOBAL FUNCTIONS FOR SIDEBAR TOGGLE
 window.openSettingsSidebar = function() {
@@ -1839,6 +1916,8 @@ window.saveSettings = function() {
     if(pendingTheme) localStorage.setItem(THEME_KEY, pendingTheme);
     if(pendingMode)  localStorage.setItem(MODE_KEY,  pendingMode);
     if(pendingFont)  localStorage.setItem(FONT_KEY,  pendingFont);
+    if(pendingFontColor) localStorage.setItem(FONT_COLOR_KEY, pendingFontColor);
+    localStorage.setItem(BRIGHTNESS_KEY, String(pendingBrightness));
 
     const btn = document.querySelector('.btn-save-settings');
     if(!btn) return;
@@ -1862,10 +1941,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const savedTheme = localStorage.getItem(THEME_KEY) || 'blush';
     const savedMode  = localStorage.getItem(MODE_KEY)  || 'light';
     const savedFont  = localStorage.getItem(FONT_KEY)  || 'default';
+    const savedFontColor = localStorage.getItem(FONT_COLOR_KEY) || (savedMode === 'dark' ? '#e5e7eb' : '#1e293b');
+    const savedBrightness = parseInt(localStorage.getItem(BRIGHTNESS_KEY) || '100', 10);
 
     applyTheme(savedTheme);
     applyMode(savedMode);
     applyFont(savedFont);
+    applyFontColor(savedFontColor);
+    applyBrightness(savedBrightness);
 
     // Sync UI with saved settings
     if(savedMode === 'dark' && document.getElementById('darktheme')) {
@@ -1880,6 +1963,33 @@ document.addEventListener('DOMContentLoaded', function() {
     pendingTheme = savedTheme;
     pendingMode  = savedMode;
     pendingFont  = savedFont;
+    pendingFontColor = savedFontColor;
+    pendingBrightness = savedBrightness;
+
+    const fontColorPicker = document.getElementById('fontColorPicker');
+    const fontColorValue = document.getElementById('fontColorValue');
+    if (fontColorPicker) {
+        fontColorPicker.value = savedFontColor;
+        if (fontColorValue) fontColorValue.textContent = savedFontColor.toUpperCase();
+        fontColorPicker.addEventListener('input', function () {
+            applyFontColor(this.value);
+            pendingFontColor = this.value;
+            if (fontColorValue) fontColorValue.textContent = this.value.toUpperCase();
+        });
+    }
+
+    const brightnessRange = document.getElementById('brightnessRange');
+    const brightnessValue = document.getElementById('brightnessValue');
+    if (brightnessRange) {
+        brightnessRange.value = savedBrightness;
+        if (brightnessValue) brightnessValue.textContent = savedBrightness;
+        brightnessRange.addEventListener('input', function () {
+            const level = parseInt(this.value, 10);
+            applyBrightness(level);
+            pendingBrightness = level;
+            if (brightnessValue) brightnessValue.textContent = level;
+        });
+    }
 
     // Attach Click Event to Sidebar Toggle Buttons (Fallback for onclick)
     const toggleBtns = document.querySelectorAll('.js-right-sidebar');
@@ -1924,6 +2034,7 @@ document.addEventListener('DOMContentLoaded', function() {
         lightTheme.addEventListener('change', function() {
             applyMode('light');
             pendingMode = 'light';
+            syncDefaultFontColor('light');
         });
     }
 
@@ -1931,28 +2042,77 @@ document.addEventListener('DOMContentLoaded', function() {
         darkTheme.addEventListener('change', function() {
             applyMode('dark');
             pendingMode = 'dark';
+            syncDefaultFontColor('dark');
         });
     }
 });
 
 // ✅ APPLY HELPERS
 function applyTheme(theme) {
-    document.body.className = document.body.className.replace(/theme-\w+/g, '').trim();
+    document.body.className = document.body.className.replace(/theme-\S+/g, '').trim();
     document.body.classList.add('theme-' + theme);
+    document.documentElement.className = document.documentElement.className.replace(/theme-\S+/g, '').trim();
+    document.documentElement.classList.add('theme-' + theme);
+    const color = themeColors[theme] || '#facc15';
+    document.documentElement.style.setProperty('--admin-accent', color);
+    document.documentElement.style.setProperty('--admin-primary', color);
+    document.documentElement.style.setProperty('--admin-hover-gradient', 'linear-gradient(135deg, ' + color + ', ' + color + ')');
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
 }
 
 function applyMode(mode) {
     if(mode === 'dark') {
         document.body.classList.add('dark-mode');
+        document.body.classList.remove('light-mode');
+        document.documentElement.classList.add('dark-mode');
     } else {
         document.body.classList.remove('dark-mode');
+        document.body.classList.add('light-mode');
+        document.documentElement.classList.remove('dark-mode');
     }
+    try { localStorage.setItem(MODE_KEY, mode); } catch (e) {}
 }
 
 function applyFont(font) {
     const fonts = ['default','roboto','poppins','inter','opensans','montserrat','ubuntu','raleway','lato','oswald'];
-    fonts.forEach(f => document.body.classList.remove('font-' + f));
-    document.body.classList.add('font-' + font);
+    const stacks = {roboto:"'Roboto', sans-serif",poppins:"'Poppins', sans-serif",inter:"'Inter', sans-serif",opensans:"'Open Sans', sans-serif",montserrat:"'Montserrat', sans-serif",ubuntu:"'Ubuntu', sans-serif",raleway:"'Raleway', sans-serif",lato:"'Lato', sans-serif",oswald:"'Oswald', sans-serif"};
+    fonts.forEach(f => {
+        document.body.classList.remove('font-' + f);
+        document.documentElement.classList.remove('font-' + f);
+    });
+    if (font && font !== 'default' && stacks[font]) {
+        document.body.classList.add('font-' + font);
+        document.documentElement.classList.add('font-' + font);
+        document.documentElement.classList.add('has-custom-font');
+        document.documentElement.style.setProperty('--vms-font', stacks[font]);
+    } else {
+        document.documentElement.classList.remove('has-custom-font');
+        document.documentElement.style.removeProperty('--vms-font');
+    }
+    try { localStorage.setItem(FONT_KEY, font); } catch (e) {}
+}
+
+function applyFontColor(color) {
+    document.documentElement.style.setProperty('--ui-font-color', color);
+    try { localStorage.setItem(FONT_COLOR_KEY, color); } catch (e) {}
+}
+
+function applyBrightness(level) {
+    const value = Math.max(60, Math.min(140, Number(level) || 100)) / 100;
+    document.documentElement.style.setProperty('--ui-brightness', String(value));
+    try { localStorage.setItem(BRIGHTNESS_KEY, String(level)); } catch (e) {}
+}
+
+function syncDefaultFontColor(mode) {
+    const current = (pendingFontColor || '').toLowerCase();
+    if (current && current !== '#1e293b' && current !== '#e5e7eb') return;
+    const next = mode === 'dark' ? '#e5e7eb' : '#1e293b';
+    pendingFontColor = next;
+    applyFontColor(next);
+    const picker = document.getElementById('fontColorPicker');
+    const label = document.getElementById('fontColorValue');
+    if (picker) picker.value = next;
+    if (label) label.textContent = next.toUpperCase();
 }
 
 function markActiveTheme(theme) {

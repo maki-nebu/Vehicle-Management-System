@@ -1,0 +1,526 @@
+/*
+ * ========================================
+ * Vehicle Manager - Modern UI Styles
+ * ========================================
+ * Professional, clean, and modern styling
+ * for all Vehicle Manager pages
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Modern Color Palette */
+    --primary-blue: #4f46e5;
+    --primary-blue-hover: #4338ca;
+    --success-green: #10b981;
+    --warning-orange: #f59e0b;
+    --danger-red: #ef4444;
+    --info-cyan: #06b6d4;
+    
+    /* Neutral Colors */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   Global Overrides
+   ======================================== */
+
+* {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--gray-50) !important;
+    color: var(--gray-900);
+}
+
+.container-fluid {
+    padding: var(--spacing-lg);
+}
+
+/* ========================================
+   Cards & Panels
+   ======================================== */
+
+.card {
+    border: none !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-sm) !important;
+    margin-bottom: var(--spacing-lg);
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md) !important;
+}
+
+.card .header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-hover) 100%);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+    padding: var(--spacing-lg);
+    color: white;
+    border-bottom: none !important;
+}
+
+.card .header h2 {
+    color: white !important;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.card .header small {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    font-weight: 400;
+    display: block;
+    margin-top: var(--spacing-xs);
+}
+
+.card .header-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.card .body {
+    padding: var(--spacing-lg);
+}
+
+/* ========================================
+   Tables - Modern Style
+   ======================================== */
+
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: var(--gray-50);
+    color: var(--gray-700);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: var(--spacing-md);
+    border-bottom: 2px solid var(--gray-200);
+    white-space: nowrap;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.table tbody tr:hover {
+    background-color: var(--gray-50);
+    transform: scale(1.001);
+}
+
+.table tbody td {
+    padding: var(--spacing-md);
+    vertical-align: middle;
+    font-size: 14px;
+    color: var(--gray-700);
+}
+
+.table tbody td strong {
+    color: var(--gray-900);
+    font-weight: 600;
+}
+
+/* ========================================
+   Status Pills - Modern Design
+   ======================================== */
+
+.status-pill-admin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.spa-approved {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.spa-pending {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.spa-rejected {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.spa-completed {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+/* ========================================
+   Buttons - Action Buttons
+   ======================================== */
+
+.btn-action-admin {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-action-admin:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-admin-view {
+    background-color: var(--info-cyan);
+    color: white;
+}
+
+.btn-admin-view:hover {
+    background-color: #0891b2;
+}
+
+.btn-admin-success {
+    background-color: var(--success-green);
+    color: white;
+}
+
+.btn-admin-success:hover {
+    background-color: #059669;
+}
+
+.btn-admin-danger {
+    background-color: var(--danger-red);
+    color: white;
+}
+
+.btn-admin-danger:hover {
+    background-color: #dc2626;
+}
+
+.btn-admin-edit {
+    background-color: var(--warning-orange);
+    color: white;
+}
+
+.btn-admin-edit:hover {
+    background-color: #d97706;
+}
+
+/* ========================================
+   Primary Buttons
+   ======================================== */
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-hover) 100%);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, var(--primary-blue-hover) 0%, var(--primary-blue) 100%);
+}
+
+.btn-secondary {
+    background-color: var(--gray-200);
+    color: var(--gray-700);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: var(--gray-300);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   Form Inputs
+   ======================================== */
+
+.form-control {
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 14px;
+    transition: all 0.2s ease;
+    background-color: white;
+}
+
+.form-control:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+}
+
+.form-control-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+}
+
+label.font-weight-bold.small.text-muted {
+    color: var(--gray-600);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+/* ========================================
+   Filter Section
+   ======================================== */
+
+.card .body.pb-2 {
+    background-color: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    padding: var(--spacing-lg);
+}
+
+/* ========================================
+   Breadcrumb
+   ======================================== */
+
+.block-header {
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-md) 0;
+}
+
+.block-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-sm);
+}
+
+.breadcrumb {
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+}
+
+.breadcrumb-item {
+    color: var(--gray-600);
+}
+
+.breadcrumb-item a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--primary-blue-hover);
+}
+
+.breadcrumb-item.active {
+    color: var(--gray-700);
+    font-weight: 600;
+}
+
+/* ========================================
+   Icons
+   ======================================== */
+
+.fas,
+.far,
+.zmdi {
+    color: inherit;
+}
+
+/* ========================================
+   Pagination
+   ======================================== */
+
+.pagination {
+    gap: var(--spacing-xs);
+}
+
+.page-link {
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    color: var(--gray-700);
+    padding: 8px 12px;
+    transition: all 0.2s ease;
+    margin: 0 2px;
+}
+
+.page-link:hover {
+    background-color: var(--primary-blue);
+    color: white;
+    border-color: var(--primary-blue);
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+/* ========================================
+   Responsive Improvements
+   ======================================== */
+
+@media (max-width: 768px) {
+    .container-fluid {
+        padding: var(--spacing-md);
+    }
+    
+    .card .header h2 {
+        font-size: 18px;
+    }
+    
+    .table thead th {
+        font-size: 11px;
+        padding: var(--spacing-sm);
+    }
+    
+    .table tbody td {
+        font-size: 13px;
+        padding: var(--spacing-sm);
+    }
+    
+    .btn-action-admin {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   Alert Messages
+   ======================================== */
+
+.alert {
+    border-radius: var(--radius-md);
+    border: none;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.alert-danger {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.alert-warning {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.alert-info {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+/* ========================================
+   Loading States
+   ======================================== */
+
+.spinner-border-sm {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+}
+
+/* ========================================
+   Empty States
+   ======================================== */
+
+.text-center.text-muted {
+    padding: var(--spacing-xl);
+    color: var(--gray-500);
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.gap-5px {
+    gap: 5px;
+}
+
+.rounded-lg {
+    border-radius: var(--radius-lg);
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg);
+}

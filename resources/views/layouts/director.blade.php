@@ -25,7 +25,7 @@
     <!-- Google Fonts for Font Style Options -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Ubuntu:wght@400;500;700&display=block" rel="stylesheet">
     
     @yield('styles')
     
@@ -33,7 +33,7 @@
         /* Global Content Layout Spacing */
         section.content {
             margin-left: 280px !important; /* Sidebar Width */
-            margin-top: 60px !important;  /* Header Height */
+            margin-top: 70px !important;
             padding: 30px !important;
             background: #f8fafc !important; /* Standardized Light Background */
             min-height: calc(100vh - 60px) !important;
@@ -96,10 +96,11 @@
             font-weight: 600;
         }
     </style>
-    </style>
+    @include('layouts.partials._theme_boot', ['themeRole' => 'director'])
 </head>
 
 <body class="theme-blush" data-role="director">
+<script>window.__vmsPaint && window.__vmsPaint();</script>
     
     <!-- Overlay For Sidebars -->
     <div class="overlay" style="display: none;"></div>
@@ -115,7 +116,10 @@
 
     <!-- Main Content Wrapped in Section -->
     <section class="content">
+        <div class="vms-page-container">
         @yield('content')
+        </div>
+        @include('layouts.partials._shell_footer')
     </section>
 
     <!-- JavaScript Libraries -->
@@ -160,6 +164,7 @@
     @include('layouts.partials.trip_alarm')
     
 
+@include('layouts.partials._prevent_back_after_logout')
 </body>
 </html>
 

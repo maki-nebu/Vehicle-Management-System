@@ -1,34 +1,27 @@
 <div class="sidebar">
-    <!-- Header -->
-    <div class="sidebar-header">
-        <div class="avatar-wrapper">
-            <a href="{{ route('driver.profile') }}">
-                @if(Auth::guard('driver')->user()->image)
-                    @php
-                        $userImage = Auth::guard('driver')->user()->image;
-                        $imageUrl = null;
-                        if (strlen($userImage) > 500) {
-                             $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage);
-                        } else {
-                            if (Str::startsWith($userImage, ['http://', 'https://'])) {
-                                $imageUrl = $userImage;
-                            } elseif (Str::startsWith($userImage, ['img/', 'assets/', 'uploads/'])) {
-                                $imageUrl = asset($userImage);
-                            } elseif (Str::startsWith($userImage, 'storage/')) {
-                                $imageUrl = asset($userImage);
-                            } else {
-                                $imageUrl = asset('storage/' . $userImage);
-                            }
-                        }
-                    @endphp
-                    <img src="{{ $imageUrl }}" alt="Profile Photo" class="profile-photo">
-                @else
-                    <img src="{{ asset('img/testimonial-3.jpg') }}" alt="Profile Photo" class="profile-photo">
-                @endif
-            </a>
+    <div class="sidebar-user-panel">
+        <div class="user-panel-content">
+            <div class="user-avatar-box">
+                @php
+                    $driverUser = Auth::guard('driver')->user();
+                    $userImage = $driverUser->profile_photo ?? $driverUser->image ?? null;
+                    $imageUrl = 'https://ui-avatars.com/api/?name='.urlencode($driverUser->name ?? 'Driver').'&background=facc15&color=1e293b&size=128';
+                    if ($userImage) {
+                        if (strlen($userImage) > 500) { $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage); }
+                        elseif (Str::startsWith($userImage, ['http://', 'https://'])) { $imageUrl = $userImage; }
+                        else { $imageUrl = asset(Str::startsWith($userImage, 'storage/') ? $userImage : 'storage/'.$userImage); }
+                    }
+                @endphp
+                <a href="{{ route('driver.profile') }}">
+                    <img src="{{ $imageUrl }}" class="user-avatar-img" alt="Driver">
+                    <span class="status-dot"></span>
+                </a>
+            </div>
+            <div class="user-info-box">
+                <h4 class="user-name-text">{{ $driverUser->name }}</h4>
+                <p class="user-role-text">{{ __('message.driver') }}</p>
+            </div>
         </div>
-        <h2 class="employee-name">{{ Auth::guard('driver')->user()->name }}</h2>
-        <p class="employee-role">{{ __('message.driver') }}</p>
     </div>
 
     <!-- Navigation Menu -->

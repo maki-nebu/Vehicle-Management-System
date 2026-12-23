@@ -9,7 +9,6 @@ use App\Models\Setting;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Helpers\NotificationManager;
 
 class ReportController extends Controller
 {
@@ -137,9 +136,6 @@ class ReportController extends Controller
     {
         $report = Report::where('id', $id)->where('created_by', Auth::id())->firstOrFail();
         $report->update(['is_submitted' => true]);
-        
-        // Create notification for super admins about new report submission
-        NotificationManager::createReportNotification($report);
         
         return back()->with('success', 'Report submitted to Super Admin successfully.');
     }

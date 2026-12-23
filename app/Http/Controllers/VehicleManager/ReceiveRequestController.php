@@ -294,8 +294,26 @@ class ReceiveRequestController extends Controller
             ]);
         }
 
+        // ✅ SEND SMS TO DRIVER
+        $smsStatus = '';
+        try {
+            $driver = \App\Models\Driver::find($employeeRequest->driver_id);
+            $smsService = new \App\Services\SmsService();
+            $driverPhone = $driver ? $smsService->resolvePhone($driver) : null;
+            if ($driver && $driverPhone) {
+                $smsService->sendTripAssignmentNotification($driver, $employeeRequest);
+                $smsStatus = ' SMS notification sent to driver ' . $driver->name . ' (' . $driverPhone . ').';
+            } else {
+                $smsStatus = ' Warning: Driver has no phone number. SMS not sent.';
+                \Log::warning('Driver has no phone number', ['driver_id' => $request->driver_id]);
+            }
+        } catch (\Exception $e) {
+            \Log::error('SMS send failed: ' . $e->getMessage());
+            $smsStatus = ' SMS sending failed. Check logs for details.';
+        }
+
         return redirect()->route('vehicle_manager.requests.employee')
-            ->with('success', 'Employee Request assigned successfully.');
+            ->with('success', 'Employee Request assigned successfully.' . $smsStatus);
     }
 
     /**
@@ -467,8 +485,26 @@ class ReceiveRequestController extends Controller
             ]);
         }
 
+        // ✅ SEND SMS TO DRIVER
+        $smsStatus = '';
+        try {
+            $driver = \App\Models\Driver::find($vehicleRequest->driver_id);
+            $smsService = new \App\Services\SmsService();
+            $driverPhone = $driver ? $smsService->resolvePhone($driver) : null;
+            if ($driver && $driverPhone) {
+                $smsService->sendTripAssignmentNotification($driver, $vehicleRequest);
+                $smsStatus = ' SMS notification sent to driver ' . $driver->name . ' (' . $driverPhone . ').';
+            } else {
+                $smsStatus = ' Warning: Driver has no phone number. SMS not sent.';
+                \Log::warning('Driver has no phone number', ['driver_id' => $request->driver_id]);
+            }
+        } catch (\Exception $e) {
+            \Log::error('SMS send failed: ' . $e->getMessage());
+            $smsStatus = ' SMS sending failed. Check logs for details.';
+        }
+
         return redirect()->route('vehicle_manager.requests.department_head')
-            ->with('success', 'Request verified and assigned successfully.');
+            ->with('success', 'Request verified and assigned successfully.' . $smsStatus);
     }
 
     /**

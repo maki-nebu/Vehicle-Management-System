@@ -22,15 +22,19 @@
 @endphp
 
 <div class="sidebar">
-    <!-- Header -->
-    <div class="sidebar-header">
-        <div class="avatar-wrapper">
-            <a href="{{ route('employee.profile') }}">
-                <img src="{{ $photo }}" alt="Profile Photo" class="profile-photo">
-            </a>
+    <div class="sidebar-user-panel">
+        <div class="user-panel-content">
+            <div class="user-avatar-box">
+                <a href="{{ route('employee.profile') }}">
+                    <img src="{{ $photo }}" class="user-avatar-img" alt="Employee">
+                    <span class="status-dot"></span>
+                </a>
+            </div>
+            <div class="user-info-box">
+                <h4 class="user-name-text">{{ $employee?->name ?? 'Employee' }}</h4>
+                <p class="user-role-text">{{ __('message.employee_portal') }}</p>
+            </div>
         </div>
-        <h2 class="employee-name">{{ $employee?->name ?? 'Employee' }}</h2>
-        <p class="employee-role">{{ __('message.employee_portal') }}</p>
     </div>
 
     <!-- Navigation Menu -->

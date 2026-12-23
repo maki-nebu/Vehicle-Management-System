@@ -13,7 +13,7 @@ class Setting extends Model
 
     protected $fillable = [
         'siteTitle', 'SiteMoto', 'logo_transparent', 'logo_white', 'logo_footer',
-        'favicon', 'keywords', 'sitedescription',
+        'favicon', 'official_stamp', 'keywords', 'sitedescription',
         // counters
         // generic texts
         'footer_note', 'contact_note', 'about_image', 'about_note',

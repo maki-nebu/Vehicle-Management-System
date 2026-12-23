@@ -21,20 +21,19 @@
     <!-- Google Fonts for Font Style Options -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Ubuntu:wght@400;500;700&display=block" rel="stylesheet">
     @yield('css')
     <style>
         /* Global Content Layout Spacing - Matching Super Admin */
         section.content {
-            margin-left: 295px !important; /* Sidebar Width (280px) + 15px gap */
-            margin-right: 15px !important;
-            margin-top: 15px !important;
-            padding: 25px !important;
-            background: #ffffff !important;
-            min-height: 100vh;
-            border-radius: 20px 20px 0 0;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
-            transition: margin-left 0.3s ease;
+            margin-left: 280px !important;
+            margin-right: 0 !important;
+            margin-top: 70px !important;
+            padding: 0 !important;
+            background: #f8fafc !important;
+            min-height: calc(100vh - 70px);
+            border-radius: 0;
+            box-shadow: none;
         }
         
         /* Remove default Bootstrap gap inside the content */
@@ -102,9 +101,11 @@
             color: #cbd5e1;
         }
     </style>
+    @include('layouts.partials._theme_boot', ['themeRole' => 'fuel_actor'])
 </head>
 
 <body class="theme-blush" data-role="fuel_actor">
+<script>window.__vmsPaint && window.__vmsPaint();</script>
     
     <!-- Overlay For Sidebars -->
     <div class="overlay"></div>
@@ -120,7 +121,10 @@
 
     <!-- Main Content -->
     <section class="content">
+        <div class="vms-page-container">
         @yield('content')
+        </div>
+        @include('layouts.partials._shell_footer')
     </section>
 
     <!-- Core JavaScript -->

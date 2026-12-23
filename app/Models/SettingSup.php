@@ -12,7 +12,7 @@ class SettingSup extends Model
 
     protected $fillable = [
         'siteTitle', 'siteTitle_am', 'SiteMoto', 'siteMoto_am', 'logo_transparent', 'logo_white', 'logo_footer',
-        'favicon', 'keywords', 'keywords_am', 'sitedescription', 'sitedescription_am',
+        'favicon', 'official_stamp', 'keywords', 'keywords_am', 'sitedescription', 'sitedescription_am',
         // counters
         'no_technicians', 'no_clients', 'no_projects', 'no_experience', 'no_social',
         'no_vehicles', 'no_departments', 'no_driver', 'no_departmenheads', 'no_employees',
@@ -37,7 +37,7 @@ class SettingSup extends Model
         'feature_2_title', 'feature_2_desc', 'feature_2_icon', 'feature_2_title_am', 'feature_2_desc_am',
         'feature_3_title', 'feature_3_desc', 'feature_3_icon', 'feature_3_title_am', 'feature_3_desc_am',
         'feature_4_title', 'feature_4_desc', 'feature_4_icon', 'feature_4_title_am', 'feature_4_desc_am',
-        'welcome_title', 'welcome_desc',
+        'welcome_title', 'welcome_title_am', 'welcome_desc', 'welcome_desc_am',
         // AI Settings
         'ai_enabled', 'ai_fuel_anomaly_threshold', 'ai_health_warning_threshold',
         'ai_health_critical_threshold', 'ai_model_name', 'ai_api_key',

@@ -100,7 +100,7 @@ class DepartmentHeadController extends Controller
         ];
 
         if ($request->hasFile('profile_photo')) {
-            $data['profile_photo'] = $request->file('profile_photo')->store('department_heads', 'public');
+            $data['profile_photo'] = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'department_heads');
         }
 
         $head = DepartmentHead::create($data);
@@ -113,7 +113,15 @@ class DepartmentHeadController extends Controller
             $head->assignRole($role);
         }
 
-        return redirect()->route('admin.department_head.index')->with('success', 'Department head added successfully!');
+        $notice = \App\Services\AccountNotifier::registered(
+            $request->email,
+            $request->name,
+            $request->password,
+            'Department Head',
+            $data['company_name'] ?? null
+        );
+
+        return redirect()->route('admin.department_head.index')->with('success', 'Department head added successfully!' . $notice);
     }
 
     public function edit($id)
@@ -167,9 +175,9 @@ class DepartmentHeadController extends Controller
 
         if ($request->hasFile('profile_photo')) {
             if ($head->profile_photo) {
-                Storage::disk('public')->delete($head->profile_photo);
+                \App\Support\ProfilePhoto::delete($head->profile_photo);
             }
-            $data['profile_photo'] = $request->file('profile_photo')->store('department_heads', 'public');
+            $data['profile_photo'] = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'department_heads');
         }
 
         $head->update($data);

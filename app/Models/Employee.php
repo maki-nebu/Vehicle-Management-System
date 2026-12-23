@@ -2,12 +2,12 @@
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
-
+use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 
 class Employee extends Authenticatable
 {
-    use HasRoles;
+    use HasRoles, Notifiable;
 
     protected $table = 'employees';
     protected $guard = 'employee';

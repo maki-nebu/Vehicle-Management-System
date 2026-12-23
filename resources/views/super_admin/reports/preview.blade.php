@@ -2,180 +2,253 @@
 
 @section('title', 'System Report Preview')
 
-@section('content')
-    <div class="block-header no-print">
-        <div class="row align-items-center">
-            <div class="col-md-6 col-sm-12">
-                <h2 class="mb-0 font-weight-bold" style="color: #1a1a1a; font-size: 24px;">System Report Preview</h2>
-                <ul class="breadcrumb" style="background: transparent; padding: 0; margin-top: 5px;">
-                    <li class="breadcrumb-item"><a href="{{ route('super_admin.dashboard') }}"><i class="zmdi zmdi-home"></i> Home</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('super_admin.reports.index') }}">Reports</a></li>
-                    <li class="breadcrumb-item active">Preview</li>
-                </ul>
-            </div>
-            <div class="col-md-6 col-sm-12 text-right">
-                <button type="button" onclick="window.print()" class="btn btn-outline-primary btn-round mr-2">
-                    <i class="zmdi zmdi-print"></i> Print
-                </button>
-            </div>
-        </div>
-    </div>
+@section('breadcrumb')
+    <a href="{{ route('super_admin.reports.index') }}" class="bc-home">{{ __('Reports') }}</a>
+    <i class="fas fa-chevron-right bc-sep"></i>
+    <span class="bc-active">Report Preview</span>
+@endsection
 
-    <div class="container-fluid">
-        <form action="{{ route('super_admin.reports.store') }}" method="POST">
-            @csrf
-            <input type="hidden" name="reference_no" value="{{ $reference_no }}">
-            <input type="hidden" name="start_date" value="{{ $start }}">
-            <input type="hidden" name="end_date" value="{{ $end }}">
-            <input type="hidden" name="filters" value="{{ json_encode($filters) }}">
-            <input type="hidden" name="stats" value="{{ json_encode($stats) }}">
-            <input type="hidden" name="report_type" value="{{ $type }}">
+@section('css')
+<style>
+    .paper-sheet {
+        background: #ffffff;
+        padding: 40px 44px;
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        color: #0f172a !important;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    }
 
-            <div class="row justify-content-center">
-                <div class="col-lg-10 col-md-12">
-                    
-                    <!-- Paper Format Container -->
-                    <div class="paper-sheet shadow-lg" id="print-area" style="background: #fff; padding: 20mm; border-radius: 8px; position: relative; min-height: 297mm; color: #000 !important;">
-                        
-                        <!-- Report Header -->
-                        <div class="report-header d-flex justify-content-between mb-4">
-                            <div class="logo-area">
-                                <h1 class="company-name" style="font-size: 24px; font-weight: 700; text-transform: uppercase;">Vehicle Management System</h1>
-                                <p class="department-name" style="font-size: 16px; color: #333;">System Authority</p>
-                            </div>
-                            <div class="report-meta text-right">
-                                <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 5px;">Global System Report</h2>
-                                <p style="margin: 0;">Generated On: {{ date('F d, Y') }}</p>
-                                <p style="margin: 0;">Reference: #{{ $reference_no }}</p>
-                                <p style="margin: 0;">Period: {{ ($start && $end) ? $start . ' - ' . $end : 'All Time' }}</p>
-                            </div>
-                        </div>
+    .paper-sheet .table-bordered td,
+    .paper-sheet .table-bordered th {
+        border: 1px solid #cbd5e1 !important;
+        color: #0f172a !important;
+        background: #ffffff !important;
+        padding: 10px 12px !important;
+    }
 
-                        <hr style="border-top: 2px solid #000; margin-bottom: 30px;">
+    .paper-sheet .table-bordered thead th {
+        background: #1e293b !important;
+        color: #facc15 !important;
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+    }
 
-                        <!-- Summary Statistics -->
-                        <div class="report-summary mb-5">
-                            <h4 class="summary-title" style="font-weight: 700; border-bottom: 1px solid #000; padding-bottom: 5px; margin-bottom: 15px;">Executive Summary</h4>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <table class="table table-sm no-border">
-                                        <tr>
-                                            <td class="font-weight-bold" style="width: 200px;">Total Requests Logged:</td>
-                                            <td>{{ $stats['total_requests'] ?? 0 }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="font-weight-bold">Completed Trips:</td>
-                                            <td>{{ $stats['total_completed'] ?? 0 }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="font-weight-bold">Pending Requests:</td>
-                                            <td>{{ $stats['total_pending'] ?? 0 }}</td>
-                                        </tr>
-                                    </table>
-                                </div>
-                                <div class="col-md-6">
-                                    <table class="table table-sm no-border">
-                                        <tr>
-                                            <td class="font-weight-bold" style="width: 200px;">Total Bureaus Registered:</td>
-                                            <td class="text-primary">{{ $stats['total_bureaus'] ?? 0 }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="font-weight-bold">Total Vehicles Monitored:</td>
-                                            <td class="text-success">{{ $stats['total_vehicles'] ?? 0 }}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="font-weight-bold">Total Active Drivers:</td>
-                                            <td class="text-info">{{ $stats['total_drivers'] ?? 0 }}</td>
-                                        </tr>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
+    .paper-sheet .table-bordered tbody tr:hover {
+        transform: none !important;
+    }
 
-                        <!-- Data Table -->
-                        <div class="section-title mb-3" style="font-weight: 700; border-bottom: 2px solid #000; padding-bottom: 5px;">Detailed System Requests</div>
-                        <table class="table table-bordered report-table" style="width: 100%; border-collapse: collapse;">
-                            <thead class="bg-light">
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Bureau / Company</th>
-                                    <th>Passenger</th>
-                                    <th>Vehicle</th>
-                                    <th>Driver</th>
-                                    <th>Date</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse($results as $res)
-                                    <tr>
-                                        <td>#{{ $res->id }}</td>
-                                        <td>{{ $res->company_name ?? 'N/A' }}</td>
-                                        <td>{{ $res->employee->name ?? 'N/A' }}</td>
-                                        <td>{{ $res->vehicle->name ?? 'N/A' }}</td>
-                                        <td>{{ $res->driver->name ?? 'N/A' }}</td>
-                                        <td>{{ $res->created_at->format('Y-m-d') }}</td>
-                                        <td>{{ ucfirst($res->status) }}</td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="7" class="text-center">No system records found for the selected criteria.</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
+    .paper-sheet .no-border td {
+        border: none !important;
+        color: #0f172a !important;
+        background: transparent !important;
+    }
 
-                        <!-- Remarks Section (Input) -->
-                        <div class="remarks-section mt-5 no-print">
-                            <h4 style="font-size: 16px; font-weight: 700; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Super Admin Remarks</h4>
-                            <div class="form-group">
-                                <textarea name="admin_remarks" class="form-control" rows="4" placeholder="Enter findings, anomalies, or directives based on this report..."></textarea>
-                            </div>
-                        </div>
+    .official-stamp-box {
+        border: 2px dashed #94a3b8;
+        border-radius: 50%;
+        width: 110px;
+        height: 110px;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        font-size: 10.5px;
+        font-weight: 700;
+        text-align: center;
+        padding: 8px;
+    }
 
-                        <!-- Signatures -->
-                        <div class="report-footer mt-5 pt-5">
-                            <div class="row">
-                                <div class="col-md-6 text-center">
-                                    <p style="margin-bottom: 60px;">__________________________</p>
-                                    <p class="font-weight-bold">{{ Auth::guard('super_admin')->user()->name }}</p>
-                                    <p class="small">System Super Admin</p>
-                                </div>
-                                <div class="col-md-6 text-center">
-                                    <p style="margin-bottom: 60px;">__________________________</p>
-                                    <p class="font-weight-bold">VMS Central Authority</p>
-                                    <p class="small">Seal / Approval</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Final Action Buttons -->
-                    <div class="row mt-4 mb-5 no-print">
-                        <div class="col-12 text-center">
-                            <a href="{{ route('super_admin.reports.create') }}" class="btn btn-outline-secondary btn-round btn-lg px-4 mr-2">
-                                <i class="zmdi zmdi-arrow-left"></i> Back
-                            </a>
-                            <button type="submit" class="btn btn-primary btn-round btn-lg shadow-lg px-5">
-                                <i class="zmdi zmdi-cloud-upload mr-2"></i> Save & Archive Report
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </form>
-    </div>
-
-    <style>
     @media print {
         body * { visibility: hidden; }
         #print-area, #print-area * { visibility: visible; }
-        #print-area { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 10mm; box-shadow: none !important; }
+        #print-area { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 10mm; box-shadow: none !important; border: none !important; }
         .no-print { display: none !important; }
-        .paper-sheet { border: none !important; }
     }
-    .paper-sheet * { color: #000 !important; }
-    .table-bordered td, .table-bordered th { border: 1px solid #000 !important; }
-    </style>
+</style>
+@endsection
+
+@section('content')
+@php
+    $activeFmt = $presentationFormat ?? 'table';
+    $activeLang = $reportLanguage ?? 'en';
+    $activeCal = $calendarMode ?? 'gc';
+@endphp
+<div class="container-fluid" style="padding-top: 10px;">
+    <div class="d-flex justify-content-between align-items-center mb-3 no-print flex-wrap" style="gap: 10px;">
+        <a href="{{ route('super_admin.reports.create') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-arrow-left mr-1"></i> Back to Filters
+        </a>
+
+        <div class="d-flex align-items-center flex-wrap" style="gap: 8px;">
+            <div class="dropdown">
+                <button class="btn btn-dark btn-sm font-weight-bold dropdown-toggle" type="button" id="previewFormatDropdownBtn" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-sliders-h mr-1"></i> Report Format: <span id="activeFormatLabel">{{ $activeFmt === 'letter' ? 'Description' : 'Table' }}</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-right shadow border-0" style="min-width: 190px; border-radius: 12px;">
+                    <button type="button" class="dropdown-item preview-fmt-item {{ $activeFmt === 'table' ? 'active font-weight-bold' : '' }}" data-fmt="table" onclick="switchPreviewFormat('table')">
+                        <i class="fas fa-table mr-2 text-primary"></i> Table
+                    </button>
+                    <button type="button" class="dropdown-item preview-fmt-item {{ $activeFmt === 'letter' ? 'active font-weight-bold' : '' }}" data-fmt="letter" onclick="switchPreviewFormat('letter')">
+                        <i class="fas fa-align-left mr-2 text-info"></i> Description
+                    </button>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="btn btn-warning btn-sm font-weight-bold dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-download mr-1"></i> {{ __('message.export') }}
+                </button>
+                <div class="dropdown-menu dropdown-menu-right shadow border-0" style="min-width: 170px; border-radius: 12px;">
+                    <button type="button" class="dropdown-item" onclick="downloadPreview('pdf')">
+                        <i class="fas fa-file-pdf text-danger mr-2"></i> PDF
+                    </button>
+                    <button type="button" class="dropdown-item" onclick="downloadPreview('csv')">
+                        <i class="fas fa-file-csv text-info mr-2"></i> CSV
+                    </button>
+                    <button type="button" class="dropdown-item" onclick="downloadPreview('excel')">
+                        <i class="fas fa-file-excel text-success mr-2"></i> Excel
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" onclick="window.print()" class="btn btn-primary btn-sm">
+                <i class="fas fa-print mr-1"></i> Print
+            </button>
+        </div>
+    </div>
+
+    <form id="saveReportForm" action="{{ route('super_admin.reports.store') }}" method="POST">
+        @csrf
+        <input type="hidden" name="reference_no" value="{{ $reference_no }}">
+        <input type="hidden" name="start_date" value="{{ $start }}">
+        <input type="hidden" name="end_date" value="{{ $end }}">
+        <input type="hidden" name="filters" value="{{ json_encode($filters) }}">
+        <input type="hidden" name="stats" value="{{ json_encode($stats) }}">
+        <input type="hidden" name="report_type" value="{{ $type }}">
+        <input type="hidden" name="presentation_format" id="previewFormatInput" value="{{ $activeFmt }}">
+        <input type="hidden" name="report_language" id="previewLangInput" value="{{ $activeLang }}">
+        <input type="hidden" name="calendar_mode" id="previewCalInput" value="{{ $activeCal }}">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+                <div class="paper-sheet" id="print-area">
+                    @foreach(['table', 'letter'] as $fmtKey)
+                        <div id="preview-{{ $fmtKey }}" class="preview-pane {{ $activeFmt === $fmtKey ? '' : 'd-none' }}">
+                            @include('super_admin.reports._generated_body', [
+                                'presentationFormat' => $fmtKey,
+                                'reportLanguage' => $activeLang,
+                                'calendarMode' => $activeCal,
+                                'periodLabel' => $periodLabel ?? null,
+                                'reportType' => $type,
+                                'start' => $start,
+                                'end' => $end,
+                                'startEc' => $startEc ?? null,
+                                'endEc' => $endEc ?? null,
+                                'generatedDateGc' => $generatedDateGc ?? date('F d, Y'),
+                                'generatedDateEc' => $generatedDateEc ?? \App\Helpers\EthiopianDateHelper::toEthiopian(now(), false),
+                                'reference_no' => $reference_no,
+                                'companyFilter' => $companyFilter ?? null,
+                                'stats' => $stats,
+                                'bureauBreakdown' => $bureauBreakdown ?? [],
+                                'accidentRecords' => $accidentRecords ?? [],
+                                'serviceRecords' => $serviceRecords ?? [],
+                                'adminRemarks' => $admin_notes ?? '',
+                                'generatedDate' => date('F d, Y'),
+                            ])
+                        </div>
+                    @endforeach
+
+                    <div class="mt-4 no-print">
+                        <h6 class="font-weight-bold text-dark mb-2">Super Admin Remarks</h6>
+                        <textarea name="admin_remarks" id="previewAdminRemarks" class="form-control" rows="3" placeholder="Enter findings, anomalies, or directives based on this report...">{{ $admin_notes ?? '' }}</textarea>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top">
+                        <div class="row align-items-center" style="font-size: 13.5px;">
+                            <div class="col-md-4 mb-2">
+                                <p class="mb-2"><strong>Prepared by / አዘጋጅ፡</strong> {{ Auth::guard('super_admin')->user()->name ?? '____________________' }}</p>
+                                <p class="mb-0"><strong>Reviewed by / ገምጋሚ፡</strong> ____________________</p>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <p class="mb-2"><strong>Approved by / አጽዳቂ፡</strong> ____________________</p>
+                                <p class="mb-0"><strong>Date / ቀን፡</strong> <span id="footerDateDisplay">{{ $activeCal === 'ec' ? (($generatedDateEc ?? \App\Helpers\EthiopianDateHelper::toEthiopian(now(), false)) . ' (EC)') : ($generatedDateGc ?? date('F d, Y')) }}</span></p>
+                            </div>
+                            <div class="col-md-4 text-center mb-2">
+                                @if(!empty($stampUrl))
+                                    <img src="{{ $stampUrl }}" alt="Official Stamp" style="max-height: 88px; max-width: 140px; object-fit: contain;">
+                                    <div class="small text-muted mt-1">Official Stamp / የተቋሙ ማኅተም</div>
+                                @else
+                                    <div class="official-stamp-box">
+                                        <i class="fas fa-stamp mb-1"></i>
+                                        Official Stamp
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4 mb-5 no-print">
+                    <div class="col-12 text-center">
+                        <a href="{{ route('super_admin.reports.create') }}" class="btn btn-outline-secondary btn-lg px-4 mr-2" style="border-radius: 12px;">
+                            <i class="fas fa-arrow-left mr-1"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg px-5" style="border-radius: 12px;">
+                            <i class="fas fa-cloud-upload-alt mr-2"></i> Save &amp; Archive Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <form id="downloadPreviewPdfForm" action="{{ route('super_admin.reports.download_preview') }}" method="POST" class="d-none">
+        @csrf
+        <input type="hidden" name="reference_no" value="{{ $reference_no }}">
+        <input type="hidden" name="start_date" value="{{ $start }}">
+        <input type="hidden" name="end_date" value="{{ $end }}">
+        <input type="hidden" name="filters" value="{{ json_encode($filters) }}">
+        <input type="hidden" name="stats" value="{{ json_encode($stats) }}">
+        <input type="hidden" name="report_type" value="{{ $type }}">
+        <input type="hidden" name="type" id="downloadTypeInput" value="pdf">
+        <input type="hidden" name="presentation_format" id="downloadFormatInput" value="{{ $activeFmt }}">
+        <input type="hidden" name="report_language" id="downloadLangInput" value="{{ $activeLang }}">
+        <input type="hidden" name="calendar_mode" id="downloadCalInput" value="{{ $activeCal }}">
+        <input type="hidden" name="admin_remarks" id="downloadRemarksInput" value="{{ $admin_notes ?? '' }}">
+    </form>
+</div>
+@endsection
+
+@section('scripts')
+<script>
+let currentPreviewFmt = "{{ $activeFmt }}";
+
+function switchPreviewFormat(fmt) {
+    currentPreviewFmt = fmt === 'letter' ? 'letter' : 'table';
+    document.querySelectorAll('.preview-pane').forEach(el => el.classList.add('d-none'));
+    const target = document.getElementById(`preview-${currentPreviewFmt}`);
+    if (target) target.classList.remove('d-none');
+
+    document.getElementById('previewFormatInput').value = currentPreviewFmt;
+    document.getElementById('downloadFormatInput').value = currentPreviewFmt;
+
+    const labelEl = document.getElementById('activeFormatLabel');
+    if (labelEl) labelEl.textContent = currentPreviewFmt === 'letter' ? 'Description' : 'Table';
+
+    document.querySelectorAll('.preview-fmt-item').forEach(item => {
+        const active = item.dataset.fmt === currentPreviewFmt;
+        item.classList.toggle('active', active);
+        item.classList.toggle('font-weight-bold', active);
+    });
+}
+
+function downloadPreview(exportType) {
+    document.getElementById('downloadTypeInput').value = exportType || 'pdf';
+    document.getElementById('downloadRemarksInput').value = document.getElementById('previewAdminRemarks').value;
+    document.getElementById('downloadPreviewPdfForm').submit();
+}
+</script>
 @endsection

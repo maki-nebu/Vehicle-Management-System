@@ -60,7 +60,7 @@
                             <div class="vms-h-dropdown-body">
                                 @if($unreadTotalCount > 0)
                                     @foreach($unreadNotifications as $n)
-                                        <a href="{{ $n->link ?? 'javascript:void(0);' }}" class="vms-h-dropdown-item">
+                                        <a href="{{ route('notification.open', $n->id) }}" class="vms-h-dropdown-item">
                                             <div class="vms-h-item-icon">
                                                 <i class="fas fa-info-circle"></i>
                                             </div>
@@ -74,7 +74,7 @@
                                     <div class="vms-h-empty">No new notifications</div>
                                 @endif
                             </div>
-                            <a href="{{ route('department.dashboard') }}" class="vms-h-dropdown-footer">View All</a>
+                            <a href="{{ route('notifications.inbox') }}" class="vms-h-dropdown-footer">View All</a>
                         </div>
                     </div>
 
@@ -103,20 +103,8 @@
                 <div class="header-profile-box dropdown">
                     @php
                         $userImage = $deptHead->profile_photo ?? $deptHead->image ?? null;
-                        $imageUrl = "https://ui-avatars.com/api/?name=".urlencode($deptHead->name ?? 'User')."&background=facc15&color=1e293b&size=128";
-                        if ($userImage) {
-                            if (strlen($userImage) > 500) {
-                                $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage);
-                            } else {
-                                if (Str::startsWith($userImage, ['http://', 'https://'])) {
-                                    $imageUrl = $userImage;
-                                } elseif (Str::startsWith($userImage, ['img/', 'assets/', 'uploads/'])) {
-                                    $imageUrl = asset($userImage);
-                                } else {
-                                    $imageUrl = asset(Str::startsWith($userImage, 'storage/') ? $userImage : 'storage/'.$userImage);
-                                }
-                            }
-                        }
+                        $imageUrl = \App\Support\ProfilePhoto::url($userImage)
+                            ?: "https://ui-avatars.com/api/?name=".urlencode($deptHead->name ?? 'User')."&background=facc15&color=1e293b&size=128";
                     @endphp
                     <a href="javascript:void(0);" class="header-profile-toggle" id="profileDropdownToggle">
                         <img src="{{ $imageUrl }}" class="header-profile-img">
@@ -138,7 +126,7 @@
                                 <span>{{ __('message.settings') }}</span>
                             </a>
                             <div class="vms-pd-divider"></div>
-                            <form action="{{ route('logout') }}" method="POST" id="logout-form-dropdown" style="display: none;">
+                            <form action="{{ !empty($deptHead->company_name) ? route('company.logout', ['company_name' => $deptHead->company_name]) : route('logout') }}" method="POST" id="logout-form-dropdown" style="display: none;">
                                 @csrf
                             </form>
                             <a href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form-dropdown').submit();" class="vms-pd-item text-danger">

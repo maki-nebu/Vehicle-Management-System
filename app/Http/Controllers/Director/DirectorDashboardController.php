@@ -230,7 +230,7 @@ class DirectorDashboardController extends Controller
         }
 
         if ($request->hasFile('profile_photo')) {
-            $path = $request->file('profile_photo')->store('profile_photos', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'profile_photos');
             $director->profile_photo = $path;
         }
 

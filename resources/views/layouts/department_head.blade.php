@@ -29,16 +29,18 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Ubuntu:wght@400;500;700&display=block" rel="stylesheet">
     
     <!-- Ethiopian Datepicker & Material DateTimePicker -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arefathi/AmharicDatepickerCalendar@master/css/jquery.calendars.picker.css">
     <link rel="stylesheet" href="/Smart/Admin/assets/plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css" />
     
     @yield('css')
+    @include('layouts.partials._theme_boot', ['themeRole' => 'department_head'])
 </head>
 
 <body class="theme-blush" data-role="department_head">
+<script>window.__vmsPaint && window.__vmsPaint();</script>
     
     <!-- Page Loader --> <!-- Removed to match admin optimization -->
 
@@ -75,7 +77,10 @@
                 </div>
             </div>
 
+            <div class="vms-page-container">
             @yield('content')
+            </div>
+            @include('layouts.partials._shell_footer')
         </section>
     </div>
 
@@ -200,5 +205,6 @@
     </script>
     @include('admin.partials._datatable_export')
     @include('layouts.partials.trip_alarm')
+@include('layouts.partials._prevent_back_after_logout')
 </body>
 </html>

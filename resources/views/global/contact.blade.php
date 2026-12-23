@@ -281,8 +281,8 @@
     <div class="container">
         <!-- Header -->
         <div class="contact-header wow fadeInUp" data-wow-delay="0.1s">
-            <h6>Support & Registration</h6>
-            <h1>Get In Touch With Us</h1>
+            <h6>{{ app()->getLocale() == 'am' ? 'ድጋፍ እና ምዝገባ' : 'Support & Registration' }}</h6>
+            <h1>{{ app()->getLocale() == 'am' ? 'ያግኙን' : 'Get In Touch With Us' }}</h1>
         </div>
 
         <div class="row g-4">
@@ -295,8 +295,8 @@
                         <div class="map-placeholder">
                             <div class="text-center">
                                 <i class="fa fa-map-marker-alt"></i>
-                                <h4 class="text-muted">Map Location</h4>
-                                <p class="text-muted">Interactive map will be displayed here</p>
+                                <h4 class="text-muted">{{ app()->getLocale() == 'am' ? 'የካርታ አካባቢ' : 'Map Location' }}</h4>
+                                <p class="text-muted">{{ app()->getLocale() == 'am' ? 'በይነተገናኝ ካርታ እዚህ ይታያል' : 'Interactive map will be displayed here' }}</p>
                             </div>
                         </div>
                     @endif
@@ -311,7 +311,7 @@
                         <div class="contact-icon">
                             <i class="fa fa-phone-alt"></i>
                         </div>
-                        <h5>Phone Number</h5>
+                        <h5>{{ app()->getLocale() == 'am' ? 'ስልክ ቁጥር' : 'Phone Number' }}</h5>
                         <p><a href="tel:{{ $setting->phone ?? '' }}">{{ $setting->phone ?? 'N/A' }}</a></p>
                     </div>
 
@@ -320,7 +320,7 @@
                         <div class="contact-icon">
                             <i class="fa fa-envelope-open"></i>
                         </div>
-                        <h5>Email Address</h5>
+                        <h5>{{ app()->getLocale() == 'am' ? 'የኢሜይል አድራሻ' : 'Email Address' }}</h5>
                         <p><a href="mailto:{{ $setting->emailInfo ?? 'info@example.com' }}">{{ $setting->emailInfo ?? 'info@example.com' }}</a></p>
                     </div>
 
@@ -329,7 +329,7 @@
                         <div class="contact-icon">
                             <i class="fa fa-share-alt"></i>
                         </div>
-                        <h5>Follow Us</h5>
+                        <h5>{{ app()->getLocale() == 'am' ? 'ይከተሉን' : 'Follow Us' }}</h5>
                         <div class="social-buttons">
                             @if(!empty($setting->facebook))
                                 <a class="social-btn" href="{{ $setting->facebook }}" target="_blank" title="Facebook">
@@ -359,10 +359,6 @@
                         </div>
                     </div>
 
-                    <!-- Support Note -->
-                    <div class="support-note">
-                        <p><strong>Need Help?</strong> For any technical difficulties or account registrations, please reach out to our support team during working hours. We're here to assist you!</p>
-                    </div>
                 </div>
             </div>
         </div>

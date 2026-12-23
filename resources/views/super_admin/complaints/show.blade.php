@@ -80,7 +80,14 @@
                                 {{ strtoupper($complaint->status) }}
                             </span>
                         </div>
-                        {{-- Mark as Resolved button removed as requested --}}
+                        @if($complaint->status !== 'resolved')
+                        <form action="{{ route('super_admin.complaints.resolve', $complaint->id) }}" method="POST" class="mr-2">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-success btn-sm btn-round">
+                                <i class="fas fa-check-circle mr-1"></i> {{ __('message.mark_as_resolved') }}
+                            </button>
+                        </form>
+                        @endif
                         <div class="dropdown d-inline-block mr-2">
                             <button class="btn btn-outline-gold dropdown-toggle btn-sm btn-round" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 <i class="fas fa-download mr-1"></i> {{ __('message.export') }}

@@ -164,6 +164,7 @@ class SettingController extends Controller
             'logo_white'       => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'logo_footer'      => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'favicon'          => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:1024',
+            'official_stamp'   => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'about_image'      => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'carousel_bg_1'    => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
             'carousel_img_1'   => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:5120',
@@ -182,23 +183,42 @@ class SettingController extends Controller
         $now  = Carbon::now()->toDateString();
 
         foreach ([
-            'logo_transparent', 'logo_white', 'logo_footer', 'favicon', 
+            'logo_transparent', 'logo_white', 'logo_footer', 'favicon', 'official_stamp', 
             'about_image', 'carousel_bg_1', 'carousel_img_1', 
             'carousel_bg_2', 'carousel_img_2', 'fact_bg_image'
         ] as $field) {
             if ($request->hasFile($field)) {
-                $file = $request->file($field);
+                try {
+                    $file = $request->file($field);
 
-                $name = $slug . '-' . $now . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
+                    // Validate file
+                    if (!$file->isValid()) {
+                        return back()->with('error', "Invalid file upload for {$field}");
+                    }
 
-                $uploadPath = public_path('uploads/Setting');
-                if (!file_exists($uploadPath)) {
-                    mkdir($uploadPath, 0777, true);
+                    $name = $slug . '-' . $now . '-' . uniqid() . '.' . $file->getClientOriginalExtension();
+
+                    $uploadPath = public_path('uploads/Setting');
+                    if (!file_exists($uploadPath)) {
+                        mkdir($uploadPath, 0777, true);
+                    }
+
+                    // Check if folder is writable
+                    if (!is_writable($uploadPath)) {
+                        return back()->with('error', "Upload folder is not writable: {$uploadPath}");
+                    }
+
+                    $file->move($uploadPath, $name);
+
+                    // Verify file was actually saved
+                    if (file_exists($uploadPath . '/' . $name)) {
+                        $setting->$field = $name;
+                    } else {
+                        return back()->with('error', "File upload failed for {$field}");
+                    }
+                } catch (\Exception $e) {
+                    return back()->with('error', "Upload error for {$field}: " . $e->getMessage());
                 }
-
-                $file->move($uploadPath, $name);
-
-                $setting->$field = $name;
             }
         }
 

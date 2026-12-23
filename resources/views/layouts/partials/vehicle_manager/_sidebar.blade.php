@@ -160,6 +160,15 @@
                 </a>
             </li>
 
+            <!-- AI Mission Control (Live Tracking) -->
+            <li>
+                <a href="{{ route('vehicle_manager.mission_control') }}"
+                   class="menu-link {{ request()->routeIs('vehicle_manager.mission_control') ? 'active' : '' }}">
+                    <i class="fas fa-satellite-dish"></i>
+                    <span>Live Tracking</span>
+                </a>
+            </li>
+
             <li class="menu-divider"></li>
 
             <!-- Fuel Management Dropdown -->
@@ -194,6 +203,35 @@
                         </a>
                     </li>
                 </ul>
+            </li>
+
+            <li class="menu-divider"></li>
+
+            <!-- Service Records -->
+            <li>
+                <a href="{{ route('vehicle_manager.service.index') }}"
+                   class="menu-link {{ request()->routeIs('vehicle_manager.service.*') ? 'active' : '' }}">
+                    <i class="fas fa-tools"></i>
+                    <span>Service Requests</span>
+                </a>
+            </li>
+
+            <!-- Maintenance Records -->
+            <li>
+                <a href="{{ route('vehicle_manager.maintenance.index') }}"
+                   class="menu-link {{ request()->routeIs('vehicle_manager.maintenance.*') ? 'active' : '' }}">
+                    <i class="fas fa-wrench"></i>
+                    <span>Maintenance Records</span>
+                </a>
+            </li>
+
+            <!-- Accident Information -->
+            <li>
+                <a href="{{ route('vehicle_manager.accident.index') }}"
+                   class="menu-link {{ request()->routeIs('vehicle_manager.accident.*') ? 'active' : '' }}">
+                    <i class="fas fa-car-crash"></i>
+                    <span>Accident Information</span>
+                </a>
             </li>
 
             <li class="menu-divider"></li>

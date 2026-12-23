@@ -2,22 +2,15 @@
 
 @section('title', __('message.chat_with') . ' ' . $admin->company_name)
 
+@section('breadcrumb')
+    <a href="{{ route('super_admin.chat.index') }}" class="bc-home">{{ __('message.chat') ?? 'Chat' }}</a>
+    <i class="fas fa-chevron-right bc-sep"></i>
+    <span class="bc-active">{{ $admin->company_name }}</span>
+@endsection
+
 @section('content')
 
-<div class="block-header">
-    <div class="row">
-        <div class="col-lg-7 col-md-6 col-sm-12">
-            <h2>{{ __('message.chat') }} - {{ $admin->company_name }}</h2>
-            <ul class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('super_admin.dashboard') }}"><i class="zmdi zmdi-home"></i> {{ __('message.home') }}</a></li>
-                <li class="breadcrumb-item"><a href="{{ route('super_admin.complaints.index') }}">{{ __('message.complaints') }}</a></li>
-                <li class="breadcrumb-item active">{{ __('message.chat') }}</li>
-            </ul>
-        </div>
-    </div>
-</div>
-
-<div class="container-fluid">
+<div class="container-fluid" style="padding-top: 10px;">
     <div class="row justify-content-center">
         <div class="col-lg-10 col-md-12">
             <div class="card modern-card chat-card-premium">
@@ -32,7 +25,7 @@
                         </div>
                     </div>
                     <div class="chat-actions">
-                        <a href="{{ route('super_admin.complaints.index') }}" class="btn btn-outline-gold btn-sm btn-round">
+                        <a href="{{ route('super_admin.chat.index') }}" class="btn btn-outline-gold btn-sm btn-round">
                             <i class="fas fa-arrow-left mr-1"></i> {{ __('message.back') }}
                         </a>
                     </div>
@@ -75,6 +68,7 @@
                                                     <form action="{{ route('super_admin.complaints.destroy', $msg->id) }}" method="POST" onsubmit="return confirm('Delete this message?');" style="display:inline;" class="ml-1">
                                                         @csrf
                                                         @method('DELETE')
+                                                        <input type="hidden" name="source" value="sent">
                                                         <button type="submit" class="text-danger border-0 bg-transparent p-0" title="Delete">
                                                             <i class="fas fa-trash-alt fa-xs"></i>
                                                         </button>

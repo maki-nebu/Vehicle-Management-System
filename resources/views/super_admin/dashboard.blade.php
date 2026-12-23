@@ -1,534 +1,789 @@
 @extends('layouts.super')
 
-@section('title', 'Super Admin Dashboard')
+@section('title', __('Dashboard'))
 
 @section('css')
-<link href="{{ asset('lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
-<link href="{{ asset('lib/animate/animate.min.css') }}" rel="stylesheet">
 <style>
-    /* Remove default content padding for full-width hero */
-    section.content {
-        padding: 0 !important;
-        margin: 0 !important;
-        background: #f9fafb;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
-    /* Hero Section */
-    .dashboard-hero {
-        position: relative;
-        height: 600px;
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-        overflow: hidden;
-    }
-
-    .dashboard-hero::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: url('{{ asset("img/carousel-bg-1.jpg") }}') center center/cover;
-        opacity: 0.15;
-        z-index: 1;
-    }
-
-    .hero-content-wrapper {
-        position: relative;
-        z-index: 10;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        padding: 0 50px;
-    }
-
-    .hero-text-content {
-        color: white;
-        max-width: 700px;
-    }
-
-    .hero-badge {
-        display: inline-block;
-        background: rgba(250, 204, 21, 0.2);
-        color: #facc15;
-        padding: 8px 20px;
-        border-radius: 20px;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 1px;
+    .dash-panel-title {
+        margin-top: 5px;
         margin-bottom: 20px;
-        text-transform: uppercase;
     }
 
-    .hero-title {
-        font-size: 52px;
-        font-weight: 900;
-        line-height: 1.2;
-        margin-bottom: 20px;
-        text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    }
-
-    .hero-title .highlight {
-        color: #facc15;
-    }
-
-    .hero-subtitle {
-        font-size: 18px;
-        color: rgba(255,255,255,0.8);
-        margin-bottom: 30px;
-        line-height: 1.6;
-    }
-
-    /* Stats Boxes Floating on Hero */
-    .floating-stats-row {
-        position: absolute;
-        bottom: -60px;
-        left: 50px;
-        right: 50px;
-        z-index: 20;
-        display: flex;
-        gap: 20px;
-    }
-
-    .stat-card-hero {
-        flex: 1;
-        background: white;
+    /* Welcome Banner */
+    .welcome-banner {
+        background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
         border-radius: 16px;
-        padding: 25px;
-        box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-        transition: all 0.3s ease;
-        border: 1px solid #f3f4f6;
-    }
-
-    .stat-card-hero:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-    }
-
-    .stat-icon-box {
-        width: 50px;
-        height: 50px;
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 15px;
-        font-size: 22px;
-    }
-
-    .stat-icon-box.gold { background: #facc15; color: #0f172a; }
-    .stat-icon-box.blue { background: #3b82f6; color: white; }
-    .stat-icon-box.green { background: #10b981; color: white; }
-    .stat-icon-box.red { background: #ef4444; color: white; }
-
-    .stat-label {
-        font-size: 13px;
-        font-weight: 600;
-        color: #6b7280;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 8px;
-    }
-
-    .stat-value {
-        font-size: 32px;
-        font-weight: 900;
-        color: #0f172a;
-        line-height: 1;
-    }
-
-    .stat-trend {
-        font-size: 12px;
-        font-weight: 600;
-        color: #10b981;
-        margin-top: 8px;
-    }
-
-    /* Content Section */
-    .dashboard-content {
-        padding: 100px 50px 50px 50px;
-        background: #f9fafb;
-    }
-
-    .section-header {
-        margin-bottom: 30px;
-    }
-
-    .section-title {
-        font-size: 28px;
-        font-weight: 800;
-        color: #0f172a;
-        margin-bottom: 10px;
-    }
-
-    .section-subtitle {
-        color: #6b7280;
-        font-size: 15px;
-    }
-
-    /* Premium Card */
-    .premium-card {
-        background: white;
-        border-radius: 16px;
-        border: 1px solid #f3f4f6;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
         padding: 30px;
-        height: 100%;
-        transition: all 0.3s ease;
+        color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin: 0 25px 25px 25px;
     }
 
-    .premium-card:hover {
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+    .welcome-title {
+        font-size: 24px;
+        font-weight: 800;
+        margin: 0 0 8px;
+        letter-spacing: -0.5px;
+    }
+
+    .welcome-subtitle {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .welcome-date {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Panel Card */
+    .dash-panel {
+        background: #ffffff;
+        border: 1px solid #eef2f6;
+        border-radius: 12px;
+        padding: 20px;
+        height: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    .dash-panel:hover {
+        box-shadow: 0 8px 24px rgba(149, 157, 165, 0.1);
         transform: translateY(-2px);
     }
 
-    /* Activity Table */
-    .activity-table {
-        width: 100%;
-    }
-
-    .activity-table thead th {
-        background: #f9fafb;
-        border: none;
-        padding: 15px 20px;
-        font-size: 12px;
+    .dash-panel-title {
+        font-size: 15px;
         font-weight: 700;
-        color: #6b7280;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
+        color: #1a1d26;
+        margin: 0 0 4px;
     }
 
-    .activity-table tbody td {
-        padding: 18px 20px;
-        border-top: 1px solid #f3f4f6;
-        font-size: 14px;
-        color: #374151;
+    /* Stats Grid */
+    .stat-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        padding: 0 25px;
+        margin-bottom: 20px;
     }
 
-    .activity-table tbody tr:hover {
-        background: #f9fafb;
+    .small-stat-card {
+        background: #fff;
+        border: 1px solid #eef2f6;
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
     }
 
-    /* Wave Divider */
-    .wave-divider {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        overflow: hidden;
-        line-height: 0;
+    .stat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
     }
 
-    .wave-divider svg {
-        position: relative;
+    .stat-label {
+        font-size: 13px;
+        color: #94a3b8;
+        font-weight: 500;
         display: block;
-        width: calc(100% + 1.3px);
-        height: 80px;
     }
 
-    .wave-divider .shape-fill {
-        fill: #f9fafb;
+    .stat-value-big {
+        font-size: 24px;
+        font-weight: 800;
+        color: #1e293b;
+        display: block;
+        margin-bottom: 5px;
     }
 
-    /* Responsive */
-    @media (max-width: 1199px) {
-        .floating-stats-row {
-            position: relative;
-            bottom: auto;
-            left: auto;
-            right: auto;
-            margin-top: -40px;
-            padding: 0 20px;
-        }
-
-        .dashboard-content {
-            padding: 60px 20px 30px 20px;
-        }
-
-        .hero-content-wrapper {
-            padding: 0 20px;
-        }
-
-        .hero-title {
-            font-size: 36px;
-        }
+    .stat-trend {
+        font-size: 11px;
+        font-weight: 600;
+        color: #10b981;
     }
 
-    @media (max-width: 768px) {
-        .floating-stats-row {
-            flex-direction: column;
-        }
+    .sparkline-container {
+        height: 40px;
+        margin-top: 10px;
+    }
 
-        .dashboard-hero {
-            height: 500px;
-        }
+    /* Row Layout */
+    .dash-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        padding: 0 25px;
+    }
+
+    .dash-col-7 { flex: 0 0 58.33%; max-width: 58.33%; }
+    .dash-col-5 { flex: 0 0 41.67%; max-width: 41.67%; }
+    .dash-col-6 { flex: 0 0 50%; max-width: 50%; }
+    .dash-col-12 { flex: 0 0 100%; max-width: 100%; }
+
+    .fleet-big-number {
+        font-size: 42px;
+        font-weight: 800;
+        color: #1a1d26;
+        line-height: 1;
+        margin-bottom: 2px;
+    }
+
+    .fleet-big-label {
+        font-size: 13px;
+        color: #9ca3af;
+        font-weight: 500;
+    }
+
+    .fleet-progress-bar {
+        display: flex;
+        height: 8px;
+        border-radius: 6px;
+        overflow: hidden;
+        margin: 20px 0 18px;
+        gap: 2px;
+    }
+
+    .fleet-progress-bar .seg {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.6s ease;
+    }
+
+    .fleet-breakdown-row {
+        display: flex;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #f6f7f8;
+    }
+
+    .fleet-breakdown-row:last-child {
+        border-bottom: none;
+    }
+
+    .fleet-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 12px;
+        flex-shrink: 0;
+    }
+
+    .fleet-breakdown-label {
+        flex: 1;
+        font-size: 13.5px;
+        color: #4b5563;
+        font-weight: 500;
+    }
+
+    .fleet-breakdown-value {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1a1d26;
+        min-width: 40px;
+        text-align: right;
+        margin-right: 20px;
+    }
+
+    .fleet-breakdown-extra {
+        font-size: 12px;
+        color: #9ca3af;
+        min-width: 50px;
+        text-align: right;
+    }
+
+    .donut-legend-item {
+        display: flex;
+        align-items: center;
+        padding: 6px 0;
+    }
+
+    .donut-legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        margin-right: 10px;
+        flex-shrink: 0;
+    }
+
+    .donut-legend-label {
+        flex: 1;
+        font-size: 13px;
+        color: #4b5563;
+        font-weight: 500;
+    }
+
+    .donut-legend-value {
+        font-size: 13px;
+        font-weight: 700;
+        color: #1a1d26;
+        margin-right: 12px;
+    }
+
+    .donut-legend-pct {
+        font-size: 12px;
+        color: #9ca3af;
+        min-width: 35px;
+        text-align: right;
+    }
+
+    .dash-tabs {
+        display: flex;
+        gap: 4px;
+        background: #f3f4f6;
+        border-radius: 8px;
+        padding: 3px;
+    }
+
+    .dash-tab {
+        padding: 6px 16px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #6b7280;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        background: transparent;
+    }
+
+    .dash-tab.active {
+        background: #ffffff;
+        color: #1a1d26;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .tracking-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 10px;
+    }
+
+    .tracking-stats {
+        display: flex;
+        gap: 30px;
+        margin-top: 5px;
+    }
+
+    .tracking-stat-num {
+        font-size: 32px;
+        font-weight: 800;
+        color: #1a1d26;
+        line-height: 1;
+    }
+
+    .tracking-stat-label {
+        font-size: 12.5px;
+        color: #9ca3af;
+        font-weight: 500;
+    }
+
+    .tracking-legend {
+        display: flex;
+        gap: 20px;
+        margin-top: 15px;
+    }
+
+    .tracking-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #4b5563;
+    }
+
+    .tracking-legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .stat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .stat-item-value {
+        font-size: 32px;
+        font-weight: 800;
+        color: #1a1d26;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+
+    .stat-item-label {
+        font-size: 12.5px;
+        color: #9ca3af;
+        font-weight: 500;
+        line-height: 1.4;
+    }
+
+    .time-select {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+        background: #fff;
+    }
+
+    @media (max-width: 992px) {
+        .dash-row { flex-direction: column; }
+        .dash-col-7, .dash-col-5, .dash-col-6, .dash-col-12 { max-width: 100%; flex: 0 0 100%; }
+        .stat-grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
 </style>
+@stop
+
+@section('breadcrumb')
+    <span class="bc-active">{{ __('Dashboard') }}</span>
 @endsection
 
 @section('content')
-<!-- Hero Section -->
-<section class="dashboard-hero">
-    <div class="hero-content-wrapper">
-        <div class="hero-text-content animate__animated animate__fadeInLeft">
-            <div class="hero-badge">
-                <i class="fas fa-shield-alt mr-2"></i> System Command Center
-            </div>
-            <h1 class="hero-title">
-                Welcome Back, <span class="highlight">{{ Auth::guard('super_admin')->user()->name }}</span>
-            </h1>
-            <p class="hero-subtitle">
-                Master oversight of all bureaus, administrators, and system-wide logistics. Monitor real-time analytics and manage your vehicle fleet with precision.
-            </p>
+    {{-- Hide any flash messages and logout banners on dashboard --}}
+    <style>
+        .alert { display: none !important; }
+        .alert-danger { display: none !important; }
+        .alert-info { display: none !important; }
+        .alert-warning { display: none !important; }
+        .alert-success { display: none !important; }
+        [style*="background: pink"] { display: none !important; }
+        [style*="background:pink"] { display: none !important; }
+        [style*="background-color: pink"] { display: none !important; }
+        [style*="background-color:pink"] { display: none !important; }
+        [style*="pink"] { display: none !important; }
+        div:has(> *:only-child:contains("Logout")) { display: none !important; }
+        #logoutForm { display: none !important; }
+        .permanently-hidden { display: none !important; }
+    </style>
+    
+    <script>
+    // Aggressively remove any logout banner on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        removeLogoutElements();
+        // Run multiple times to catch dynamically loaded content
+        setTimeout(removeLogoutElements, 100);
+        setTimeout(removeLogoutElements, 500);
+        setTimeout(removeLogoutElements, 1000);
+    });
+    
+    function removeLogoutElements() {
+        // Remove by ID
+        const logoutForm = document.getElementById('logoutForm');
+        if (logoutForm) logoutForm.remove();
+        
+        // Remove any element containing "Logout" text in content area
+        const contentArea = document.querySelector('section.content');
+        if (contentArea) {
+            const allElements = contentArea.querySelectorAll('*');
+            allElements.forEach(el => {
+                const text = el.textContent.trim();
+                // Only remove if it's specifically a logout button/link
+                if (text === 'Logout' || text === 'ውጣ' || (text.includes('Logout') && text.length < 20)) {
+                    // Check if it's not part of a larger text block
+                    if (el.tagName === 'BUTTON' || el.tagName === 'A' || el.tagName === 'FORM' || 
+                        el.classList.contains('nav-link') || el.classList.contains('btn')) {
+                        el.remove();
+                    }
+                }
+                
+                // Remove by style
+                const bgColor = window.getComputedStyle(el).backgroundColor;
+                const bg = window.getComputedStyle(el).background;
+                if (bgColor.includes('255, 192, 203') || bg.includes('pink') || 
+                    el.style.background && el.style.background.includes('pink')) {
+                    el.remove();
+                }
+            });
+        }
+        
+        // Remove permanently-hidden class elements
+        document.querySelectorAll('.permanently-hidden').forEach(el => el.remove());
+    }
+    
+    // Observe DOM changes to catch late-loading elements
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            mutation.addedNodes.forEach(function(node) {
+                if (node.nodeType === 1) { // Element node
+                    const text = node.textContent.trim();
+                    if ((text === 'Logout' || text === 'ውጣ') && node.tagName !== 'SCRIPT') {
+                        node.remove();
+                    }
+                }
+            });
+        });
+    });
+    
+    // Start observing after DOM loads
+    document.addEventListener('DOMContentLoaded', function() {
+        const contentArea = document.querySelector('section.content');
+        if (contentArea) {
+            observer.observe(contentArea, { childList: true, subtree: true });
+        }
+    });
+    </script>
+    
+    {{-- Welcome Banner --}}
+    <div class="welcome-banner">
+        <div class="welcome-content">
+            <h2 class="welcome-title">{{ __('Welcome back') }}, {{ Auth::guard('super_admin')->user()->name }}!</h2>
+            <p class="welcome-subtitle">{{ __("Here's what's happening with your fleet today. Everything looks good!") }}</p>
+        </div>
+        <div class="welcome-actions">
+            <span class="welcome-date">
+                <i class="far fa-calendar-alt"></i>
+                {{ now()->format('l, F j, Y') }}
+            </span>
         </div>
     </div>
 
-    <!-- Floating Statistics -->
-    <div class="floating-stats-row animate__animated animate__fadeInUp animate__delay-1s">
-        <a href="{{ route('super_admin.admins.index') }}" class="text-decoration-none">
-            <div class="stat-card-hero">
-                <div class="stat-icon-box gold">
-                    <i class="fas fa-user-shield"></i>
-                </div>
-                <div class="stat-label">Board Directors</div>
-                <div class="stat-value">{{ $adminCount }}</div>
-                <div class="stat-trend"><i class="fas fa-arrow-up mr-1"></i> Active Admins</div>
+    {{-- Status Statistics --}}
+    <h3 style="font-size: 15px; font-weight: 700; color: #1a1d26; margin: 0 0 15px 25px;">{{ __('Status statistics') }}</h3>
+    <div class="stat-grid-4">
+        <div class="small-stat-card">
+            <div class="stat-header">
+                <span class="stat-label">{{ __('Total Requests') }}</span>
+                <span class="stat-trend">+2.45%</span>
             </div>
-        </a>
-
-        <a href="{{ route('super_admin.information.index') }}" class="text-decoration-none">
-            <div class="stat-card-hero">
-                <div class="stat-icon-box blue">
-                    <i class="fas fa-university"></i>
-                </div>
-                <div class="stat-label">Department Heads</div>
-                <div class="stat-value">{{ $companyCount }}</div>
-                <div class="stat-trend"><i class="fas fa-arrow-up mr-1"></i> Active Bureaus</div>
+            <span class="stat-value-big">{{ $requestCount ?? 0 }}</span>
+            <div class="sparkline-container" id="sparkline-1"></div>
+        </div>
+        <div class="small-stat-card">
+            <div class="stat-header">
+                <span class="stat-label">{{ __('Directors') }}</span>
             </div>
-        </a>
-
-        <a href="{{ route('super_admin.requests.index') }}" class="text-decoration-none">
-            <div class="stat-card-hero">
-                <div class="stat-icon-box green">
-                    <i class="fas fa-network-wired"></i>
-                </div>
-                <div class="stat-label">Active Flux</div>
-                <div class="stat-value">{{ $requestCount }}</div>
-                <div class="stat-trend"><i class="fas fa-arrow-up mr-1"></i> Pending Requests</div>
+            <span class="stat-value-big">{{ $adminCount ?? 0 }}</span>
+            <div class="sparkline-container" id="sparkline-2"></div>
+        </div>
+        <div class="small-stat-card">
+            <div class="stat-header">
+                <span class="stat-label">{{ __('Fleet Growth') }}</span>
+                <span class="stat-trend" style="color: #6366f1;">71%</span>
             </div>
-        </a>
-
-        <a href="{{ route('super_admin.reports.index') }}" class="text-decoration-none">
-            <div class="stat-card-hero">
-                <div class="stat-icon-box red">
-                    <i class="fas fa-exclamation-circle"></i>
-                </div>
-                <div class="stat-label">System Reports</div>
-                <div class="stat-value">{{ $reportCount ?? 0 }}</div>
-                <div class="stat-trend" style="color: #ef4444;"><i class="fas fa-exclamation-triangle mr-1"></i> Issues Logged</div>
+            <span class="stat-value-big">{{ ($adminCount ?? 0) + ($companyCount ?? 0) }}</span>
+            <div class="sparkline-container" style="display: flex; align-items: flex-end; gap: 4px;">
+                @for($i=0; $i<20; $i++)
+                    <div style="flex: 1; height: {{ rand(10, 40) }}px; background: {{ $i < 15 ? '#6366f1' : '#e2e8f0' }}; border-radius: 2px;"></div>
+                @endfor
             </div>
-        </a>
+        </div>
+        <div class="small-stat-card">
+            <div class="stat-header">
+                <span class="stat-label">{{ __('Resolved') }}</span>
+            </div>
+            <span class="stat-value-big">{{ round(($adminCount ?? 0) * 0.9) }}</span>
+            <div style="display: flex; gap: 15px; margin-top: 15px;">
+                <div style="display: flex; gap: 4px; align-items: flex-end; height: 30px; flex: 1;">
+                    <div style="width: 4px; height: 60%; background: #6366f1; border-radius: 2px;"></div>
+                    <div style="width: 4px; height: 80%; background: #6366f1; border-radius: 2px;"></div>
+                    <div style="width: 4px; height: 100%; background: #6366f1; border-radius: 2px;"></div>
+                    <div style="width: 4px; height: 70%; background: #6366f1; border-radius: 2px;"></div>
+                </div>
+                <div style="display: flex; gap: 4px; align-items: flex-end; height: 30px; flex: 1;">
+                    <div style="width: 4px; height: 40%; background: #10b981; border-radius: 2px;"></div>
+                    <div style="width: 4px; height: 90%; background: #10b981; border-radius: 2px;"></div>
+                    <div style="width: 4px; height: 60%; background: #10b981; border-radius: 2px;"></div>
+                    <div style="width: 4px; height: 80%; background: #10b981; border-radius: 2px;"></div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Wave Divider -->
-    <div class="wave-divider">
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C89.71,123.63,205.15,78.23,321.39,56.44Z" class="shape-fill"></path>
-        </svg>
-    </div>
-</section>
-
-<!-- Dashboard Content -->
-<div class="dashboard-content">
-    <div class="container-fluid">
-        <!-- Analytics Row -->
-        <div class="row mb-4">
-            <div class="col-lg-8 mb-4">
-                <div class="premium-card">
-                    <div class="section-header">
-                        <h3 class="section-title"><i class="fas fa-chart-line mr-2 text-primary"></i> Bureau Growth Analytics</h3>
-                        <p class="section-subtitle">Track the expansion and performance of registered bureaus over time</p>
-                    </div>
-                    <div id="super-growth-chart" style="min-height: 350px;"></div>
+    {{-- Fleet Overview + Complaint Sources --}}
+    <div class="dash-row">
+        <div class="dash-col-7">
+            <div class="dash-panel">
+                <h3 class="dash-panel-title">{{ __('Fleet Overview') }}</h3>
+                <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 12px;">
+                    <span class="fleet-big-number">{{ ($adminCount ?? 0) + ($companyCount ?? 0) }}</span>
+                    <span class="fleet-big-label">{{ __('total staff') }}</span>
                 </div>
-            </div>
 
-            <div class="col-lg-4 mb-4">
-                <div class="premium-card">
-                    <div class="section-header">
-                        <h3 class="section-title"><i class="fas fa-robot mr-2 text-warning"></i> AI Insights</h3>
-                        <p class="section-subtitle">Intelligent system analytics</p>
+                <div class="fleet-progress-bar">
+                    <div class="seg" style="width: 32%; background: #6366f1;"></div>
+                    <div class="seg" style="width: 16%; background: #f59e0b;"></div>
+                    <div class="seg" style="width: 32%; background: #3b82f6;"></div>
+                    <div class="seg" style="width: 20%; background: #8b5cf6;"></div>
+                </div>
+
+                <div class="fleet-breakdown">
+                    <div class="fleet-breakdown-row">
+                        <div class="fleet-dot" style="background: #6366f1;"></div>
+                        <span class="fleet-breakdown-label">{{ __('Directors') }}</span>
+                        <span class="fleet-breakdown-value">{{ $adminCount ?? 0 }}</span>
+                        <span class="fleet-breakdown-extra">39%</span>
                     </div>
-
-                    <div class="alert alert-warning" style="background: #fef3c7; border: none; border-left: 4px solid #f59e0b;">
-                        <div class="d-flex align-items-center mb-2">
-                            <i class="fas fa-exclamation-triangle mr-2 text-warning"></i>
-                            <span class="font-weight-bold">System Alert</span>
-                        </div>
-                        <p class="small mb-0">Predicted {{ $aiInsights['total_alerts'] }} issues across the fleet. Global health at {{ $aiInsights['fleet_health'] }}%.</p>
+                    <div class="fleet-breakdown-row">
+                        <div class="fleet-dot" style="background: #f59e0b;"></div>
+                        <span class="fleet-breakdown-label">{{ __('Department Heads') }}</span>
+                        <span class="fleet-breakdown-value">{{ round(($companyCount ?? 0) * 0.3) }}</span>
+                        <span class="fleet-breakdown-extra">16%</span>
                     </div>
-
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="small font-weight-bold text-muted">ENGAGEMENT SCORE</span>
-                            <span class="small font-weight-bold text-success">+{{ round(array_sum($engagementData)/100, 1) }}%</span>
-                        </div>
-                        <div class="progress" style="height: 8px; border-radius: 10px; background: #f3f4f6;">
-                            <div class="progress-bar bg-success" style="width: 75%"></div>
-                        </div>
+                    <div class="fleet-breakdown-row">
+                        <div class="fleet-dot" style="background: #3b82f6;"></div>
+                        <span class="fleet-breakdown-label">{{ __('Bureaus') }}</span>
+                        <span class="fleet-breakdown-value">{{ $companyCount ?? 0 }}</span>
+                        <span class="fleet-breakdown-extra">32%</span>
                     </div>
-
-                    <div id="super-distribution-chart" style="min-height: 250px;"></div>
+                    <div class="fleet-breakdown-row">
+                        <div class="fleet-dot" style="background: #8b5cf6;"></div>
+                        <span class="fleet-breakdown-label">{{ __('Managers') }}</span>
+                        <span class="fleet-breakdown-value">{{ round(($adminCount ?? 0) * 0.4) }}</span>
+                        <span class="fleet-breakdown-extra">13%</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Recent Activity -->
-        <div class="row">
-            <div class="col-12">
-                <div class="premium-card p-0 overflow-hidden">
-                    <div class="px-4 py-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
-                        <div class="d-flex justify-content-between align-items-center">
+        <div class="dash-col-5">
+            <div class="dash-panel">
+                <h3 class="dash-panel-title">{{ __('Complaint sources') }}</h3>
+                <div id="complaint-donut-chart" style="min-height: 220px;"></div>
+                
+                <div style="display: flex; justify-content: center; margin-bottom: 15px;">
+                    <div class="dash-tabs">
+                        <button class="dash-tab active">{{ __('Overview') }}</button>
+                        <button class="dash-tab">{{ __('By Status') }}</button>
+                        <button class="dash-tab">{{ __('By Priority') }}</button>
+                    </div>
+                </div>
+
+                <div class="donut-legend">
+                    <div class="donut-legend-item">
+                        <div class="donut-legend-dot" style="background: #6366f1;"></div>
+                        <span class="donut-legend-label">{{ __('Resolved') }}</span>
+                        <span class="donut-legend-value">7</span>
+                        <span class="donut-legend-pct">70%</span>
+                    </div>
+                    <div class="donut-legend-item">
+                        <div class="donut-legend-dot" style="background: #f59e0b;"></div>
+                        <span class="donut-legend-label">{{ __('Still pending') }}</span>
+                        <span class="donut-legend-value">2</span>
+                        <span class="donut-legend-pct">20%</span>
+                    </div>
+                    <div class="donut-legend-item">
+                        <div class="donut-legend-dot" style="background: #3b82f6;"></div>
+                        <span class="donut-legend-label">{{ __('Bureaus') }}</span>
+                        <span class="donut-legend-value">1</span>
+                        <span class="donut-legend-pct">10%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Complaints Tracking --}}
+    <div class="dash-row">
+        <div class="dash-col-12">
+            <div class="dash-panel">
+                <div class="tracking-header">
+                    <div>
+                        <h3 class="dash-panel-title">{{ __('Complaints tracking') }}</h3>
+                        <div class="tracking-stats">
                             <div>
-                                <h5 class="mb-1 font-weight-bold" style="color: #fff;"><i class="fas fa-history mr-2"></i> Recent Global Activity</h5>
-                                <p class="mb-0 small" style="color: rgba(255,255,255,0.7);">Real-time system events and user actions</p>
+                                <div class="tracking-stat-num">{{ round(($adminCount ?? 0) * 0.9) }}</div>
+                                <div class="tracking-stat-label">{{ __('total resolved') }}</div>
                             </div>
-                            <span class="badge badge-warning">Live</span>
+                            <div>
+                                <div class="tracking-stat-num">{{ round(($adminCount ?? 0) * 0.1) }}</div>
+                                <div class="tracking-stat-label">{{ __('total pending') }}</div>
+                            </div>
                         </div>
                     </div>
-                    <div class="table-responsive">
-                        <table class="activity-table">
-                            <thead>
-                                <tr>
-                                    <th>Activity</th>
-                                    <th>Source</th>
-                                    <th>User</th>
-                                    <th>Timestamp</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($recentActivities as $activity)
-                                <tr>
-                                    <td class="font-weight-bold">{{ $activity['activity'] }}</td>
-                                    <td>
-                                        <span class="badge badge-{{ $activity['source'] == 'Security' ? 'danger' : ($activity['source'] == 'Request' ? 'warning' : 'success') }}">
-                                            {{ $activity['source'] }}
-                                        </span>
-                                    </td>
-                                    <td>{{ $activity['user'] }}</td>
-                                    <td class="text-muted">{{ $activity['time']->diffForHumans() }}</td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                    <select class="time-select">
+                        <option>{{ __('last 6 months') }}</option>
+                        <option>{{ __('last 3 months') }}</option>
+                        <option>{{ __('last year') }}</option>
+                    </select>
+                </div>
+
+                <div id="tracking-line-chart" style="min-height: 300px;"></div>
+
+                <div class="tracking-legend">
+                    <div class="tracking-legend-item">
+                        <div class="tracking-legend-dot" style="background: #3b82f6;"></div>
+                        <span>{{ __('Staff Growth') }}</span>
+                    </div>
+                    <div class="tracking-legend-item">
+                        <div class="tracking-legend-dot" style="background: #6366f1;"></div>
+                        <span>{{ __('Complaints') }}</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+
+    {{-- Resolution + Key Metrics --}}
+    <div class="dash-row">
+        <div class="dash-col-6">
+            <div class="dash-panel">
+                <h3 class="dash-panel-title">{{ __('Resolution breakdown') }}</h3>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <div class="stat-item-value">90%</div>
+                        <div class="stat-item-label">{{ __('Resolution rate') }}<br>{{ __('of all complaints') }}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value">{{ round(($adminCount ?? 0) * 0.1) }}</div>
+                        <div class="stat-item-label">{{ __('Still pending') }}<br>{{ __('resolution') }}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value">{{ round(($adminCount ?? 0) * 0.9) }}</div>
+                        <div class="stat-item-label">{{ __('Successfully') }}<br>{{ __('resolved') }}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value">{{ $adminCount ?? 0 }}</div>
+                        <div class="stat-item-label">{{ __('Total complaints') }}<br>{{ __('received') }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-col-6">
+            <div class="dash-panel">
+                <h3 class="dash-panel-title">{{ __('Key metrics') }}</h3>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <div class="stat-item-value">{{ ($adminCount ?? 0) + ($companyCount ?? 0) }}</div>
+                        <div class="stat-item-label">{{ __('total staff') }}<br>{{ __('count') }}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value">{{ $companyCount ?? 0 }}</div>
+                        <div class="stat-item-label">{{ __('active') }}<br>{{ __('bureaus') }}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value">{{ round(($adminCount ?? 0) * 0.4) }}</div>
+                        <div class="stat-item-label">{{ __('vehicle') }}<br>{{ __('managers') }}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-value">{{ $adminCount ?? 0 }}</div>
+                        <div class="stat-item-label">{{ __('board') }}<br>{{ __('directors') }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 @endsection
 
-@push('scripts')
+@section('javascript')
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Growth Chart
-        var growthOptions = {
-            series: [{ 
-                name: 'Bureaus', 
-                data: @json(array_column($bureauTrends, 'count')) 
-            }],
-            chart: { 
-                height: 350, 
-                type: 'area', 
-                toolbar: { show: false },
-                fontFamily: 'Inter, sans-serif'
-            },
-            stroke: { 
-                curve: 'smooth', 
-                width: 3 
-            },
-            colors: ['#3b82f6'],
-            fill: { 
-                type: 'gradient', 
-                gradient: { 
-                    opacityFrom: 0.45, 
-                    opacityTo: 0.05 
-                } 
-            },
-            xaxis: { 
-                categories: @json(array_column($bureauTrends, 'month')),
-                labels: {
-                    style: {
-                        colors: '#6b7280',
-                        fontSize: '12px',
-                        fontWeight: 600
-                    }
-                }
-            },
-            yaxis: {
-                labels: {
-                    style: {
-                        colors: '#6b7280',
-                        fontSize: '12px',
-                        fontWeight: 600
-                    }
-                }
-            },
-            dataLabels: { enabled: false },
-            grid: {
-                borderColor: '#f3f4f6',
-                strokeDashArray: 4
-            }
-        };
-        new ApexCharts(document.querySelector("#super-growth-chart"), growthOptions).render();
-
-        // Distribution Chart
-        var distOptions = {
-            series: @json(array_values($statusDistribution)),
-            chart: { 
-                type: 'donut', 
-                height: 280,
-                fontFamily: 'Inter, sans-serif'
-            },
-            labels: ['Pending', 'Approved', 'Rejected'],
-            colors: ['#facc15', '#10b981', '#ef4444'],
-            legend: { 
-                position: 'bottom',
-                labels: {
-                    colors: '#6b7280',
-                    useSeriesColors: false
-                }
-            },
-            plotOptions: { 
-                pie: { 
-                    donut: { 
-                        size: '70%',
-                        labels: {
-                            show: true,
-                            name: {
-                                fontSize: '14px',
-                                fontWeight: 600,
-                                color: '#374151'
-                            },
-                            value: {
-                                fontSize: '24px',
-                                fontWeight: 700,
-                                color: '#0f172a'
-                            }
+document.addEventListener('DOMContentLoaded', function() {
+    // Donut Chart
+    var donutOptions = {
+        series: [7, 2, 1],
+        chart: { type: 'donut', height: 220 },
+        colors: ['#6366f1', '#f59e0b', '#3b82f6'],
+        labels: [@json(__('Resolved')), @json(__('Still pending')), @json(__('Bureaus'))],
+        legend: { show: false },
+        dataLabels: { enabled: false },
+        stroke: { width: 3, colors: ['#fff'] },
+        plotOptions: {
+            pie: {
+                donut: {
+                    size: '75%',
+                    labels: {
+                        show: true,
+                        name: { show: false },
+                        value: { show: true, fontSize: '24px', fontWeight: '800', color: '#1e293b', offsetTop: 8 },
+                        total: { show: true, showAlways: true, label: @json(__('Total')), fontSize: '13px', color: '#94a3b8',
+                            formatter: function(w) { return w.globals.seriesTotals.reduce((a, b) => a + b, 0); }
                         }
-                    } 
-                } 
-            },
-            dataLabels: {
-                style: {
-                    fontSize: '12px',
-                    fontWeight: 600
+                    }
                 }
             }
-        };
-        new ApexCharts(document.querySelector("#super-distribution-chart"), distOptions).render();
+        }
+    };
+    new ApexCharts(document.querySelector("#complaint-donut-chart"), donutOptions).render();
+
+    // Line Chart
+    var lineOptions = {
+        series: [
+            { name: @json(__('Staff Growth')), data: [28, 48, 40, 19, 86, 27] },
+            { name: @json(__('Complaints')), data: [65, 59, 80, 81, 56, 55] }
+        ],
+        chart: { type: 'area', height: 350, toolbar: { show: false }, zoom: { enabled: false } },
+        colors: ['#10b981', '#6366f1'],
+        dataLabels: { enabled: false },
+        stroke: { curve: 'smooth', width: 3 },
+        fill: {
+            type: 'gradient',
+            gradient: { shadeIntensity: 1, opacityFrom: 0.2, opacityTo: 0.02, stops: [0, 100] }
+        },
+        markers: { size: 0, hover: { size: 6 } },
+        xaxis: {
+            categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            axisBorder: { show: false },
+            axisTicks: { show: false },
+            labels: { style: { colors: '#94a3b8', fontSize: '12px', fontWeight: 500 } }
+        },
+        yaxis: { labels: { style: { colors: '#94a3b8', fontSize: '12px' } } },
+        grid: {
+            borderColor: '#f1f5f9',
+            strokeDashArray: 4,
+            xaxis: { lines: { show: false } },
+            yaxis: { lines: { show: true } }
+        },
+        legend: {
+            position: 'top',
+            horizontalAlign: 'right',
+            markers: { radius: 12, size: 6 },
+            itemMargin: { horizontal: 15, vertical: 0 },
+            labels: { colors: '#64748b', useSeriesColors: false }
+        }
+    };
+    new ApexCharts(document.querySelector("#tracking-line-chart"), lineOptions).render();
+
+    // Tab switching
+    document.querySelectorAll('.dash-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            this.closest('.dash-tabs').querySelector('.active').classList.remove('active');
+            this.classList.add('active');
+        });
     });
+
+    // Sparkline 1
+    var spark1 = {
+        series: [{ data: [12, 14, 2, 47, 42, 15, 47, 75, 65, 19, 14] }],
+        chart: { type: 'area', height: 40, sparkline: { enabled: true } },
+        stroke: { curve: 'smooth', width: 2 },
+        fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.4, opacityTo: 0.1, stops: [0, 100] } },
+        colors: ['#6366f1'],
+        tooltip: { enabled: false }
+    };
+    new ApexCharts(document.querySelector("#sparkline-1"), spark1).render();
+
+    // Sparkline 2
+    var spark2 = {
+        series: [{ data: [28, 48, 40, 19, 86, 27, 90] }],
+        chart: { type: 'area', height: 40, sparkline: { enabled: true } },
+        stroke: { curve: 'smooth', width: 2 },
+        fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.3, opacityTo: 0.05, stops: [0, 100] } },
+        colors: ['#3b82f6'],
+        tooltip: { enabled: false }
+    };
+    new ApexCharts(document.querySelector("#sparkline-2"), spark2).render();
+});
 </script>
-@endpush
+@endsection

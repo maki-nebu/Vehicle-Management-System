@@ -39,6 +39,7 @@ class AuthController extends Controller
         }
 
         $credentials = $request->only('email', 'password');
+        $remember = $request->has('remember');
         
         // Detect context: Is it the Global Admin site login?
         $loginType = $request->input('login_type');
@@ -54,20 +55,24 @@ class AuthController extends Controller
 
         if ($isGlobalSite) {
             // GLOBAL SITE: Only Super Admin allowed
-            if (Auth::guard('super_admin')->attempt($credentials)) {
+            if (Auth::guard('super_admin')->attempt($credentials, $remember)) {
+                $request->session()->regenerate();
+                $request->session()->put('last_activity', time());
                 RateLimiter::clear($throttleKey);
                 return redirect()->route('super_admin.dashboard');
             }
 
             // ADMIN Not allowed here - strict mode
-            if (Auth::guard('admin')->attempt($credentials)) {
+            if (Auth::guard('admin')->attempt($credentials, $remember)) {
                 Auth::guard('admin')->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
                 RateLimiter::hit($throttleKey);
                 return back()->with('error', 'Company Admins must login via their Company Page.');
             }
             
             RateLimiter::hit($throttleKey);
-            return back()->with('error', 'Only Super Admins are allowed to login here.');
+            return back()->with('error', 'Invalid username or password.');
         } else {
             // COMPANY SITE: Actors + Admin allowed
             $guards = [
@@ -80,16 +85,20 @@ class AuthController extends Controller
             ];
 
             foreach ($guards as $guard => $routeName) {
-                if (Auth::guard($guard)->attempt($credentials)) {
+                if (Auth::guard($guard)->attempt($credentials, $remember)) {
                     $user = Auth::guard($guard)->user();
                     
                     // SECURITY CHECK: Ensure user belongs to THIS company site
                     if (strtolower($user->company_name) === strtolower($company_name)) {
+                        $request->session()->regenerate();
+                        $request->session()->put('last_activity', time());
                         RateLimiter::clear($throttleKey);
                         return redirect()->route($routeName, ['company_name' => $user->company_name]);
                     } else {
                         // User exists but belongs to a different company
                         Auth::guard($guard)->logout();
+                        $request->session()->invalidate();
+                        $request->session()->regenerateToken();
                         RateLimiter::hit($throttleKey);
                         return back()->with('error', 'These credentials do not belong to this organization.');
                     }

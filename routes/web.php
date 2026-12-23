@@ -2,6 +2,7 @@
 
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileMediaController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\VehicleRequestController;
 use App\Http\Controllers\Admin\DirectorController;
@@ -52,16 +53,25 @@ use App\Http\Controllers\Admin\VehicleManagerController;
 use App\Http\Controllers\VehicleManager\VehicleManagerDashboardController;
 use App\Http\Controllers\VehicleManager\DirectorCarAssignmentController;
 
+// Profile photos are stored in public/uploads and storage/app/public.
+// This route serves them when the storage link is missing on another computer.
+Route::get('/storage/{path}', [ProfileMediaController::class, 'show'])
+    ->where('path', '.*')
+    ->name('profile.media');
+
 // ========================================
 // GLOBAL & AUTH ROUTES
 // ========================================
 
 // Localization
 Route::get('/localization/{lang}', function ($lang) {
+    if (!in_array($lang, \App\Services\JsonTranslation::supportedLocales(), true)) {
+        abort(400, 'Invalid locale');
+    }
     session(['locale' => $lang]);
     session(['lang_code' => $lang]);
     app()->setLocale($lang);
-    return redirect()->back();
+    return redirect()->back()->withCookie(cookie('vms_locale', $lang, 60 * 24 * 365, '/'));
 });
 Route::get('/locale/{locale}', [LocaleController::class, 'switch'])->name('locale.switch');
 
@@ -77,33 +87,23 @@ Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEm
 Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 Route::post('password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
 
-// Password Recovery Routes (Global/Super Admin Context)
-// IMPORTANT: These specific routes MUST be registered before the catch-all company route
-Route::get('/forgot-password', [SecurityQuestionController::class, 'showRecoveryChoice'])->name('password.recovery');
+// Security Question Password Reset (Company Context)
+Route::prefix('{company_name}')->group(function() {
+    Route::get('/identify', [SecurityQuestionController::class, 'showIdentifyForm'])->name('company.security.identify');
+    Route::post('/identify', [SecurityQuestionController::class, 'identify'])->name('company.security.identify.submit');
+    Route::get('/verify-question', [SecurityQuestionController::class, 'showVerifyForm'])->name('company.security.verify.form');
+    Route::post('/verify-question', [SecurityQuestionController::class, 'verify'])->name('company.security.verify.submit');
+    Route::get('/reset-password-question', [SecurityQuestionController::class, 'showResetForm'])->name('company.security.reset.form');
+    Route::post('/reset-password-question', [SecurityQuestionController::class, 'reset'])->name('company.security.reset.submit');
+});
+
+// Security Question Password Reset (Global/Admin Context)
 Route::get('/identify', [SecurityQuestionController::class, 'showIdentifyForm'])->name('security.identify');
 Route::post('/identify', [SecurityQuestionController::class, 'identify'])->name('security.identify.submit');
-Route::get('/verify-code', [SecurityQuestionController::class, 'showVerifyCodeForm'])->name('security.verify-code.form');
-Route::post('/verify-code', [SecurityQuestionController::class, 'verifyCode'])->name('security.verify-code.submit');
-Route::get('/security-questions', [SecurityQuestionController::class, 'showSecurityQuestionsForm'])->name('security.questions');
-Route::post('/security-questions', [SecurityQuestionController::class, 'verifySecurityQuestions'])->name('security.questions.submit');
 Route::get('/verify-question', [SecurityQuestionController::class, 'showVerifyForm'])->name('security.verify.form');
 Route::post('/verify-question', [SecurityQuestionController::class, 'verify'])->name('security.verify.submit');
 Route::get('/reset-password-question', [SecurityQuestionController::class, 'showResetForm'])->name('security.reset.form');
 Route::post('/reset-password-question', [SecurityQuestionController::class, 'reset'])->name('security.reset.submit');
-
-// Password Recovery Routes (Company Context)
-// These routes are for company-specific password recovery
-Route::get('/{company_name}/forgot-password', [SecurityQuestionController::class, 'showRecoveryChoice'])->name('company.password.recovery')->middleware(['company_context']);
-Route::get('/{company_name}/identify', [SecurityQuestionController::class, 'showIdentifyForm'])->name('company.security.identify')->middleware(['company_context']);
-Route::post('/{company_name}/identify', [SecurityQuestionController::class, 'identify'])->name('company.security.identify.submit')->middleware(['company_context']);
-Route::get('/{company_name}/verify-code', [SecurityQuestionController::class, 'showVerifyCodeForm'])->name('company.security.verify-code.form')->middleware(['company_context']);
-Route::post('/{company_name}/verify-code', [SecurityQuestionController::class, 'verifyCode'])->name('company.security.verify-code.submit')->middleware(['company_context']);
-Route::get('/{company_name}/security-questions', [SecurityQuestionController::class, 'showSecurityQuestionsForm'])->name('company.security.questions')->middleware(['company_context']);
-Route::post('/{company_name}/security-questions', [SecurityQuestionController::class, 'verifySecurityQuestions'])->name('company.security.questions.submit')->middleware(['company_context']);
-Route::get('/{company_name}/verify-question', [SecurityQuestionController::class, 'showVerifyForm'])->name('company.security.verify.form')->middleware(['company_context']);
-Route::post('/{company_name}/verify-question', [SecurityQuestionController::class, 'verify'])->name('company.security.verify.submit')->middleware(['company_context']);
-Route::get('/{company_name}/reset-password-question', [SecurityQuestionController::class, 'showResetForm'])->name('company.security.reset.form')->middleware(['company_context']);
-Route::post('/{company_name}/reset-password-question', [SecurityQuestionController::class, 'reset'])->name('company.security.reset.submit')->middleware(['company_context']);
 
 // Generic Logged-in User Routes
 Route::middleware(['auth'])->group(function () {
@@ -115,8 +115,14 @@ Route::middleware(['auth'])->group(function () {
 
 // Notification Redirect (Locked behind session)
 Route::middleware(['auth:super_admin,admin,director,driver,department_head,vehicle_manager,fuel_actor,employee'])
-    ->get('/notification/open/{id}', [App\Http\Controllers\NotificationRedirectController::class, 'open'])
-    ->name('notification.open');
+    ->group(function () {
+        Route::get('/notifications', [App\Http\Controllers\NotificationRedirectController::class, 'index'])
+            ->name('notifications.inbox');
+        Route::post('/notifications/read-all', [App\Http\Controllers\NotificationRedirectController::class, 'markAllRead'])
+            ->name('notifications.inbox.read_all');
+        Route::get('/notification/open/{id}', [App\Http\Controllers\NotificationRedirectController::class, 'open'])
+            ->name('notification.open');
+    });
 
 // ========================================
 // SUPER ADMIN ROUTES
@@ -130,6 +136,8 @@ Route::prefix('super-admin')
         Route::get('/admins', [AdminController::class, 'index'])->name('admins.index');
         Route::get('/admins/create', [AdminController::class, 'create'])->name('admins.create');
         Route::post('/admins', [AdminController::class, 'store'])->name('admins.store');
+        Route::post('/admins/bulk-destroy', [AdminController::class, 'bulkDestroy'])->name('admins.bulk_destroy');
+        Route::get('/admins/bulk-export', [AdminController::class, 'bulkExport'])->name('admins.bulk_export');
         Route::get('/admins/{admin}/edit', [AdminController::class, 'edit'])->name('admins.edit');
         Route::put('/admins/{admin}', [AdminController::class, 'update'])->name('admins.update');
         Route::delete('/admins/{admin}', [AdminController::class, 'destroy'])->name('admins.destroy');
@@ -141,6 +149,8 @@ Route::prefix('super-admin')
         Route::post('/profile/security', [\App\Http\Controllers\Super\ProfileController::class, 'updateSecurity'])->name('profile.security.update');
 
         Route::get('/company-requests', [SuperRequestController::class, 'index'])->name('requests.index');
+        Route::post('/company-requests/bulk-destroy', [SuperRequestController::class, 'bulkDestroy'])->name('requests.bulk_destroy');
+        Route::get('/company-requests/bulk-export', [SuperRequestController::class, 'bulkExport'])->name('requests.bulk_export');
         Route::post('/company-requests/{id}/approve', [SuperRequestController::class, 'approve'])->name('requests.approve');
         Route::post('/company-requests/{id}/reject', [SuperRequestController::class, 'reject'])->name('requests.reject');
         Route::get('/company-requests/{id}/complete', [SuperRequestController::class, 'complete'])->name('requests.complete');
@@ -153,8 +163,16 @@ Route::prefix('super-admin')
         Route::get('/reports', [\App\Http\Controllers\Super\ReportController::class, 'index'])->name('reports.index');
         Route::get('/reports/new', [\App\Http\Controllers\Super\ReportController::class, 'create'])->name('reports.create');
         Route::post('/reports/generate', [\App\Http\Controllers\Super\ReportController::class, 'generate'])->name('reports.generate');
+        Route::post('/reports/download-preview', [\App\Http\Controllers\Super\ReportController::class, 'downloadPreview'])->name('reports.download_preview');
         Route::post('/reports/store', [\App\Http\Controllers\Super\ReportController::class, 'store'])->name('reports.store');
+        Route::post('/reports/saved/bulk-destroy', [\App\Http\Controllers\Super\ReportController::class, 'bulkDestroySaved'])->name('reports.saved.bulk_destroy');
+        Route::get('/reports/saved/bulk-export', [\App\Http\Controllers\Super\ReportController::class, 'bulkExportSaved'])->name('reports.saved.bulk_export');
         Route::get('/reports/saved/{id}', [\App\Http\Controllers\Super\ReportController::class, 'showSaved'])->name('reports.show_saved');
+        Route::get('/reports/saved/{id}/download', [\App\Http\Controllers\Super\ReportController::class, 'downloadSaved'])->name('reports.download_saved');
+        Route::delete('/reports/saved/{id}', [\App\Http\Controllers\Super\ReportController::class, 'destroySaved'])->name('reports.saved.destroy');
+        Route::post('/reports/bulk-destroy', [\App\Http\Controllers\Super\ReportController::class, 'bulkDestroy'])->name('reports.bulk_destroy');
+        Route::get('/reports/bulk-export', [\App\Http\Controllers\Super\ReportController::class, 'bulkExportSelected'])->name('reports.bulk_export');
+        Route::delete('/reports/{id}', [\App\Http\Controllers\Super\ReportController::class, 'destroy'])->name('reports.destroy');
         Route::get('/reports/{company_name}', [\App\Http\Controllers\Super\ReportController::class, 'show'])->name('reports.show');
         Route::get('/reports/{company_name}/export_list', [\App\Http\Controllers\Super\ReportController::class, 'exportList'])->name('reports.export_list');
         Route::get('/reports/view/{id}', [\App\Http\Controllers\Super\ReportController::class, 'detail'])->name('reports.detail');
@@ -167,6 +185,8 @@ Route::prefix('super-admin')
         Route::get('/complaints/chat/{admin_id}', [\App\Http\Controllers\Super\ComplaintController::class, 'chat'])->name('complaints.chat');
         Route::get('/complaints/export/{type}', [\App\Http\Controllers\Super\ComplaintController::class, 'exportList'])->name('complaints.export_list');
         Route::get('/complaints/{id}/export', [\App\Http\Controllers\Super\ComplaintController::class, 'exportDetail'])->name('complaints.export_detail');
+        Route::post('/complaints/bulk-destroy', [\App\Http\Controllers\Super\ComplaintController::class, 'bulkDestroy'])->name('complaints.bulk_destroy');
+        Route::get('/complaints/bulk-export', [\App\Http\Controllers\Super\ComplaintController::class, 'bulkExport'])->name('complaints.bulk_export');
         Route::post('/complaints', [\App\Http\Controllers\Super\ComplaintController::class, 'store'])->name('complaints.store');
         Route::put('/complaints/{id}', [\App\Http\Controllers\Super\ComplaintController::class, 'update'])->name('complaints.update');
         Route::delete('/complaints/{id}', [\App\Http\Controllers\Super\ComplaintController::class, 'destroy'])->name('complaints.destroy');
@@ -174,15 +194,23 @@ Route::prefix('super-admin')
         Route::post('/complaints/{id}/reply', [\App\Http\Controllers\Super\ComplaintController::class, 'reply'])->name('complaints.reply');
         Route::post('/complaints/{id}/resolve', [\App\Http\Controllers\Super\ComplaintController::class, 'resolve'])->name('complaints.resolve');
 
+        // Direct Chat with Bureau Admins
+        Route::get('/chat', [\App\Http\Controllers\Super\ComplaintController::class, 'create'])->name('chat.index');
+
         // Information
         Route::get('/information', [\App\Http\Controllers\Super\InformationController::class, 'index'])->name('information.index');
         Route::get('/information/{companyName}', [\App\Http\Controllers\Super\InformationController::class, 'show'])->name('information.show');
+        Route::get('/information/{companyName}/live', [\App\Http\Controllers\Super\InformationController::class, 'live'])->name('information.live');
         Route::get('/information/{companyName}/export/{type}', [\App\Http\Controllers\Super\InformationController::class, 'export'])->name('information.export');
         Route::get('/information/{companyName}/print', [\App\Http\Controllers\Super\InformationController::class, 'print'])->name('information.print');
 
         // Global Site Settings
         Route::get('/site-settings', [\App\Http\Controllers\Super\SettingController::class, 'index'])->name('site_settings.index');
         Route::post('/site-settings', [\App\Http\Controllers\Super\SettingController::class, 'update'])->name('site_settings.update');
+        
+        // Upload Diagnostic Test
+        Route::get('/test-upload', [\App\Http\Controllers\Super\SettingController::class, 'testUploadPage'])->name('test.upload.page');
+        Route::post('/test-upload', [\App\Http\Controllers\Super\SettingController::class, 'testUploadProcess'])->name('test.upload.process');
 
         // Access Control (Super Admin)
         Route::resource('roles', \App\Http\Controllers\Super\RoleController::class);
@@ -192,6 +220,10 @@ Route::prefix('super-admin')
         Route::get('/notifications', [\App\Http\Controllers\Super\NotificationController::class, 'index'])->name('notifications.index');
         Route::get('/notifications/{id}/read', [\App\Http\Controllers\Super\NotificationController::class, 'markAsRead'])->name('notifications.read');
         Route::get('/notifications/mark-all-read', [\App\Http\Controllers\Super\NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
+        
+        // Notification API routes for real-time updates
+        Route::get('/notifications/api/unread', [\App\Http\Controllers\Super\NotificationController::class, 'getUnreadNotifications'])->name('notifications.api.unread');
+        Route::get('/notifications/api/check', [\App\Http\Controllers\Super\NotificationController::class, 'checkNewNotifications'])->name('notifications.api.check');
 
         // Trip Status (Global/Super Admin Context)
         Route::get('/status/overdue-check', [StatusController::class, 'checkOverdueTrips'])->name('status.overdue-check');
@@ -199,12 +231,9 @@ Route::prefix('super-admin')
 });
 
 // ========================================
-// GLOBAL PUBLIC ROUTES (Super Admin / Landing)
+// SUPER ADMIN PORTAL HOME (Super Admin Only)
 // ========================================
-// ========================================
-// GLOBAL PUBLIC ROUTES (Super Admin / Landing)
-// ========================================
-Route::get('/home', [UserController::class, 'home'])->name('home');
+Route::middleware(['auth:super_admin'])->get('/home', [UserController::class, 'home'])->name('home');
 Route::get('/about', [UserController::class, 'about'])->name('about');
 Route::get('/contact', [UserController::class, 'contact'])->name('contact');
 
@@ -373,10 +402,47 @@ Route::prefix('{company_name}')->middleware(['company_context'])->group(function
         Route::get('/available', [VehicleManagerDashboardController::class, 'available'])->name('available.index');
         Route::get('/available/export/{type}', [VehicleManagerDashboardController::class, 'exportAvailable'])->name('available.export');
         
+        // Live Driver Tracking
+        Route::get('/live-tracking', function () {
+            return view('vehicle_manager.live_tracking');
+        })->name('live_tracking');
+        
         Route::get('/mission-control', [VehicleManagerDashboardController::class, 'missionControl'])->name('mission_control');
+        Route::get('/mission-control/live-locations', [VehicleManagerDashboardController::class, 'liveLocations'])->name('mission_control.live_locations');
         Route::get('/profile', [VehicleManagerDashboardController::class, 'profile'])->name('profile');
         Route::put('/profile', [VehicleManagerDashboardController::class, 'updateProfile'])->name('profile.update');
         Route::post('/profile/security', [VehicleManagerDashboardController::class, 'updateSecurity'])->name('profile.security.update');
+        
+        // Service Records
+        Route::get('/service', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'index'])->name('service.index');
+        Route::get('/service/create', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'create'])->name('service.create');
+        Route::post('/service', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'store'])->name('service.store');
+        Route::get('/service/{id}', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'show'])->name('service.show');
+        Route::get('/service/{id}/edit', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'edit'])->name('service.edit');
+        Route::put('/service/{id}', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'update'])->name('service.update');
+        Route::delete('/service/{id}', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'destroy'])->name('service.destroy');
+        Route::post('/service/{id}/approve', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'approve'])->name('service.approve');
+        Route::post('/service/{id}/reject', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'reject'])->name('service.reject');
+        Route::post('/service/{id}/schedule', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'schedule'])->name('service.schedule');
+        Route::post('/service/{id}/complete', [\App\Http\Controllers\VehicleManager\ServiceController::class, 'complete'])->name('service.complete');
+        
+        // Accident Information
+        Route::get('/accident', [\App\Http\Controllers\VehicleManager\AccidentController::class, 'index'])->name('accident.index');
+        Route::get('/accident/create', [\App\Http\Controllers\VehicleManager\AccidentController::class, 'create'])->name('accident.create');
+        Route::post('/accident', [\App\Http\Controllers\VehicleManager\AccidentController::class, 'store'])->name('accident.store');
+        Route::get('/accident/{id}', [\App\Http\Controllers\VehicleManager\AccidentController::class, 'show'])->name('accident.show');
+        Route::get('/accident/{id}/edit', [\App\Http\Controllers\VehicleManager\AccidentController::class, 'edit'])->name('accident.edit');
+        Route::put('/accident/{id}', [\App\Http\Controllers\VehicleManager\AccidentController::class, 'update'])->name('accident.update');
+        Route::delete('/accident/{id}', [\App\Http\Controllers\VehicleManager\AccidentController::class, 'destroy'])->name('accident.destroy');
+        
+        // Maintenance Records
+        Route::get('/maintenance', [\App\Http\Controllers\VehicleManager\MaintenanceController::class, 'index'])->name('maintenance.index');
+        Route::get('/maintenance/create', [\App\Http\Controllers\VehicleManager\MaintenanceController::class, 'create'])->name('maintenance.create');
+        Route::post('/maintenance', [\App\Http\Controllers\VehicleManager\MaintenanceController::class, 'store'])->name('maintenance.store');
+        Route::get('/maintenance/{id}', [\App\Http\Controllers\VehicleManager\MaintenanceController::class, 'show'])->name('maintenance.show');
+        Route::get('/maintenance/{id}/edit', [\App\Http\Controllers\VehicleManager\MaintenanceController::class, 'edit'])->name('maintenance.edit');
+        Route::put('/maintenance/{id}', [\App\Http\Controllers\VehicleManager\MaintenanceController::class, 'update'])->name('maintenance.update');
+        Route::delete('/maintenance/{id}', [\App\Http\Controllers\VehicleManager\MaintenanceController::class, 'destroy'])->name('maintenance.destroy');
     });
 
     // Vehicle Manager Settings (Shared with Admin)
@@ -647,6 +713,7 @@ Route::prefix('{company_name}')->middleware(['company_context'])->group(function
         
         // Admin Dashboard
         Route::middleware(['auth:admin,super_admin'])->get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+        Route::middleware(['auth:admin,super_admin'])->post('/inactivity-response', [AdminDashboardController::class, 'respondInactivity'])->name('admin.inactivity.respond');
 
         // ADMIN MANAGEMENT ROUTES
         Route::middleware(['auth:admin,super_admin'])->name('admin.')->group(function () {
@@ -746,6 +813,10 @@ Route::middleware(['company_context'])->group(function () {
     Route::post('/{company_name}/logout', [AuthController::class, 'logout'])->name('company.logout');
 });
 
+// Catch-all Company Home Route
+Route::get('/{company_name?}', [UserController::class, 'home'])->middleware(['company_context'])->name('company.home');
+
+
 // ========================================
 // FALLBACKS & HANDLERS
 // ========================================
@@ -826,11 +897,6 @@ Route::middleware(['auth:super_admin'])->group(function () {
     });
 });
 
-// ========================================
-// CATCH-ALL ROUTE - MUST BE LAST!
-// ========================================
-// Company Home Route - Matches company names like /ITDB, /MyCompany, etc.
-// This MUST be the last route in the file so specific routes are matched first
-Route::get('/{company_name}', [UserController::class, 'home'])
-    ->middleware(['company_context'])
-    ->name('company.home');
+
+
+

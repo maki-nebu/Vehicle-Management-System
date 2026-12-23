@@ -7,28 +7,47 @@ use Illuminate\Support\Facades\Auth;
 
 class NotificationHelper
 {
+    public static function currentUser($guardName = null)
+    {
+        if ($guardName && Auth::guard($guardName)->check()) {
+            return Auth::guard($guardName)->user();
+        }
+
+        foreach (['director', 'driver', 'employee', 'department_head', 'vehicle_manager', 'fuel_actor', 'admin', 'super_admin'] as $guard) {
+            if (Auth::guard($guard)->check()) {
+                return Auth::guard($guard)->user();
+            }
+        }
+
+        return Auth::user();
+    }
+
+    public static function currentRole(): ?string
+    {
+        foreach (['director', 'driver', 'employee', 'department_head', 'vehicle_manager', 'fuel_actor', 'admin', 'super_admin'] as $guard) {
+            if (Auth::guard($guard)->check()) {
+                return $guard;
+            }
+        }
+
+        return Auth::check() ? 'web' : null;
+    }
+
     /**
      * Common logic to get the unread query for any guard
      */
     private static function getUnreadQuery($guardName = null)
     {
-        $user = null;
-        if ($guardName) {
-            $user = Auth::guard($guardName)->user();
-        } else {
-            foreach (['driver', 'employee', 'department_head', 'vehicle_manager', 'fuel_actor', 'admin', 'super_admin'] as $g) {
-                if (Auth::guard($g)->check()) {
-                    $user = Auth::guard($g)->user();
-                    break;
-                }
-            }
-        }
-
-        if (!$user) $user = Auth::user();
+        $user = self::currentUser($guardName);
         if (!$user) return null;
 
+        $types = array_values(array_unique(array_filter([
+            $user->getMorphClass(),
+            get_class($user),
+        ])));
+
         return Notification::where('user_id', $user->id)
-            ->where('user_type', $user->getMorphClass())
+            ->whereIn('user_type', $types)
             ->where('type', '!=', 'trip_overdue') // Hide trip overdue notifications from sidebar
             ->where('is_read', false);
     }

@@ -23,9 +23,9 @@
         <div class="header-left">
             <div class="header-logo-box">
                 @if(isset($displaySetting) && $displaySetting->logo_transparent)
-                    <img src="{{ asset('uploads/Setting/'.$displaySetting->logo_transparent) }}" alt="Logo" class="rounded-circle" style="height: 35px; width: 35px; object-fit: cover;">
+                    <img src="{{ asset('uploads/Setting/'.$displaySetting->logo_transparent) }}" alt="Logo" style="height: 35px; width: auto;">
                 @elseif(isset($displaySetting) && $displaySetting->logo_white)
-                    <img src="{{ asset('uploads/Setting/'.$displaySetting->logo_white) }}" alt="Logo" class="rounded-circle" style="height: 35px; width: 35px; object-fit: cover;">
+                    <img src="{{ asset('uploads/Setting/'.$displaySetting->logo_white) }}" alt="Logo" style="height: 35px; width: auto;">
                 @else
                     <div class="logo-ring">
                         <i class="fas fa-circle-notch"></i>
@@ -65,7 +65,7 @@
                             <div class="vms-h-dropdown-body">
                                 @if(($unreadTotalCount ?? 0) > 0)
                                     @foreach($unreadNotifications as $n)
-                                        <a href="{{ route('admin.notifications.read', $n->id) }}" class="vms-h-dropdown-item">
+                                        <a href="{{ route('admin.notifications.read', ['id' => $n->id]) }}" class="vms-h-dropdown-item">
                                             <i class="fas fa-info-circle"></i>
                                             <div>
                                                 <p class="vms-h-item-title">{{ $n->title ?? 'New Notification' }}</p>
@@ -106,20 +106,8 @@
                 <div class="header-profile-box dropdown">
                     @php
                         $userImage = $adminUser->profile_photo ?? $adminUser->image ?? null;
-                        $imageUrl = "https://ui-avatars.com/api/?name=".urlencode($adminUser->name ?? 'User')."&background=facc15&color=1e293b&size=128";
-                        if ($userImage) {
-                            if (strlen($userImage) > 500) {
-                                $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage);
-                            } else {
-                                if (Str::startsWith($userImage, ['http://', 'https://'])) {
-                                    $imageUrl = $userImage;
-                                } elseif (Str::startsWith($userImage, ['img/', 'assets/', 'uploads/'])) {
-                                    $imageUrl = asset($userImage);
-                                } else {
-                                    $imageUrl = asset(Str::startsWith($userImage, 'storage/') ? $userImage : 'storage/'.$userImage);
-                                }
-                            }
-                        }
+                        $imageUrl = \App\Support\ProfilePhoto::url($userImage)
+                            ?: "https://ui-avatars.com/api/?name=".urlencode($adminUser->name ?? 'User')."&background=facc15&color=1e293b&size=128";
                     @endphp
                     <a href="javascript:void(0);" class="header-profile-toggle" id="profileDropdownToggle">
                         <img src="{{ $imageUrl }}" class="header-profile-img">
@@ -154,7 +142,7 @@
                                 <span>{{ __('message.settings') }}</span>
                             </a>
                             <div class="vms-pd-divider"></div>
-                            <form action="{{ route('logout') }}" method="POST" id="logout-form-dropdown" style="display: none;">
+                            <form action="{{ !empty($adminUser->company_name) ? route('company.logout', ['company_name' => $adminUser->company_name]) : route('logout') }}" method="POST" id="logout-form-dropdown" style="display: none;">
                                 @csrf
                             </form>
                             <a href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form-dropdown').submit();" class="vms-pd-item text-danger">
@@ -577,7 +565,7 @@
     .header-profile-img {
         width: 42px;
         height: 42px;
-        border-radius: 12px;
+        border-radius: 50%;
         object-fit: cover;
         border: 2px solid rgba(255, 255, 255, 0.1);
     }

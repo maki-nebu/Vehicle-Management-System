@@ -51,7 +51,14 @@ class StaffController extends Controller
 
         $staff->assignRole($request->roles);
 
-        return redirect()->route('super_admin.staff.index')->with('success', 'Staff member created successfully.');
+        $notice = \App\Services\AccountNotifier::registered(
+            $request->email,
+            $request->name,
+            $request->password,
+            'Super Admin Staff'
+        );
+
+        return redirect()->route('super_admin.staff.index')->with('success', 'Staff member created successfully.' . $notice);
     }
 
     public function edit($id)

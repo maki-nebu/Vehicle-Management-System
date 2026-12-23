@@ -111,11 +111,11 @@ class DepartmentHeadDashboardController extends Controller
         if ($request->hasFile('profile_photo')) {
             // Delete old photo if exists
             if ($user->profile_photo) {
-                Storage::disk('public')->delete($user->profile_photo);
+                \App\Support\ProfilePhoto::delete($user->profile_photo);
             }
 
             // Store new photo
-            $path = $request->file('profile_photo')->store('profiles/department_heads', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'profiles/department_heads');
             $data['profile_photo'] = $path;
         }
 
@@ -513,9 +513,6 @@ class DepartmentHeadDashboardController extends Controller
             'start_at_ec' => $request->start_at_ec,
             'end_at_ec' => $request->end_at_ec,
         ]);
-
-        // Create notification for super admins about new vehicle request
-        \App\Helpers\NotificationManager::createVehicleRequestNotification($vehicleRequest);
 
         $user = Auth::guard('department_head')->user();
 

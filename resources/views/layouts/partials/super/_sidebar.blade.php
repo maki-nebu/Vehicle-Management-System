@@ -7,56 +7,57 @@ $receiveCount = NotificationHelper::unreadCount('receive_request');
 $fuelCount = NotificationHelper::unreadCount('fuel_request');
 $statusCount = NotificationHelper::unreadCount('status_update');
 $reportCount = Report::where('is_submitted', true)->where('is_seen_by_super_admin', false)->count();
+$user = Auth::guard('super_admin')->user();
 @endphp
 
 <div class="sidebar">
     <!-- Header -->
-    <div class="sidebar-header-premium">
-        <div class="avatar-container">
-            @if(Auth::guard('super_admin')->check() && Auth::guard('super_admin')->user()->profile_photo)
+    <div class="sidebar-user-panel">
+        <div class="user-panel-content">
+            <div class="user-avatar-box">
                 @php
-                    $userImage = Auth::guard('super_admin')->user()->profile_photo;
-                    $imageUrl = null;
-                    if (strlen($userImage) > 500) {
-                         $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage);
-                    } else {
-                        $imageUrl = asset(Str::startsWith($userImage, 'storage/') ? $userImage : 'storage/'.$userImage);
+                    $userImage = $user->profile_photo ?? null;
+                    $imageUrl = "https://ui-avatars.com/api/?name=".urlencode($user->name)."&background=facc15&color=1e293b&size=128";
+                    if ($userImage) {
+                        if (strlen($userImage) > 500) {
+                            $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage);
+                        } else {
+                            $imageUrl = asset(Str::startsWith($userImage, 'storage/') ? $userImage : 'storage/'.$userImage);
+                        }
                     }
                 @endphp
-                <img src="{{ $imageUrl }}?t={{ time() }}" alt="Super Admin" class="profile-img-premium">
-            @else
-                <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::guard('super_admin')->check() ? Auth::guard('super_admin')->user()->name : 'Super Admin') }}&background=facc15&color=1e293b&size=128" alt="Super Admin" class="profile-img-premium">
-            @endif
-            <div class="online-status"></div>
+                <a href="{{ route('super_admin.settings') }}">
+                    <img src="{{ $imageUrl }}" class="user-avatar-img" alt="User">
+                    <span class="status-dot"></span>
+                </a>
+            </div>
+            <div class="user-info-box">
+                <h4 class="user-name-text">{{ $user->name }}</h4>
+                <p class="user-role-text">Makda Nebyu</p>
+            </div>
         </div>
-        <div class="user-info-premium">
-            <h3 class="user-name">{{ Auth::guard('super_admin')->check() ? Auth::guard('super_admin')->user()->name : 'Super Admin' }}</h3>
-            <p class="user-role">System Overseer</p>
-        </div>
+        <div class="sidebar-spacer" style="height: 25px;"></div>
     </div>
 
     <!-- Navigation Menu -->
     <nav class="sidebar-nav">
-        <div class="menu-category">{{ __('Main Navigation') }}</div>
         <ul class="menu-list">
 
             <!-- Dashboard -->
             <li>
                 <a href="{{ route('super_admin.dashboard') }}"
                    class="menu-link {{ request()->routeIs('super_admin.dashboard') ? 'active' : '' }}">
-                    <i class="fas fa-th-large"></i>
-                    <span>{{ __('message.dashboard') }}</span>
+                    <i class="fas fa-home"></i>
+                    <span>{{ __('Dashboard') }}</span>
                 </a>
             </li>
-
-            <div class="menu-category">{{ __('Management') }}</div>
 
             <!-- Manage Admins -->
             <li>
                 <a href="{{ route('super_admin.admins.index') }}"
                    class="menu-link {{ request()->routeIs('super_admin.admins.*') ? 'active' : '' }}">
                     <i class="fas fa-user-shield"></i>
-                    <span>{{ __('message.manage_admins') }}</span>
+                    <span>{{ __('Manage Admins') }}</span>
                 </a>
             </li>
 
@@ -65,7 +66,7 @@ $reportCount = Report::where('is_submitted', true)->where('is_seen_by_super_admi
                 <a href="{{ route('super_admin.requests.index') }}"
                    class="menu-link {{ request()->routeIs('super_admin.requests.*') ? 'active' : '' }}">
                     <i class="fas fa-building"></i>
-                    <span>{{ __('message.company_requests') }}</span>
+                    <span>{{ __('Company Requests') }}</span>
                     @if(isset($pendingCompanyRequests) && $pendingCompanyRequests->count() > 0)
                         <span class="nav-badge bg-gold">{{ $pendingCompanyRequests->count() }}</span>
                     @endif
@@ -77,18 +78,16 @@ $reportCount = Report::where('is_submitted', true)->where('is_seen_by_super_admi
                 <a href="{{ route('super_admin.information.index') }}"
                    class="menu-link {{ request()->routeIs('super_admin.information.*') ? 'active' : '' }}">
                     <i class="fas fa-info-circle"></i>
-                    <span>{{ __('message.information') }}</span>
+                    <span>{{ __('Information') }}</span>
                 </a>
             </li>
-
-            <div class="menu-category">{{ __('Operations') }}</div>
 
             <!-- Reports -->
             <li>
                 <a href="{{ route('super_admin.reports.index') }}"
                    class="menu-link {{ request()->routeIs('super_admin.reports.*') ? 'active' : '' }}">
-                    <i class="fas fa-chart-line"></i>
-                    <span>{{ __('message.reports') }}</span>
+                    <i class="fas fa-file-alt"></i>
+                    <span>{{ __('Reports') }}</span>
                     @if($reportCount > 0)
                         <span class="nav-badge bg-gold">{{ $reportCount }}</span>
                     @endif
@@ -98,47 +97,56 @@ $reportCount = Report::where('is_submitted', true)->where('is_seen_by_super_admi
             <!-- Complaints -->
             <li>
                 <a href="{{ route('super_admin.complaints.index') }}"
-                   class="menu-link {{ request()->routeIs('super_admin.complaints.*') ? 'active' : '' }}">
-                    <i class="fas fa-comment-dots"></i>
-                    <span>{{ __('message.complaints') }}</span>
+                   class="menu-link {{ request()->routeIs('super_admin.complaints.index', 'super_admin.complaints.show') ? 'active' : '' }}">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>{{ __('Complaints') }}</span>
                     @if(isset($pendingComplaints) && $pendingComplaints->count() > 0)
                         <span class="nav-badge bg-danger">{{ $pendingComplaints->count() }}</span>
                     @endif
                 </a>
             </li>
 
-            <div class="menu-category">{{ __('System') }}</div>
+            <!-- Chat -->
+            <li>
+                <a href="{{ route('super_admin.chat.index') }}"
+                   class="menu-link {{ request()->routeIs('super_admin.chat.*', 'super_admin.complaints.create', 'super_admin.complaints.chat') ? 'active' : '' }}">
+                    <i class="fas fa-comments"></i>
+                    <span>{{ __('Chat') }}</span>
+                </a>
+            </li>
 
-            <!-- Global Site Settings -->
+            <!-- Site Settings -->
             <li>
                 <a href="{{ route('super_admin.site_settings.index') }}"
                    class="menu-link {{ request()->routeIs('super_admin.site_settings.*') ? 'active' : '' }}">
                     <i class="fas fa-cogs"></i>
-                    <span>{{ __('message.site_settings') ?? 'Site Settings' }}</span>
+                    <span>{{ __('Site Settings') }}</span>
                 </a>
             </li>
 
             <!-- Profile -->
             <li>
                 <a href="{{ route('super_admin.settings') }}"
-                   class="menu-link {{ request()->routeIs('super_admin.settings') ? 'active' : '' }}">
+                   class="menu-link {{ request()->is('*/profile*') ? 'active' : '' }}">
                     <i class="fas fa-user-circle"></i>
-                    <span>{{ __('message.profile') }}</span>
+                    <span>{{ __('Profile') }}</span>
                 </a>
             </li>
+
         </ul>
 
-        <!-- Logout Section -->
-        <div class="logout-container">
-            <form method="POST" action="{{ route('logout') }}">
+        <!-- Logout -->
+        <div class="logout-section">
+            <form method="POST" action="{{ route('logout') }}" id="logout-form">
                 @csrf
-                <button type="submit" class="btn-logout-premium">
+                <button type="submit" class="logout-link">
                     <i class="fas fa-power-off"></i>
-                    <span>{{ __('message.logout') }}</span>
+                    <span>{{ __('Logout') }}</span>
                 </button>
             </form>
         </div>
     </nav>
+
 </div>
 
 <style>
@@ -163,7 +171,7 @@ $reportCount = Report::where('is_submitted', true)->where('is_seen_by_super_admi
     .profile-img-premium {
         width: 80px;
         height: 80px;
-        border-radius: 50%;
+        border-radius: 50% !important;
         border: 3px solid #facc15;
         padding: 3px;
         object-fit: cover;

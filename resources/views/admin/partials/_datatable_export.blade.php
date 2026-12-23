@@ -31,27 +31,38 @@ $(document).ready(function() {
                 }
             }
 
-            $(this).DataTable({
-                dom: '<"row"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6"f>>rtip',
-                buttons: [
-                    {
-                        extend: 'collection',
-                        text: '<i class="fas fa-download"></i> EXPORT <i class="fas fa-chevron-down ml-1"></i>',
-                        className: 'dt-export-dropdown btn btn-primary',
-                        buttons: [
-                            { extend: 'copy', text: '<i class="fas fa-copy"></i> Copy' },
-                            { extend: 'csv', text: '<i class="fas fa-file-csv"></i> CSV' },
-                            { extend: 'excel', text: '<i class="fas fa-file-excel"></i> Excel' },
-                            { extend: 'pdf', text: '<i class="fas fa-file-pdf"></i> PDF' },
-                            { extend: 'print', text: '<i class="fas fa-print"></i> Print' }
-                        ]
-                    }
-                ],
+            var table = $(this);
+            var columnCount = table.find('thead tr:first th').length;
+            
+            // Determine default order and whether to enable ordering
+            var defaultOrder = [[0, 'desc']]; // Default to first column descending
+            var enableOrdering = true;
+            
+            // Special cases for specific tables
+            if (table.hasClass('admin-table')) {
+                defaultOrder = [[4, 'desc']]; // Created date column for admins
+                enableOrdering = true;
+                console.log('Admin table detected - sorting by column 4 (created date) descending');
+            } else if (table.hasClass('request-table')) {
+                // For requests table, enable ordering and export functionality
+                enableOrdering = true;
+                defaultOrder = [[0, 'asc']]; // Sort by company name
+                console.log('Request table detected - enabling ordering and export functionality');
+            } else {
+                // General case - try to sort by second-to-last column (assuming last is actions)
+                defaultOrder = [[columnCount - 2, 'desc']];
+                console.log('Generic table detected - sorting by column', columnCount - 2, 'descending');
+            }
+
+            table.DataTable({
+                dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6"f>>rtip',
+                buttons: [],
                 responsive: true,
                 paging: false,
                 searching: false,
                 info: false,
-                ordering: true
+                ordering: enableOrdering,
+                order: enableOrdering ? defaultOrder : []
             });
         });
     }

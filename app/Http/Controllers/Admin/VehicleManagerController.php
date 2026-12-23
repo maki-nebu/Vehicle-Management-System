@@ -78,8 +78,7 @@ class VehicleManagerController extends Controller
         ];
 
         if ($request->hasFile('profile_photo')) {
-            $data['profile_photo'] = $request->file('profile_photo')
-                ->store('vehicle_managers', 'public');
+            $data['profile_photo'] = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'vehicle_managers');
         }
 
         $manager = VehicleManager::create($data);
@@ -87,10 +86,17 @@ class VehicleManagerController extends Controller
         // Assign the default role for Vehicle Manager
         $manager->assignRole('Vehicle Manager');
 
+        $notice = \App\Services\AccountNotifier::registered(
+            $request->email,
+            $request->name,
+            $request->password,
+            'Vehicle Manager',
+            $data['company_name'] ?? null
+        );
 
         return redirect()
             ->route('admin.vehicle_manager.index')
-            ->with('success', 'Vehicle Manager added successfully.');
+            ->with('success', 'Vehicle Manager added successfully.' . $notice);
     }
 
     public function edit($id)
@@ -128,12 +134,9 @@ class VehicleManagerController extends Controller
         }
 
         if ($request->hasFile('profile_photo')) {
-            if ($actor->profile_photo && Storage::disk('public')->exists($actor->profile_photo)) {
-                Storage::disk('public')->delete($actor->profile_photo);
-            }
+            \App\Support\ProfilePhoto::delete($actor->profile_photo);
 
-            $data['profile_photo'] = $request->file('profile_photo')
-                ->store('vehicle_managers', 'public');
+            $data['profile_photo'] = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'vehicle_managers');
         }
 
         $actor->update($data);
@@ -148,7 +151,7 @@ class VehicleManagerController extends Controller
         $actor = VehicleManager::findOrFail($id);
 
         if ($actor->profile_photo && Storage::disk('public')->exists($actor->profile_photo)) {
-            Storage::disk('public')->delete($actor->profile_photo);
+            \App\Support\ProfilePhoto::delete($actor->profile_photo);
         }
 
         $actor->delete();

@@ -11,10 +11,9 @@
     if(Auth::guard('super_admin')->check()) $dashboard_url = route('super_admin.dashboard');
     elseif(Auth::guard('admin')->check()) $dashboard_url = route('admin.dashboard', ['company_name' => Auth::guard('admin')->user()->company_name]);
     elseif(Auth::guard('director')->check()) $dashboard_url = route('director.dashboard', $params);
-    elseif(Auth::guard('employee')->check()) $dashboard_url = route('company.home', $params);
+    elseif(Auth::guard('employee')->check()) $dashboard_url = route('employee.dashboard', $params);
     elseif(Auth::guard('driver')->check()) $dashboard_url = route('driver.dashboard', $params);
     elseif(Auth::guard('department_head')->check()) $dashboard_url = route('department.dashboard', $params);
-
     elseif(Auth::guard('vehicle_manager')->check()) $dashboard_url = route('vehicle_manager.dashboard', $params);
 @endphp
 
@@ -25,13 +24,8 @@
     <title>@yield('title') | {{ strtoupper($company_name) }}</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @php
-        $locale = app()->getLocale();
-        $metaKeywords = ($locale == 'am' && $display_setting->keywords_am) ? $display_setting->keywords_am : ($display_setting->keywords ?? '');
-        $metaDesc = ($locale == 'am' && $display_setting->sitedescription_am) ? $display_setting->sitedescription_am : ($display_setting->sitedescription ?? '');
-    @endphp
-    <meta name="keywords" content="{{ $metaKeywords }}">
-    <meta name="description" content="{{ $metaDesc }}">
+    <meta name="keywords" content="{{ $display_setting->keywords ?? '' }}">
+    <meta name="description" content="{{ $display_setting->sitedescription ?? '' }}">
 
     <link rel="icon"
           href="{{ $display_setting->favicon
@@ -41,7 +35,7 @@
     <!-- SAME CSS & FONTS (UNCHANGED) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet">
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
@@ -52,14 +46,26 @@
     <link rel="stylesheet" href="{{ asset('lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    
+    <!-- Toastr CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 
+    @php
+        $brandHex = function ($value, $fallback) {
+            $value = trim((string) $value);
+            return preg_match('/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/', $value) ? $value : $fallback;
+        };
+        $bureauPrimary = $brandHex($display_setting->primary_color ?? null, '#1a1a2e');
+        $bureauSecondary = $brandHex($display_setting->secondary_color ?? null, '#f59e0b');
+        $bureauHeader = $brandHex($display_setting->header_color ?? null, $bureauPrimary);
+        $bureauFooter = $brandHex($display_setting->footer_color ?? null, $bureauPrimary);
+    @endphp
     <style>
         :root {
-            /* Restoring Green Theme */
-            --brand-green: #275449;
-            --brand-green-rgb: 39, 84, 73;
-            --brand-gold: #fcc05d; 
-            --nav-bg: #275449; /* Green Background */
+            --brand-green: {{ $bureauPrimary }};
+            --brand-gold: {{ $bureauSecondary }};
+            --nav-bg: {{ $bureauHeader }};
+            --brand-footer: {{ $bureauFooter }};
         }
         
         /* Wave Shape Divider */
@@ -91,28 +97,6 @@
             color: #ffffff !important;
         }
 
-        /* Logo Circle Styles */
-        .logo-circle-interface {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #facc15;
-            background: #fff;
-            padding: 2px;
-            box-shadow: 0 4px 15px rgba(250, 204, 21, 0.3);
-        }
-        
-        .logo-circle-footer-interface {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--brand-gold);
-            background: #fff;
-            padding: 2px;
-        }
-
         body {
             font-family: 'Barlow', sans-serif; 
             overflow-x: hidden;
@@ -127,13 +111,9 @@
         .navbar .nav-link {
             text-transform: uppercase;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 14px;
             color: #fff !important;
-            padding: 28px 18px !important;
-            font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
-            letter-spacing: 0.8px;
-            transition: all 0.3s ease;
-            font-style: normal;
+            padding: 25px 15px !important;
         }
         
         .navbar .nav-link:hover, .navbar .nav-link.active {
@@ -142,7 +122,7 @@
 
         /* Force Navbar Colors */
         nav.navbar {
-            background-color: var(--brand-green) !important;
+            background-color: var(--nav-bg) !important;
         }
 
         .navbar .nav-link {
@@ -151,15 +131,10 @@
 
         .navbar .brand-name {
             color: #ffffff !important;
-            font-family: 'Inter', 'Segoe UI', 'Roboto', sans-serif;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            font-style: normal;
-            font-size: 24px;
         }
 
         .navbar .dropdown-menu {
-            background-color: var(--brand-green);
+            background-color: var(--nav-bg);
             border: 1px solid rgba(255,255,255,0.1);
         }
 
@@ -181,7 +156,7 @@
 
         .btn-navbar-login:hover {
             background-color: var(--brand-gold);
-            color: #275449 !important;
+            color: var(--brand-green) !important;
         }
         
         .nav-contact-box {
@@ -196,8 +171,8 @@
         .nav-contact-icon {
             width: 35px;
             height: 35px;
-            background: #a9d6c8;
-            color: #275449;
+            background: var(--brand-gold);
+            color: var(--brand-green);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -208,7 +183,7 @@
 
         /* Premium Footer Redesign */
         footer.footer {
-            background-color: #1a3c33 !important; /* Deep Green */
+            background-color: var(--brand-footer) !important;
             color: #ffffff;
             font-family: 'Ubuntu', sans-serif;
             position: relative;
@@ -277,7 +252,7 @@
 
         .footer .contact-item:hover i {
             background: var(--brand-gold);
-            color: #1a3c33;
+            color: var(--brand-green);
             transform: translateY(-3px);
         }
 
@@ -320,7 +295,7 @@
 
         .footer .btn-social:hover {
             background: var(--brand-gold);
-            color: #1a3c33;
+            color: var(--brand-green);
             transform: translateY(-5px);
             border-color: var(--brand-gold);
         }
@@ -358,6 +333,7 @@
             display: inline-block;
         }
 
+    </style>
     @include('layouts.partials._theme_styles')
 </head>
 
@@ -368,13 +344,13 @@
         <div class="row gx-0 align-items-center d-none d-lg-flex" style="height: 40px;">
             <div class="col-lg-4 px-5 text-start">
                 <div class="top-bar-info" style="font-size: 13px; color: #555; font-weight: 600;">
-                    <span class="me-4"><i class="fa fa-phone-alt me-2" style="color: var(--brand-green);"></i>{{ $display_setting->phone ?? '0912345464' }}</span>
+                    <span class="me-4"><i class="fa fa-phone-alt me-2" style="color: var(--brand-green);"></i>{{ $display_setting->phone ?? '' }}</span>
                 </div>
             </div>
             <div class="col-lg-8 px-5 text-end">
                  <div class="top-bar-info" style="font-size: 13px; color: #555; font-weight: 600;">
-                    <span class="me-4"><i class="fa fa-envelope me-2" style="color: var(--brand-green);"></i>{{ $display_setting->email ?? 'itdse@gmail.com' }}</span>
-                    <span><i class="fa fa-map-marker-alt me-2" style="color: var(--brand-green);"></i>{{ $display_setting->address ?? 'Main Office, Ethiopia' }}</span>
+                    <span class="me-4"><i class="fa fa-envelope me-2" style="color: var(--brand-green);"></i>{{ $display_setting->emailInfo ?? ($display_setting->email ?? '') }}</span>
+                    <span><i class="fa fa-map-marker-alt me-2" style="color: var(--brand-green);"></i>{{ $display_setting->address ?? '' }}</span>
                 </div>
             </div>
         </div>
@@ -400,11 +376,9 @@
                             $logoPath = 'uploads/Setting/' . $display_setting->logo_white;
                         }
                     }
-                    $locale = app()->getLocale();
-                    $displayTitle = ($locale == 'am' && $display_setting->siteTitle_am) ? $display_setting->siteTitle_am : ($display_setting->siteTitle ?? strtoupper($company_name));
                 @endphp
-                <img src="{{ asset($logoPath) }}" alt="Logo" class="m-0 logo-circle-interface">
-                <strong class="brand-name ms-2" style="font-size: 24px;">{{ $displayTitle }}</strong>
+                <img src="{{ asset($logoPath) }}" alt="Logo" class="m-0" style="max-height: 50px;">
+                <strong class="brand-name ms-2" style="font-size: 24px;">{{ $display_setting->siteTitle ?? strtoupper($company_name) }}</strong>
             </a>
 
             <button class="navbar-toggler me-4" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -416,7 +390,7 @@
                     <a href="{{ $h_url }}" class="nav-item nav-link {{ Request::routeIs('company.home') ? 'active' : '' }}">{{ __('message.home') }}</a>
                     <a href="{{ $a_url }}" class="nav-item nav-link {{ Request::routeIs('company.about') ? 'active' : '' }}">{{ __('message.about') }}</a>
                     
-                    @if(Auth::guard('admin')->check() || Auth::guard('super_admin')->check() || Auth::guard('vehicle_manager')->check() || Auth::guard('driver')->check() || Auth::guard('employee')->check())
+                    @if(Auth::guard('admin')->check() || Auth::guard('super_admin')->check() || Auth::guard('director')->check() || Auth::guard('department_head')->check() || Auth::guard('vehicle_manager')->check() || Auth::guard('driver')->check() || Auth::guard('employee')->check())
                         <a href="{{ $dashboard_url }}" class="nav-item nav-link">{{ __('message.dashboard') }}</a>
                     @endif
 
@@ -438,7 +412,7 @@
                 <!-- Logout/Login Section -->
                 <div class="d-flex align-items-center ms-3" style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 20px; height: 100%;">
                    
-                    @if(Auth::guard('admin')->check() || Auth::guard('super_admin')->check() || Auth::guard('vehicle_manager')->check() || Auth::guard('driver')->check() || Auth::guard('employee')->check())
+                    @if(Auth::guard('admin')->check() || Auth::guard('super_admin')->check() || Auth::guard('director')->check() || Auth::guard('department_head')->check() || Auth::guard('vehicle_manager')->check() || Auth::guard('driver')->check() || Auth::guard('employee')->check())
                          <form method="POST" action="{{ route('company.logout') }}">
                             @csrf
                             <button class="btn btn-outline-warning px-3 py-1 ms-3" style="border-radius: 4px; font-weight: 600; text-transform: uppercase; font-size: 14px; border-color: var(--brand-gold); color: #fff;">
@@ -485,14 +459,11 @@
             <div class="col-lg-4 col-md-6">
                 <div class="footer-logo-box">
                     @if($display_setting && $display_setting->logo_footer)
-                        <img src="{{ asset('uploads/Setting/'.$display_setting->logo_footer) }}" alt="Logo" class="logo-circle-footer-interface">
+                        <img src="{{ asset('uploads/Setting/'.$display_setting->logo_footer) }}" alt="Logo" style="max-height: 60px;">
                     @else
                         <div class="d-flex align-items-center">
                             <i class="fa fa-car-side fa-2x text-warning me-3"></i>
-                            @php
-                                $footerTitle = ($locale == 'am' && $display_setting->siteTitle_am) ? $display_setting->siteTitle_am : ($display_setting->siteTitle ?? ($company_name ? strtoupper($company_name) : 'ITDSE'));
-                            @endphp
-                            <h4 class="m-0" style="padding-bottom: 0;">{{ $footerTitle }}</h4>
+                            <h4 class="m-0" style="padding-bottom: 0;">{{ $display_setting->siteTitle ?? ($company_name ? strtoupper($company_name) : '') }}</h4>
                         </div>
                     @endif
                 </div>
@@ -506,16 +477,12 @@
                     @endphp
                     {!! $footerNote ?: 'Empowering organizations with state-of-the-art vehicle management and real-time fleet intelligence for a smarter, more connected future.' !!}
                 </p>
-                @if(Request::routeIs('company.home') || Request::routeIs('home'))
                 <div class="d-flex pt-3">
-                    @if($display_setting->twitter) <a class="btn-social" href="{{ $display_setting->twitter }}" target="_blank"><i class="fab fa-twitter"></i></a> @endif
-                    @if($display_setting->facebook) <a class="btn-social" href="{{ $display_setting->facebook }}" target="_blank"><i class="fab fa-facebook-f"></i></a> @endif
-                    @if($display_setting->youtube) <a class="btn-social" href="{{ $display_setting->youtube }}" target="_blank"><i class="fab fa-youtube"></i></a> @endif
-                    @if($display_setting->telegram) <a class="btn-social" href="{{ $display_setting->telegram }}" target="_blank"><i class="fab fa-telegram-plane"></i></a> @endif
-                    @if($display_setting->instagram) <a class="btn-social" href="{{ $display_setting->instagram }}" target="_blank"><i class="fab fa-instagram"></i></a> @endif
-                    @if($display_setting->whatsapp) <a class="btn-social" href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $display_setting->whatsapp) }}" target="_blank"><i class="fab fa-whatsapp"></i></a> @endif
+                    <a class="btn-social" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="btn-social" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn-social" href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn-social" href="#"><i class="fab fa-instagram"></i></a>
                 </div>
-                @endif
             </div>
 
             <!-- Column 2: Contact Info -->
@@ -523,15 +490,15 @@
                 <h4>{{ __('message.contact_us') ?? 'Get In Touch' }}</h4>
                 <div class="contact-item">
                     <i class="fa fa-map-marker-alt"></i>
-                    <span>{{ $display_setting->address ?? 'Main Office, Addis Ababa, Ethiopia' }}</span>
+                    <span>{{ $display_setting->address ?? '' }}</span>
                 </div>
                 <div class="contact-item">
                     <i class="fa fa-phone-alt"></i>
-                    <span>{{ $display_setting->phone ?? '+251 912 345 464' }}</span>
+                    <span>{{ $display_setting->phone ?? '' }}</span>
                 </div>
                 <div class="contact-item">
                     <i class="fa fa-envelope"></i>
-                    <span>{{ $display_setting->emailInfo ?? 'info@itdse.gov.et' }}</span>
+                    <span>{{ $display_setting->emailInfo ?? '' }}</span>
                 </div>
             </div>
 
@@ -568,7 +535,7 @@
             <div class="row align-items-center">
                 <div class="col-md-6 text-center text-md-start">
                     <p class="copyright-text">
-                        &copy; {{ date('Y') }} <strong>{{ ($locale == 'am' && $display_setting->siteTitle_am) ? $display_setting->siteTitle_am : ($display_setting->siteTitle ?? strtoupper($company_name)) }}</strong>. All Rights Reserved.
+                        &copy; {{ date('Y') }} <strong>{{ $display_setting->siteTitle ?? strtoupper($company_name) }}</strong>. All Rights Reserved.
                     </p>
                 </div>
                 <div class="col-md-6 text-center text-md-end">
@@ -584,6 +551,30 @@
 </footer><!-- SAME SCRIPTS -->
 <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Toastr JS - Load early -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script>
+    // Toastr Configuration
+    toastr.options = {
+        "closeButton": true,
+        "debug": false,
+        "newestOnTop": true,
+        "progressBar": true,
+        "positionClass": "toast-top-right",
+        "preventDuplicates": true,
+        "onclick": null,
+        "showDuration": "300",
+        "hideDuration": "1000",
+        "timeOut": "5000",
+        "extendedTimeOut": "1000",
+        "showEasing": "swing",
+        "hideEasing": "linear",
+        "showMethod": "fadeIn",
+        "hideMethod": "fadeOut"
+    };
+</script>
+
 <script src="{{ asset('lib/wow/wow.min.js') }}"></script>
 <script src="{{ asset('lib/easing/easing.min.js') }}"></script>
 <script src="{{ asset('lib/waypoints/waypoints.min.js') }}"></script>
@@ -595,5 +586,9 @@
 <script src="{{ asset('assets/js/main.js') }}"></script>
 
     @stack('scripts')
+    
+    {{-- Toast Messages - Load at the end of every page --}}
+    @include('layouts.msg')
+    
 </body>
 </html>

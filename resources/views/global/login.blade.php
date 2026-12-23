@@ -25,26 +25,26 @@
         transform: scale(1.1);
     }
     .login-card-premium {
-        background: rgba(18, 18, 18, 0.98);
+        background: rgba(0, 0, 0, 0.95);
         border-radius: 12px;
         box-shadow: 0 25px 50px rgba(0,0,0,0.5);
         overflow: hidden;
         width: 100%;
         max-width: 450px;
-        border: 1px solid rgba(241, 196, 15, 0.3);
+        border: 1px solid rgba(212, 175, 55, 0.3);
         position: relative;
         z-index: 2;
-        backdrop-filter: blur(5px);
+        backdrop-filter: blur(10px);
     }
     .login-card-header {
-        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        background: #000;
         padding: 40px;
         text-align: center;
-        border-bottom: 5px solid #f1c40f; /* Gold accent */
+        border-bottom: 3px solid #d4af37;
     }
     .login-card-header i {
         font-size: 40px;
-        color: #f1c40f;
+        color: #d4af37;
         margin-bottom: 15px;
     }
     .login-card-header h3 {
@@ -57,37 +57,37 @@
     }
     .login-card-body {
         padding: 40px;
-        background: rgba(18, 18, 18, 0.98);
+        background: #000;
     }
     .form-label-premium {
         font-weight: 700;
         text-transform: uppercase;
         font-size: 13px;
-        color: #f1c40f;
+        color: #d4af37;
         letter-spacing: 0.5px;
         margin-bottom: 10px;
     }
     .form-control-premium {
         height: 55px;
-        border: 2px solid #444;
+        border: 2px solid #333;
         border-radius: 8px;
         padding-left: 20px;
         font-size: 15px;
         transition: 0.3s;
-        background: rgba(40, 40, 40, 0.8);
+        background: #111;
+        color: #fff;
+    }
+    .form-control-premium:focus {
+        border-color: #d4af37;
+        box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        background: #111;
         color: #fff;
     }
     .form-control-premium::placeholder {
-        color: #999;
-    }
-    .form-control-premium:focus {
-        border-color: #f1c40f;
-        box-shadow: 0 0 0 0.2rem rgba(241, 196, 15, 0.25);
-        background: rgba(50, 50, 50, 0.9);
-        color: #fff;
+        color: #666;
     }
     .btn-login-premium {
-        background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+        background: #d4af37;
         color: #000;
         height: 55px;
         border-radius: 8px;
@@ -101,37 +101,60 @@
         margin-top: 10px;
     }
     .btn-login-premium:hover {
-        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        background: #f1c40f;
         color: #000;
         transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(241, 196, 15, 0.5);
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.5);
     }
     .forgot-link-premium {
-        color: #f1c40f;
+        color: #d4af37;
         font-weight: 600;
         text-decoration: none;
         font-size: 14px;
         transition: 0.3s;
     }
     .forgot-link-premium:hover {
-        color: #fff;
+        color: #f1c40f;
     }
     .form-check-label {
-        color: #ccc !important;
+        color: #aaa !important;
     }
     .text-muted {
-        color: #999 !important;
-    }
-    .alert-danger {
-        background: rgba(231, 76, 60, 0.2) !important;
-        border: 1px solid rgba(231, 76, 60, 0.5) !important;
-        color: #ff6b6b !important;
+        color: #aaa !important;
     }
     .border-top {
-        border-color: #444 !important;
+        border-top-color: #333 !important;
     }
-    .fw-bold {
-        color: #f1c40f !important;
+    .btn-password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #d4af37;
+        cursor: pointer;
+        padding: 5px 10px;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+    .btn-password-toggle:hover {
+        color: #f1c40f;
+    }
+    .btn-password-toggle:focus {
+        outline: none;
+    }
+    .form-check-input {
+        cursor: pointer;
+        width: 18px;
+        height: 18px;
+    }
+    .form-check-input:checked {
+        background-color: #d4af37;
+        border-color: #d4af37;
+    }
+    .form-check-label {
+        cursor: pointer;
     }
 </style>
 
@@ -144,14 +167,6 @@
         </div>
 
         <div class="login-card-body">
-            @if(session('error'))
-                <div class="alert alert-danger border-0 rounded-3 small mb-4">
-                    <i class="fa fa-exclamation-circle me-2"></i> {{ session('error') }}
-                </div>
-            @endif
-            
-            @include('layouts.msg')
-
             <form action="{{ route('do.login') }}" method="post">
                 @csrf
                 <input type="hidden" name="login_type" value="admin">
@@ -163,7 +178,12 @@
 
                 <div class="form-group mb-4">
                     <label class="form-label-premium">{{ __('message.password') }}</label>
-                    <input type="password" name="password" class="form-control form-control-premium" placeholder="{{ __('message.enter_password_placeholder') }}" required>
+                    <div class="position-relative">
+                        <input type="password" name="password" id="password" class="form-control form-control-premium" placeholder="{{ __('message.enter_password_placeholder') }}" required>
+                        <button type="button" class="btn-password-toggle" onclick="togglePassword('password', this)">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -189,4 +209,23 @@
     </div>
 </div>
 
+@endsection
+
+@section('script')
+<script>
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+        const icon = button.querySelector('i');
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+</script>
 @endsection

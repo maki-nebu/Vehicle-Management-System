@@ -1,0 +1,78 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║              CAN'T LOGIN? TRY THESE:                        ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+OPTION 1: USE DEMO MODE (Easiest!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+On the login screen:
+
+1. Scroll down
+2. Find "Demo Mode" toggle
+3. Turn it ON (will auto-fill credentials)
+4. Click "Login" button
+5. ✅ Should work immediately!
+
+
+OPTION 2: START BACKEND SERVER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Open NEW terminal/PowerShell:
+
+cd "C:\Users\user\Desktop\Vehicle Management System\Vehicle Management System\Vehicle Management System\Vehicle Management System"
+
+php artisan serve --host=192.168.173.201 --port=8000
+
+Keep this running!
+Then try login again.
+
+
+OPTION 3: TEST CONNECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+On the login screen:
+
+1. Click "Test Server Connection" button
+2. See what error shows
+3. Tell me the error message
+
+
+OPTION 4: CHECK SERVER SETTINGS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+On the login screen:
+
+1. Click ⚙️ Settings (top-right)
+2. Check URL: http://192.168.173.201:8000/api
+3. If different, correct it
+4. Click Save
+
+
+WHAT ERROR DO YOU SEE?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+When you click Login:
+
+□ "Connection timeout"?
+  → Backend server not running (use Demo Mode or start server)
+
+□ "Invalid credentials"?
+  → Wrong username/password (use Demo Mode)
+
+□ Nothing happens?
+  → Tell me, I'll help debug
+
+□ App crashes?
+  → Tell me the error
+
+
+QUICKEST FIX: DEMO MODE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Just turn on Demo Mode toggle on login screen!
+Works without backend server.
+Test credentials auto-fill.
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║  Try Demo Mode first! It's the easiest! 🚀                  ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝

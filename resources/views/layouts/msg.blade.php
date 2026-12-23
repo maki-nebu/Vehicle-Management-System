@@ -1,25 +1,30 @@
-@if ($errors->any())
-@foreach ($errors->all() as $error)
-<div class="alert alert-danger">
-    <button type="button" aria-hidden="true" class="close" onclick="this.parentElement.style.display='none'">×</button>
-    <span>
-        <b> Error - </b>
-        {{ $error }}</span>
-</div>
-@endforeach
-@endif
+{{-- Toast Notifications using Toastr.js --}}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        @if ($errors->any())
+            @foreach ($errors->all() as $error)
+                toastr.error("{{ addslashes($error) }}", "Error");
+            @endforeach
+        @endif
 
-@if(session('successMsg'))
-<div class="alert alert-success">
-    <button type="button" aria-hidden="true" class="close" onclick="this.parentElement.style.display='none'">×</button>
-    <span>
-        <b> Success - </b> {{ session('successMsg') }}</span>
-</div>
-@endif
-@if(session('infoMsg'))
-<div class="alert alert-warning">
-    <button type="button" aria-hidden="true" class="close" onclick="this.parentElement.style.display='none'">×</button>
-    <span>
-        <b> Info - </b> {{ session('infoMsg') }}</span>
-</div>
-@endif
+        @if(session('successMsg'))
+            toastr.success("{{ addslashes(session('successMsg')) }}", "Success");
+        @endif
+
+        @if(session('success'))
+            toastr.success("{{ addslashes(session('success')) }}", "Success");
+        @endif
+
+        @if(session('warning'))
+            toastr.warning("{{ addslashes(session('warning')) }}", "Warning");
+        @endif
+
+        @if(session('infoMsg'))
+            toastr.info("{{ addslashes(session('infoMsg')) }}", "Info");
+        @endif
+
+        @if(session('error'))
+            toastr.error("{{ addslashes(session('error')) }}", "Error");
+        @endif
+    });
+</script>

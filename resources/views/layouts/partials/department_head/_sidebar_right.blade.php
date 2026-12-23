@@ -21,7 +21,7 @@
                 <div class="vms-dropdown-body">
                     @if($unreadCount > 0)
                         @foreach($unreadNotifications as $n)
-                            <a href="{{ $n->link ?? 'javascript:void(0);' }}" class="vms-dropdown-item">
+                            <a href="{{ route('notification.open', $n->id) }}" class="vms-dropdown-item">
                                 <div class="vms-item-icon bg-blue-soft">
                                     @if($n->data && isset($n->data['driver_photo']))
                                         <img src="{{ $n->data['driver_photo'] }}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;" onerror="this.src='/Smart/Admin/assets/images/user.png'">
@@ -39,7 +39,7 @@
                         <div class="vms-empty-notif">No new notifications</div>
                     @endif
                 </div>
-                <a href="{{ route('department.dashboard') }}" class="vms-dropdown-footer">View All</a>
+                <a href="{{ route('notifications.inbox') }}" class="vms-dropdown-footer">View All</a>
             </div>
         </div>
 

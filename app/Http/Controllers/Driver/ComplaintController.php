@@ -91,6 +91,27 @@ class ComplaintController extends Controller
             }
         } catch (\Exception $e) {}
 
+        // Notify Super Admins about new complaint
+        try {
+            $superAdmins = \App\Models\SuperAdmin::all();
+            foreach ($superAdmins as $superAdmin) {
+                \App\Helpers\NotificationHelper::create(
+                    $superAdmin->id,
+                    'App\Models\SuperAdmin',
+                    'complaint',
+                    "New complaint from Driver {$user->name} at {$company_name}: " . \Illuminate\Support\Str::limit($request->subject, 40),
+                    route('super_admin.complaints.index'),
+                    'New Complaint Filed',
+                    [
+                        'driver_name' => $user->name,
+                        'company_name' => $company_name,
+                        'subject' => $request->subject,
+                        'priority' => $request->priority
+                    ]
+                );
+            }
+        } catch (\Exception $e) {}
+
         return redirect()->route('driver.complaints.index')->with('success', 'Complaint submitted successfully');
     }
 

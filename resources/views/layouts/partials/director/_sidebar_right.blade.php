@@ -55,7 +55,7 @@
                         <div class="vms-empty-notif">No new notifications</div>
                     @endif
                 </div>
-                <a href="{{ route('director.dashboard') }}" class="vms-dropdown-footer">View All</a>
+                <a href="{{ route('notifications.inbox') }}" class="vms-dropdown-footer">View All</a>
             </div>
         </div>
 

@@ -5,6 +5,12 @@
 .env
 .env.backup
 .env.production
+.env.zip
+*.zip
+/driver_app/build/
+/driver_app/.dart_tool/
+/driver_tracking/build/
+/driver_tracking/.dart_tool/
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml

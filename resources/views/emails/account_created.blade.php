@@ -79,9 +79,17 @@
             
             <p>You can now log in to the system using the following temporary credentials:</p>
             
+            @php
+                $loginUrl = !empty($request->company_name)
+                    ? route('company.login', ['company_name' => $request->company_name])
+                    : url('/login');
+            @endphp
+
             <div class="credentials-box">
+                <p><strong>Bureau / Organization:</strong> {{ $request->company_name }}</p>
                 <p><strong>Email:</strong> {{ $request->company_email }}</p>
                 <p><strong>Password:</strong> {{ $password }}</p>
+                <p><strong>Login Portal:</strong> <a href="{{ $loginUrl }}">{{ $loginUrl }}</a></p>
             </div>
 
             @if(isset($welcomeMessage) && $welcomeMessage)
@@ -91,9 +99,9 @@
                 </div>
             @endif
             
-            <p>Please log in and change your password immediately for security purposes.</p>
+            <p>Please log in via your bureau portal and change your password immediately for security purposes.</p>
             
-            <a href="{{ url('/login') }}" class="btn">Login to Dashboard</a>
+            <a href="{{ $loginUrl }}" class="btn">Login to Bureau Dashboard</a>
         </div>
         <div class="footer">
             <p>&copy; {{ date('Y') }} Vehicle Management System. All rights reserved.</p>

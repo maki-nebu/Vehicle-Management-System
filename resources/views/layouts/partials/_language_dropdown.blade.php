@@ -9,7 +9,7 @@
     <ul class="dropdown-menu lang-menu">
         <li class="lang-header">{{ __('message.lang') }}</li>
         <li>
-            <a href="{{ route('locale.switch', 'en') }}" class="lang-option {{ $currentLocale == 'en' ? 'active' : '' }}">
+            <a href="{{ route('locale.switch', 'en') }}#preserve-scroll" class="lang-option {{ $currentLocale == 'en' ? 'active' : '' }}" onclick="preserveScroll(event, '{{ route('locale.switch', 'en') }}')">
                 <span class="lang-flag">🇺🇸</span>
                 <span class="lang-name">{{ __('message.eng') }}</span>
                 @if($currentLocale == 'en')
@@ -18,7 +18,7 @@
             </a>
         </li>
         <li>
-            <a href="{{ route('locale.switch', 'am') }}" class="lang-option {{ $currentLocale == 'am' ? 'active' : '' }}">
+            <a href="{{ route('locale.switch', 'am') }}#preserve-scroll" class="lang-option {{ $currentLocale == 'am' ? 'active' : '' }}" onclick="preserveScroll(event, '{{ route('locale.switch', 'am') }}')">
                 <span class="lang-flag">🇪🇹</span>
                 <span class="lang-name">{{ __('message.am') }}</span>
                 @if($currentLocale == 'am')
@@ -186,6 +186,24 @@
 </style>
 
 <script>
+// Preserve scroll position when switching language
+function preserveScroll(event, url) {
+    event.preventDefault();
+    // Save current scroll position
+    sessionStorage.setItem('scrollPosition', window.scrollY);
+    // Navigate to language switch URL
+    window.location.href = url;
+}
+
+// Restore scroll position after page load
+window.addEventListener('load', function() {
+    const scrollPos = sessionStorage.getItem('scrollPosition');
+    if (scrollPos) {
+        window.scrollTo(0, parseInt(scrollPos));
+        sessionStorage.removeItem('scrollPosition');
+    }
+});
+
 // Toggle language dropdown
 function toggleLangDropdown(event) {
     event.preventDefault();

@@ -358,7 +358,7 @@
             </div>
             <div class="col-lg-6 wow fadeInRight">
                 <div class="ps-lg-4">
-                    <h2 class="display-5 fw-bold mb-4 text-dark" style="font-family: 'Barlow', sans-serif;">Our Mission & <span style="color: var(--brand-green);">Expertise</span></h2>
+                    <h2 class="display-5 fw-bold mb-4 text-dark" style="font-family: 'Barlow', sans-serif;">Driving the Future of <span style="color: var(--brand-green);">Smart Mobility</span></h2>
                     
                     <div class="row g-4 mb-4 mt-2">
                         <div class="col-sm-6">
@@ -400,9 +400,6 @@
 
     </div>
 </div>
-
-<!-- Smart Mobility Section -->
-@include('user.partials.smart-mobility-section')
 
 @push('scripts')
 <script>

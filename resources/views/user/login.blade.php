@@ -25,19 +25,19 @@
         transform: scale(1.1);
     }
     .login-card-premium {
-        background: #faf8f3;
+        background: rgba(255, 255, 255, 0.95);
         border-radius: 12px;
         box-shadow: 0 25px 50px rgba(0,0,0,0.3);
         overflow: hidden;
         width: 100%;
         max-width: 450px;
-        border: 2px solid #e8dcc8;
+        border: none;
         position: relative;
         z-index: 2;
         backdrop-filter: blur(5px);
     }
     .login-card-header {
-        background: var(--brand-green, #275449); 
+        background: var(--brand-green, #1a1a2e); 
         padding: 40px;
         text-align: center;
         border-bottom: 5px solid var(--brand-gold, #f1c40f); 
@@ -71,33 +71,30 @@
     }
     .login-card-body {
         padding: 40px;
-        background: #faf8f3;
     }
     .form-label-premium {
         font-weight: 700;
         text-transform: uppercase;
         font-size: 13px;
-        color: #5a4a3a;
+        color: #555;
         letter-spacing: 0.5px;
         margin-bottom: 10px;
     }
     .form-control-premium {
         height: 55px;
-        border: 2px solid #e8dcc8;
+        border: 2px solid #eee;
         border-radius: 8px;
         padding-left: 20px;
         font-size: 15px;
         transition: 0.3s;
-        background: #fff;
     }
     .form-control-premium:focus {
-        border-color: var(--brand-green, #275449);
-        box-shadow: 0 0 0 0.2rem rgba(39, 84, 73, 0.15);
-        background: #fff;
+        border-color: var(--brand-green, #1a1a2e);
+        box-shadow: none;
     }
     .btn-login-premium {
-        background: var(--brand-green, #275449);
-        color: #fff;
+        background: var(--brand-green, #1a1a2e);
+        color: var(--brand-gold, #f1c40f);
         height: 55px;
         border-radius: 8px;
         font-weight: 800;
@@ -113,10 +110,10 @@
         background: #1e4038;
         color: #fff;
         transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(39, 84, 73, 0.4);
+        box-shadow: 0 5px 15px rgba(39, 84, 73, 0.3);
     }
     .forgot-link-premium {
-        color: var(--brand-green, #275449);
+        color: var(--brand-green, #1a1a2e);
         font-weight: 600;
         text-decoration: none;
         font-size: 14px;
@@ -125,11 +122,36 @@
     .forgot-link-premium:hover {
         color: var(--brand-gold, #f1c40f);
     }
-    .form-check-label {
-        color: #6a5a4a !important;
+    .btn-password-toggle {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--brand-green, #1a1a2e);
+        cursor: pointer;
+        padding: 5px 10px;
+        font-size: 18px;
+        transition: 0.3s;
     }
-    .border-top {
-        border-color: #e8dcc8 !important;
+    .btn-password-toggle:hover {
+        color: var(--brand-gold, #f1c40f);
+    }
+    .btn-password-toggle:focus {
+        outline: none;
+    }
+    .form-check-input {
+        cursor: pointer;
+        width: 18px;
+        height: 18px;
+    }
+    .form-check-input:checked {
+        background-color: var(--brand-green, #1a1a2e);
+        border-color: var(--brand-green, #1a1a2e);
+    }
+    .form-check-label {
+        cursor: pointer;
     }
 </style>
 
@@ -138,18 +160,10 @@
         <div class="login-card-header">
             <div class="company-badge">{{ strtoupper($company_name) }}</div>
             <i class="fa fa-user-circle"></i>
-            <h3>{{ __('message.staff_access') }}</h3>
+            <h3>{{ __('message.employee_portal') }}</h3>
         </div>
 
         <div class="login-card-body">
-            @if(session('error'))
-                <div class="alert alert-danger border-0 rounded-3 small mb-4">
-                    <i class="fa fa-exclamation-circle me-2"></i> {{ session('error') }}
-                </div>
-            @endif
-            
-            @include('layouts.msg')
-
             <form action="{{ route('company.login.submit', ['company_name' => $company_name]) }}" method="post">
                 @csrf
                 <input type="hidden" name="login_type" value="staff">
@@ -161,7 +175,12 @@
 
                 <div class="form-group mb-4">
                     <label class="form-label-premium">{{ __('message.password') }}</label>
-                    <input type="password" name="password" class="form-control form-control-premium" placeholder="{{ __('message.enter_password_placeholder') }}" required>
+                    <div class="position-relative">
+                        <input type="password" name="password" id="password" class="form-control form-control-premium" placeholder="{{ __('message.enter_password_placeholder') }}" required>
+                        <button type="button" class="btn-password-toggle" onclick="togglePassword('password', this)">
+                            <i class="fa fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -186,3 +205,22 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+        const icon = button.querySelector('i');
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+</script>
+@endpush

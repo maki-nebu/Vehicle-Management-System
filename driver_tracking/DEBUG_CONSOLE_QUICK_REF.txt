@@ -1,0 +1,162 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    API DEBUG CONSOLE - QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+HOW TO OPEN DEBUG CONSOLE:
+───────────────────────────────────────────────────────────────────────────────
+1. Go to Login Screen
+2. Look at TOP-RIGHT corner
+3. Tap the GREEN button with "</>" symbol (next to Settings gear icon)
+4. Debug Console opens!
+
+
+WHAT YOU'LL SEE:
+───────────────────────────────────────────────────────────────────────────────
+
+Section 1: SERVER CONFIGURATION
+├─ Shows your API base URL (e.g., http://192.168.246.201:8000/api)
+└─ This is where the app sends login requests
+
+Section 2: TEST CREDENTIALS
+├─ Email: driver@example.com (can be changed)
+├─ Password: password (can be changed)
+└─ Modify to test different accounts
+
+Section 3: ACTION BUTTONS
+├─ "Send Login Request" → Makes actual API call to backend
+└─ "Show cURL Command" → Shows terminal command for testing
+
+Section 4: RESPONSE (appears after sending request)
+├─ Status Card
+│  ├─ Success/Failure indicator
+│  └─ HTTP Status Code (200, 401, 422, etc.)
+│
+├─ Profile Photo URL ⭐ IMPORTANT!
+│  ├─ Shows exact URL returned by backend
+│  ├─ Preview of the image (if URL is valid)
+│  └─ Shows error if image doesn't load
+│
+├─ Full Response (JSON)
+│  ├─ Complete formatted JSON
+│  └─ All fields from backend
+│
+├─ Raw Response Body
+│  ├─ Exact raw JSON from server
+│  └─ Copy this for debugging
+│
+└─ Response Headers
+   ├─ HTTP headers from server
+   └─ Content-Type, Auth, etc.
+
+
+PROFILE_PHOTO FIELD EXPLAINED:
+───────────────────────────────────────────────────────────────────────────────
+
+Expected values in debug console:
+
+✅ VALID URL:
+   "https://ui-avatars.com/api/?name=John+Doe&background=4C3E9F..."
+   "http://192.168.246.201:8000/storage/profile_photos/user_123.jpg"
+   → Image preview should show
+
+⚠️  NULL/EMPTY:
+   "profile_photo": null
+   "profile_photo": ""
+   → Backend didn't return profile photo
+
+❌ BROKEN URL:
+   "https://example.com/photo.jpg" (image doesn't load)
+   → URL is invalid or unreachable
+
+REMEMBER: The profile_photo URL can be in multiple locations:
+   1. response['profile_photo']
+   2. response['user']['profile_photo']
+   3. response['driver']['profile_photo']
+   → App checks all three, debug console shows whichever is found
+
+
+QUICK TROUBLESHOOTING:
+───────────────────────────────────────────────────────────────────────────────
+
+Problem: Profile photo is NULL
+Action:
+  1. Open debug console
+  2. Send login request
+  3. Check "Profile Photo URL" section
+  4. If null, backend is not returning profile_photo
+  5. Contact backend team to add this field
+
+Problem: Image shows error
+Action:
+  1. Copy the URL from debug console
+  2. Paste in browser address bar
+  3. If 404 or error, URL is wrong
+  4. Check backend storage paths
+  5. Verify image files exist
+
+Problem: HTTP 401 (Unauthorized)
+Action:
+  1. Check credentials in debug console
+  2. Verify email/password are correct
+  3. Try test account: driver@example.com / password
+  4. Contact admin if still failing
+
+Problem: HTTP 422 (Validation Error)
+Action:
+  1. Check the error message in Raw Response Body
+  2. Look for what field is invalid
+  3. Verify email format is correct
+  4. Ensure password meets requirements
+
+Problem: Cannot reach server
+Action:
+  1. Go to Settings (gear button)
+  2. Update Server URL if needed
+  3. Make sure backend is running
+  4. Check WiFi/network connection
+  5. Try "Test Server Connection" button
+
+
+COPY cURL COMMAND:
+───────────────────────────────────────────────────────────────────────────────
+1. In debug console, click "Show cURL Command"
+2. Command appears in code block
+3. Copy entire command
+4. Open Terminal/Command Prompt
+5. Paste and press Enter
+6. You'll see same response as app
+
+
+STATUS CODES QUICK LOOKUP:
+───────────────────────────────────────────────────────────────────────────────
+200 ✓ Success - Login worked
+201 ✓ Created - Request successful
+400 ✗ Bad Request - Fix your request
+401 ✗ Unauthorized - Wrong credentials or not authenticated
+422 ✗ Validation Error - Invalid data (wrong email format, etc.)
+500 ✗ Server Error - Backend problem
+503 ✗ Service Unavailable - Server is down
+
+
+KEY INFO TO SHARE IF REPORTING ISSUE:
+───────────────────────────────────────────────────────────────────────────────
+When reporting a bug, include:
+1. Screenshot of Status Card (shows success/failure + status code)
+2. Screenshot of Full Response (JSON) section
+3. Screenshot of Profile Photo URL section
+4. What you expected vs what you got
+5. What credentials you used (don't share actual passwords!)
+
+
+DEVELOPER NOTE:
+───────────────────────────────────────────────────────────────────────────────
+The debug console is:
+✓ Great for: Testing APIs, debugging auth, checking data structure
+✗ NOT for: Performance testing, load testing, security testing
+✓ Included in: Debug and Release builds
+✓ Location: Green "</>" button on Login Screen
+
+
+═══════════════════════════════════════════════════════════════════════════════
+For more details, see: DEBUG_SCREEN_GUIDE.md
+═══════════════════════════════════════════════════════════════════════════════

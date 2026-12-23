@@ -46,7 +46,7 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>Full Name</label>
-                                            <input type="text" name="name" class="form-control" value="{{ old('name', $admin->name) }}" readonly style="background-color: #f8fafc; cursor: not-allowed; border-color: #e2e8f0; color: #64748b; font-weight: 600;">
+                                            <input type="text" name="name" class="form-control" value="{{ old('name', $admin->name) }}" required>
                                             @error('name')<small class="text-danger">{{ $message }}</small>@enderror
                                         </div>
                                     </div>
@@ -63,7 +63,7 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label>{{ __('message.company_name') }}</label>
-                                            <input type="text" name="company_name" class="form-control" value="{{ old('company_name', $admin->company_name) }}" readonly style="background-color: #f8fafc; cursor: not-allowed; border-color: #e2e8f0; color: #64748b; font-weight: 600;">
+                                            <input type="text" name="company_name" class="form-control" value="{{ old('company_name', $admin->company_name) }}">
                                         </div>
                                     </div>
                                     <div class="col-md-6">

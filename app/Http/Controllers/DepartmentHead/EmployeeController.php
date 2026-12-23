@@ -71,7 +71,7 @@ class EmployeeController extends Controller
         $data['is_fuel_manager'] = $request->has('is_fuel_manager') ? true : false;
 
         if ($request->hasFile('profile_photo')) {
-            $path = $request->file('profile_photo')->store('profile_photos', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'profile_photos');
             $data['profile_photo'] = $path;
         }
 
@@ -83,7 +83,15 @@ class EmployeeController extends Controller
             $employee->assignRole($employeeRole);
         }
 
-        return redirect()->route('department.employees.index')->with('success', 'Employee registered successfully.');
+        $notice = \App\Services\AccountNotifier::registered(
+            $request->email,
+            $request->name,
+            $request->password,
+            'Employee',
+            $data['company_name'] ?? null
+        );
+
+        return redirect()->route('department.employees.index')->with('success', 'Employee registered successfully.' . $notice);
     }
 
     /**
@@ -138,9 +146,9 @@ class EmployeeController extends Controller
         if ($request->hasFile('profile_photo')) {
             // Delete old photo if exists
             if ($employee->profile_photo) {
-                Storage::disk('public')->delete($employee->profile_photo);
+                \App\Support\ProfilePhoto::delete($employee->profile_photo);
             }
-            $path = $request->file('profile_photo')->store('profile_photos', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'profile_photos');
             $data['profile_photo'] = $path;
         }
 
@@ -156,7 +164,7 @@ class EmployeeController extends Controller
     {
         $employee = Employee::findOrFail($id);
         if ($employee->profile_photo) {
-            Storage::disk('public')->delete($employee->profile_photo);
+            \App\Support\ProfilePhoto::delete($employee->profile_photo);
         }
         $employee->delete();
 

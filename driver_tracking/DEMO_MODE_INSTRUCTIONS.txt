@@ -1,0 +1,64 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║              QUICK FIX - USE DEMO MODE!                     ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+EASIEST SOLUTION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+On your phone login screen:
+
+1. Scroll down (below the Register link)
+
+2. You'll see a BIG "Demo Mode" box:
+   ┌─────────────────────────────────┐
+   │  ⚡ Demo Mode           [OFF]  │
+   │     Test without backend  ↑    │
+   └─────────────────────────────────┘
+
+3. Tap the switch to turn it ON
+
+4. Username & password will auto-fill:
+   - driver@example.com
+   - password
+
+5. Click the yellow "Login →" button
+
+6. ✅ You're in!
+
+
+WHY DEMO MODE?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Works WITHOUT backend server
+- No IP connection needed
+- Instant testing
+- Mock data loaded automatically
+
+
+FOR REAL LOGIN (Backend):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open NEW terminal
+2. Run:
+   cd "C:\Users\user\Desktop\Vehicle Management System\Vehicle Management System\Vehicle Management System\Vehicle Management System"
+   php artisan serve --host=192.168.173.201 --port=8000
+
+3. Keep terminal running
+4. Turn OFF Demo Mode in app
+5. Enter real credentials
+6. Click Login
+
+
+SETTINGS BUTTON:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+If settings won't open, just use:
+- "Test Server Connection" button (scroll down)
+- Or use Demo Mode (easiest!)
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║  Just turn on Demo Mode and login! That's it! 🚀           ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝

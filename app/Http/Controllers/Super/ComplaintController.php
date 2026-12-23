@@ -40,16 +40,13 @@ class ComplaintController extends Controller
              $query->where('status', $request->status);
         }
 
-        // Sort by Priority first (High -> Medium -> Low), then by Date
-        $query->orderByRaw("CASE 
-            WHEN priority = 'high' THEN 1 
-            WHEN priority = 'medium' THEN 2 
-            WHEN priority = 'low' THEN 3 
-            ELSE 4 
-        END ASC");
-
-        if ($request->has('sort') && $request->sort == 'oldest') {
-            $query->oldest();
+        // Sort
+        if ($request->has('sort')) {
+            if ($request->sort == 'oldest') {
+                $query->oldest();
+            } else {
+                $query->latest();
+            }
         } else {
             $query->latest();
         }
@@ -65,8 +62,41 @@ class ComplaintController extends Controller
     {
         $admins = \App\Models\Admin::whereNotNull('company_name')
                                    ->where('company_name', '!=', '')
+                                   ->orderBy('company_name')
                                    ->get();
-        // This view will now list companies as cards
+
+        $settingsByCompany = \App\Models\Setting::whereNotNull('company_name')
+            ->get()
+            ->keyBy(fn ($s) => strtolower(trim($s->company_name)));
+
+        foreach ($admins as $admin) {
+            $key = strtolower(trim($admin->company_name));
+            $setting = $settingsByCompany->get($key);
+            $logoUrl = null;
+
+            if ($setting && !empty($setting->logo)) {
+                $logoPath = public_path('uploads/Setting/' . $setting->logo);
+                if (file_exists($logoPath)) {
+                    $logoUrl = asset('uploads/Setting/' . $setting->logo);
+                }
+            }
+
+            if (!$logoUrl) {
+                $photo = $admin->profile_photo ?: $admin->image;
+                if ($photo) {
+                    if (\Illuminate\Support\Str::startsWith($photo, ['http://', 'https://'])) {
+                        $logoUrl = $photo;
+                    } elseif (\Illuminate\Support\Str::startsWith($photo, ['img/', 'assets/', 'uploads/', 'storage/'])) {
+                        $logoUrl = asset($photo);
+                    } else {
+                        $logoUrl = asset('storage/' . $photo);
+                    }
+                }
+            }
+
+            $admin->company_logo_url = $logoUrl;
+        }
+
         return view('super_admin.complaints.create', compact('admins'));
     }
 
@@ -146,12 +176,105 @@ class ComplaintController extends Controller
         return redirect()->back()->with('success', 'Message updated');
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
+        if ($request->input('source') === 'sent') {
+            $msg = \App\Models\SuperComplaint::findOrFail($id);
+            $msg->delete();
+            return redirect()->back()->with('success', 'Message deleted successfully');
+        }
+
+        $complaint = Complaint::where('complainer_type', 'App\Models\Admin')->find($id);
+        if ($complaint) {
+            $complaint->delete();
+            \App\Models\Log::create([
+                'action' => "Deleted Complaint #" . $id,
+                'user_id' => Auth::guard('super_admin')->id(),
+            ]);
+            return redirect()->back()->with('success', 'Complaint deleted successfully');
+        }
+
         $msg = \App\Models\SuperComplaint::findOrFail($id);
         $msg->delete();
 
-        return redirect()->back()->with('success', 'Message deleted');
+        return redirect()->back()->with('success', 'Message deleted successfully');
+    }
+
+    public function bulkDestroy(Request $request)
+    {
+        $ids = array_values(array_filter(array_map('intval', (array) $request->input('ids', []))));
+        if (empty($ids)) {
+            return redirect()->back()->with('error', 'No complaints selected for deletion.');
+        }
+
+        $count = Complaint::where('complainer_type', 'App\Models\Admin')
+            ->whereIn('id', $ids)
+            ->delete();
+
+        \App\Models\Log::create([
+            'action' => "Bulk deleted {$count} complaint(s)",
+            'user_id' => Auth::guard('super_admin')->id(),
+        ]);
+
+        return redirect()->back()->with('success', "{$count} selected complaint(s) deleted successfully.");
+    }
+
+    public function bulkExport(Request $request)
+    {
+        $rawIds = $request->query('ids', '');
+        $ids = array_values(array_filter(array_map('intval', explode(',', (string) $rawIds))));
+
+        if (empty($ids)) {
+            return redirect()->back()->with('error', 'No complaints selected for export.');
+        }
+
+        $data = Complaint::with('complainer')
+            ->where('complainer_type', 'App\Models\Admin')
+            ->whereIn('id', $ids)
+            ->latest()
+            ->get();
+
+        if ($data->isEmpty()) {
+            return redirect()->back()->with('error', 'Selected complaints were not found.');
+        }
+
+        $type = $request->query('type', 'pdf');
+
+        if ($type === 'csv' || $type === 'excel') {
+            $filename = "selected_complaints_" . date('Ymd_His') . "." . ($type === 'excel' ? 'xls' : 'csv');
+            $headers = [
+                "Content-type"        => $type === 'excel' ? "application/vnd.ms-excel" : "text/csv",
+                "Content-Disposition" => "attachment; filename=$filename",
+                "Pragma"              => "no-cache",
+                "Cache-Control"       => "must-revalidate, post-check=0, pre-check=0",
+                "Expires"             => "0"
+            ];
+            $columns = ['ID', 'Company Name', 'Admin Name', 'Subject', 'Message', 'Priority', 'Status', 'Date'];
+            $callback = function () use ($data, $columns) {
+                if (ob_get_level()) {
+                    ob_end_clean();
+                }
+                $file = fopen('php://output', 'w');
+                fputcsv($file, $columns);
+                foreach ($data as $row) {
+                    fputcsv($file, [
+                        $row->id,
+                        $row->complainer->company_name ?? 'N/A',
+                        $row->complainer->name ?? 'Unknown',
+                        $row->subject,
+                        $row->message,
+                        $row->priority,
+                        $row->status,
+                        $row->created_at ? $row->created_at->format('Y-m-d H:i') : '',
+                    ]);
+                }
+                fclose($file);
+            };
+            return response()->stream($callback, 200, $headers);
+        }
+
+        $pdf = \PDF::loadView('super_admin.complaints.export_pdf', compact('data'));
+        return $pdf->download('selected_complaints_' . date('Ymd_His') . '.pdf');
     }
 
     public function show($id)

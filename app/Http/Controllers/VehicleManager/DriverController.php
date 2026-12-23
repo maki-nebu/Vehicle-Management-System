@@ -120,7 +120,7 @@ class DriverController extends Controller
         ];
 
         if ($request->hasFile('profile_photo')) {
-            $data['profile_photo'] = $request->file('profile_photo')->store('drivers', 'public');
+            $data['profile_photo'] = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'drivers');
         }
 
         // Handle Car Assignment
@@ -132,7 +132,17 @@ class DriverController extends Controller
 
         Driver::create($data);
 
-        return redirect()->route('vehicle_manager.driver.index')->with('success', 'Driver registered successfully.');
+        $notice = \App\Services\AccountNotifier::registered(
+            $request->email,
+            $request->name,
+            $request->password,
+            'Driver',
+            $data['company_name'] ?? null,
+            $phones[0] ?? null,
+            true
+        );
+
+        return redirect()->route('vehicle_manager.driver.index')->with('success', 'Driver registered successfully.' . $notice);
     }
 
     public function edit($id)
@@ -203,9 +213,9 @@ class DriverController extends Controller
 
         if ($request->hasFile('profile_photo')) {
             if ($driver->profile_photo) {
-                Storage::disk('public')->delete($driver->profile_photo);
+                \App\Support\ProfilePhoto::delete($driver->profile_photo);
             }
-            $data['profile_photo'] = $request->file('profile_photo')->store('drivers', 'public');
+            $data['profile_photo'] = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'drivers');
         }
 
         $driver->update($data);

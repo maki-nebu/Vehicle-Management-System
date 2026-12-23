@@ -163,6 +163,68 @@
         color: #666;
         font-size: 15px;
     }
+
+    /* Guidelines & Instructions Box */
+    .guideline-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 5px solid #275449;
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 26px;
+    }
+
+    .guideline-box-title {
+        font-size: 14px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #0f172a;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .guideline-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .guideline-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13.5px;
+        color: #334155;
+        line-height: 1.55;
+        margin-bottom: 8px;
+    }
+
+    .guideline-list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .guideline-list li i {
+        color: #275449;
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+
+    .stamp-requirement-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fcd34d;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 10px;
+    }
     
     /* Form Elements */
     .premium-form-group {
@@ -309,13 +371,21 @@
             <!-- Left Info Panel -->
             <div class="request-info-panel">
                 <div class="info-brand">
-                    @php
-                        $locale = app()->getLocale();
-                        $requestTitle = ($locale == 'am' && $setting->siteTitle_am) ? $setting->siteTitle_am : ($setting->siteTitle ?? 'AdminFleet');
-                    @endphp
-                    <h6>{{ strtoupper($requestTitle) }}</h6>
-                    <h1>{{ strtoupper(__('message.vehicle_management_system')) }} <br> {{ __('message.join_the_network') }}</h1>
-                    <p class="text-white-50">{{ ($locale == 'am' && $setting->siteMoto_am) ? $setting->siteMoto_am : ($setting->SiteMoto ?? __('message.start_journey_fleet_management')) }}</p>
+                    <h6>{{ strtoupper($setting->siteTitle ?? 'AdminFleet') }}</h6>
+                    <h1>
+                        @if(app()->getLocale() == 'am')
+                            የተሽከርካሪ አስተዳደር ስርዓት <br> ወደ አውታረመረብ ይቀላቀሉ
+                        @else
+                            VEHICLE MANAGEMENT SYSTEM <br> Join The Network
+                        @endif
+                    </h1>
+                    <p class="text-white-50">
+                        @if(app()->getLocale() == 'am')
+                            {{ $setting->SiteMoto_am ?? 'የቢሮዎን የተሽከርካሪ አስተዳደር ዲጂታል ለማድረግ ጉዞዎን ዛሬ ይጀምሩ።' }}
+                        @else
+                            {{ $setting->SiteMoto ?? 'Start your journey towards digitalizing your bureau\'s fleet management today.' }}
+                        @endif
+                    </p>
                 </div>
                 
                 <ul class="info-features">
@@ -324,8 +394,8 @@
                             <i class="fa fa-shield-alt"></i>
                         </div>
                         <div class="feature-text">
-                            <h5>{{ __('message.secure_verification') }}</h5>
-                            <p>{{ __('message.secure_verification_desc') }}</p>
+                            <h5>{{ app()->getLocale() == 'am' ? 'ደህንነቱ የተጠበቀ ማረጋገጫ' : 'Secure Verification' }}</h5>
+                            <p>{{ app()->getLocale() == 'am' ? 'የመድረክ ደህንነት እና ታማኝነት ለማረጋገጥ እያንዳንዱን ጥያቄ በእጅ እንረጋገጣለን።' : 'We verify every request manually to ensure platform security and integrity.' }}</p>
                         </div>
                     </li>
                     <li>
@@ -333,8 +403,8 @@
                             <i class="fa fa-bolt"></i>
                         </div>
                         <div class="feature-text">
-                            <h5>{{ __('message.fast_processing') }}</h5>
-                            <p>{{ __('message.fast_processing_desc') }}</p>
+                            <h5>{{ app()->getLocale() == 'am' ? 'ፈጣን ሂደት' : 'Fast Processing' }}</h5>
+                            <p>{{ app()->getLocale() == 'am' ? 'ጥያቄዎች በተለምዶ በ2-3 የስራ ሰዓት ውስጥ ይገመገማሉ እና ይፀድቃሉ።' : 'Requests are typically reviewed and approved within 2-3 business hours.' }}</p>
                         </div>
                     </li>
                     <li>
@@ -342,8 +412,8 @@
                             <i class="fa fa-chart-line"></i>
                         </div>
                         <div class="feature-text">
-                            <h5>{{ __('message.instant_access') }}</h5>
-                            <p>{{ __('message.instant_access_desc') }}</p>
+                            <h5>{{ app()->getLocale() == 'am' ? 'ፈጣን መዳረሻ' : 'Instant Access' }}</h5>
+                            <p>{{ app()->getLocale() == 'am' ? 'ከፀደቀ በኋላ፣ ወዲያውኑ ወደ ሙሉ መድረክ ባህሪዎች መዳረሻ ያገኛሉ።' : 'Once approved, you\'ll get immediate access to the full platform features.' }}</p>
                         </div>
                     </li>
                 </ul>
@@ -352,15 +422,36 @@
             <!-- Right Form Panel -->
             <div class="request-form-panel">
                 <div class="form-header">
-                    <h2>{{ __('message.submit_request_title') }}</h2>
-                    <p>{{ __('message.submit_request_form_desc') }}</p>
+                    <h2>{{ app()->getLocale() == 'am' ? 'ጥያቄ ያስገቡ' : 'Submit Request' }}</h2>
+                    <p>{{ app()->getLocale() == 'am' ? 'ለድርጅትዎ መዳረሻ ለመጠየቅ ከዚህ በታች ያለውን ቅጽ ይሙሉ።' : 'Fill out the form below to request access for your organization.' }}</p>
+                </div>
+
+                <!-- Guidelines & Approval Instructions -->
+                <div class="guideline-box" id="submissionGuidelines">
+                    <div class="guideline-box-title">
+                        <i class="fa fa-clipboard-check text-success"></i>
+                        {{ app()->getLocale() == 'am' ? 'ከማስገባትዎ በፊት መመሪያዎች እና የማጽደቂያ መስፈርቶች' : 'Submission Guidelines & Approval Instructions' }}
+                    </div>
+                    <ul class="guideline-list">
+                        @if(app()->getLocale() == 'am')
+                            <li><i class="fa fa-stamp"></i><span><strong>ኦፊሴላዊ ማኅተም ያለው PDF ደብዳቤ፡</strong> የሚሰቀለው የፈቃድ ሰነድ (.pdf) የተቋሙን <strong>ኦፊሴላዊ ማኅተም</strong> እና <strong>የተፈቀደለት ኃላፊ ፊርማ</strong> የያዘ መሆን አለበት። ማኅተም የሌለው ሰነድ አይፀድቅም።</span></li>
+                            <li><i class="fa fa-file-pdf"></i><span><strong>የፋይል ዓይነት እና ግልጽነት፡</strong> ግልጽና የሚነበብ <strong>.pdf</strong> ፋይል ብቻ ይስቀሉ። ማኅተሙና የቢሮው ስም በግልጽ መታየት አለባቸው።</span></li>
+                            <li><i class="fa fa-envelope-open-text"></i><span><strong>ትክክለኛ የቢሮ መረጃ፡</strong> ያስገቡት የድርጅት ስም፣ ኦፊሴላዊ ኢሜይል እና የአስተዳዳሪ ስም ከማኅተሙ ደብዳቤ ጋር መመሳሰል አለባቸው።</span></li>
+                            <li><i class="fa fa-check-double"></i><span><strong>የማጽደቅ ሂደት፡</strong> ጥያቄዎ በዋናው አስተዳዳሪ ከተረጋገጠ በኋላ የመግቢያ መለያ እና የይለፍ ቃል ወደ ኦፊሴላዊ ኢሜይልዎ ይላካል።</span></li>
+                        @else
+                            <li><i class="fa fa-stamp"></i><span><strong>Official Stamp &amp; Signature Required:</strong> Your authorization PDF letter <strong>must contain your bureau's official stamp/seal</strong> and an <strong>authorized signature</strong> on official letterhead. Applications without an official stamp will not be approved.</span></li>
+                            <li><i class="fa fa-file-pdf"></i><span><strong>Legible PDF Format Only:</strong> Upload a clear, readable <strong>.pdf</strong> scan where the stamp, letterhead, and approval text are clearly visible.</span></li>
+                            <li><i class="fa fa-envelope-open-text"></i><span><strong>Matching Official Details:</strong> Organization Name, Official Email (used to receive login credentials), and Admin Full Name must match the stamped authorization letter.</span></li>
+                            <li><i class="fa fa-check-double"></i><span><strong>Approval &amp; Account Delivery:</strong> After verification by the Super Admin, your bureau account will be activated and login credentials sent to your email.</span></li>
+                        @endif
+                    </ul>
                 </div>
 
                 @if(session('success'))
                     <div class="alert alert-success border-0 rounded-3 mb-4 p-3 d-flex align-items-center bg-success text-white">
                         <i class="fa fa-check-circle fa-2x me-3"></i>
                         <div>
-                            <h6 class="mb-0 fw-bold">{{ __('message.request_sent_successfully') }}</h6>
+                            <h6 class="mb-0 fw-bold">{{ app()->getLocale() == 'am' ? 'ጥያቄ በተሳካ ሁኔታ ተልኳል!' : 'Request Sent Successfully!' }}</h6>
                             <small>{{ session('success') }}</small>
                         </div>
                     </div>
@@ -380,55 +471,59 @@
                     @csrf
 
                     <div class="premium-form-group">
-                        <label class="premium-label">{{ __('message.organization_name') }}</label>
-                        <input type="text" name="company_name" id="company_name" class="premium-input" placeholder="{{ __('message.enter_organization_name') }}" required>
-                        <span id="company_name_error" class="validation-error">{{ __('message.company_name_same_email_error') }}</span>
-                        <span id="company_unique_error" class="validation-error">{{ __('message.company_name_already_requested') }}</span>
-                        <span id="company_registered_error" class="validation-error">{{ __('message.company_already_registered') }}</span>
+                        <label class="premium-label">{{ app()->getLocale() == 'am' ? 'የድርጅት ስም' : 'Organization Name' }}</label>
+                        <input type="text" name="company_name" id="company_name" class="premium-input" placeholder="{{ app()->getLocale() == 'am' ? 'ሙሉ የድርጅት ስም ያስገቡ' : 'Enter full organization name' }}" required>
+                        <span id="company_name_error" class="validation-error">{{ app()->getLocale() == 'am' ? 'የድርጅት ስም ከኢሜይል ጋር ተመሳሳይ መሆን አይችልም' : 'Company name cannot be the same as the email' }}</span>
+                        <span id="company_unique_error" class="validation-error">{{ app()->getLocale() == 'am' ? 'ይህ የድርጅት ስም ቀድሞውኑ ተጠይቋል' : 'This company name is already requested' }}</span>
+                        <span id="company_registered_error" class="validation-error">{{ app()->getLocale() == 'am' ? 'ይህ ኩባንያ ቀድሞውኑ ተመዝግቧል' : 'This company is already registered' }}</span>
                         <div id="checking_loader" class="loader-status">
-                            <i class="fa fa-spinner fa-spin me-1"></i> {{ __('message.checking_availability') }}
+                            <i class="fa fa-spinner fa-spin me-1"></i> {{ app()->getLocale() == 'am' ? 'መገኘት በማረጋገጥ ላይ...' : 'Checking availability...' }}
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="col-md-6">
                             <div class="premium-form-group">
-                                <label class="premium-label">{{ __('message.official_email') }}</label>
+                                <label class="premium-label">{{ app()->getLocale() == 'am' ? 'ኦፊሴላዊ ኢሜይል' : 'Official Email' }}</label>
                                 <input type="email" name="company_email" id="company_email" class="premium-input" placeholder="admin@example.com" required>
-                                <span id="company_email_error" class="validation-error">{{ __('message.invalid_email_address') }}</span>
-                                <span id="email_unique_error" class="validation-error">{{ __('message.email_already_requested') }}</span>
-                                <span id="email_registered_error" class="validation-error">{{ __('message.email_already_registered') }}</span>
+                                <span id="company_email_error" class="validation-error">{{ app()->getLocale() == 'am' ? 'ልክ ያልሆነ የኢሜይል አድራሻ' : 'Invalid email address' }}</span>
+                                <span id="email_unique_error" class="validation-error">{{ app()->getLocale() == 'am' ? 'ኢሜይል ቀድሞውኑ ተጠይቋል' : 'Email already requested' }}</span>
+                                <span id="email_registered_error" class="validation-error">{{ app()->getLocale() == 'am' ? 'ኢሜይል ቀድሞውኑ ተመዝግቧል' : 'Email already registered' }}</span>
                                 <div id="email_checking_loader" class="loader-status">
-                                    <i class="fa fa-spinner fa-spin me-1"></i> {{ __('message.checking_availability') }}
+                                    <i class="fa fa-spinner fa-spin me-1"></i> {{ app()->getLocale() == 'am' ? 'መገኘት በማረጋገጥ ላይ...' : 'Checking availability...' }}
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="premium-form-group">
-                                <label class="premium-label">{{ __('message.admin_name') }}</label>
-                                <input type="text" name="admin_name" id="admin_name" class="premium-input" placeholder="{{ __('message.full_name') }}" required pattern="[a-zA-Z\s]+" title="{{ __('message.only_letters_spaces_allowed') }}">
-                                <span id="admin_name_error" class="validation-error">{{ __('message.only_letters_spaces_allowed') }}</span>
+                                <label class="premium-label">{{ app()->getLocale() == 'am' ? 'የአስተዳዳሪ ስም' : 'Admin Name' }}</label>
+                                <input type="text" name="admin_name" id="admin_name" class="premium-input" placeholder="{{ app()->getLocale() == 'am' ? 'ሙሉ ስም' : 'Full Name' }}" required pattern="[a-zA-Z\s]+" title="{{ app()->getLocale() == 'am' ? 'ፊደላት እና ክፍተቶች ብቻ ይፈቀዳሉ' : 'Only letters and spaces are allowed' }}">
+                                <span id="admin_name_error" class="validation-error">{{ app()->getLocale() == 'am' ? 'ፊደላት እና ክፍተቶች ብቻ ይፈቀዳሉ' : 'Only letters and spaces are allowed' }}</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="premium-form-group">
-                        <label class="premium-label">{{ __('message.authorization_pdf') }}</label>
+                        <label class="premium-label">{{ app()->getLocale() == 'am' ? 'የፈቃድ ሰነድ PDF' : 'Authorization PDF' }}</label>
                         <div class="file-upload-box">
                             <input type="file" name="auth_document" id="auth_document" accept=".pdf" required onchange="updateFileName(this)">
                             <i class="fa fa-cloud-upload-alt fa-2x text-muted mb-2"></i>
-                            <h6 id="file-label" class="mb-0 text-muted">{{ __('message.click_upload_auth_doc') }}</h6>
-                            <small class="text-muted text-xs">{{ __('message.only_pdf_allowed') }}</small>
+                            <h6 id="file-label" class="mb-0 text-muted">{{ app()->getLocale() == 'am' ? 'የፈቃድ ሰነድ ለመስቀል ጠቅ ያድርጉ' : 'Click to upload authorization document' }}</h6>
+                            <small class="text-muted text-xs d-block">{{ app()->getLocale() == 'am' ? '.pdf ፋይሎች ብቻ ይፈቀዳሉ' : 'Only .pdf files allowed' }}</small>
+                            <span class="stamp-requirement-badge">
+                                <i class="fa fa-stamp"></i>
+                                {{ app()->getLocale() == 'am' ? 'ኦፊሴላዊ ማኅተምና ፊርማ ያለው PDF ያስፈልጋል' : 'Must include official bureau stamp & signature to approve' }}
+                            </span>
                         </div>
                     </div>
 
                     <button type="submit" id="submitBtn" class="submit-btn-modern">
-                        <span>{{ __('message.submit_request_btn') }}</span>
+                        <span>{{ app()->getLocale() == 'am' ? 'ጥያቄ ያስገቡ' : 'SUBMIT REQUEST' }}</span>
                         <i class="fa fa-arrow-right ms-2"></i>
                     </button>
                     
                     <p class="text-center mt-3 text-muted small" style="font-size: 13px;">
-                        {{ __('message.data_protected_ssl') }}
+                        {{ app()->getLocale() == 'am' ? 'በደህንነቱ የተጠበቀ SSL ምስጠራ የተጠበቀ። መረጃዎ ደህንነቱ የተጠበቀ ነው።' : 'Protected by secure SSL encryption. Your data is safe.' }}
                     </p>
                 </form>
             </div>

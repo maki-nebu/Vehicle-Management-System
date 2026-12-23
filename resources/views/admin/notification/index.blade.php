@@ -214,7 +214,10 @@
         <h2 class="section-title" style="margin: 0; border: none; padding: 0;">{{ __('message.notifications') }}</h2>
     </div>
     <div class="filter-right">
-        <a href="{{ route('admin.notifications.markAllRead') }}" class="btn-premium" style="padding: 10px 20px; font-size: 13px;">
+        <form id="mark-all-notifications" action="{{ route('notifications.inbox.read_all') }}" method="POST" style="display:inline;">
+            @csrf
+        </form>
+        <a href="{{ route('notifications.inbox.read_all') }}" class="btn-premium" style="padding: 10px 20px; font-size: 13px;" onclick="event.preventDefault(); document.getElementById('mark-all-notifications').submit();">
             <i class="fas fa-check-double"></i> {{ __('message.mark_all_read') }}
         </a>
     </div>
@@ -236,7 +239,7 @@
                             $iconClass = 'fa-exclamation-triangle';
                         }
                     @endphp
-                    <a href="{{ route('admin.notifications.read', $notification->id) }}" class="notif-item {{ !$notification->is_read ? 'unread-item' : '' }}">
+                    <a href="{{ route('notification.open', $notification->id) }}" class="notif-item {{ !$notification->is_read ? 'unread-item' : '' }}">
                         <div class="notif-icon-box">
                             <i class="fas {{ $iconClass }}"></i>
                         </div>
@@ -245,7 +248,7 @@
                                 <h4 class="notif-title">{{ ucfirst(str_replace('_', ' ', $notification->type)) }}</h4>
                                 <span class="notif-time">{{ $notification->created_at->diffForHumans() }}</span>
                             </div>
-                            <p class="notif-msg">{!! nl2br(e($notification->message)) !!}</p>
+                            <p class="notif-msg">{!! nl2br(e(\App\Services\JsonTranslation::translate($notification->message))) !!}</p>
                         </div>
                         @if(!$notification->is_read)
                             <div class="unread-indicator"></div>

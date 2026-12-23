@@ -25,6 +25,9 @@ class AuthServiceProvider extends ServiceProvider
             if ($user instanceof \App\Models\DepartmentHead && $user->hasRole('Primary Department Head')) {
                 return true;
             }
+            if ($user instanceof \App\Models\Admin && $user->hasRole('Primary Admin')) {
+                return true;
+            }
         });
     }
 }

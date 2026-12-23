@@ -133,9 +133,39 @@ class AdminController extends Controller
     }
 
     // Manage Admins list
-    public function index()
+    public function index(Request $request)
     {
-        $admins = Admin::latest()->paginate(10);
+        $query = Admin::orderBy('created_at', 'desc');
+
+        if ($request->filled('name')) {
+            $query->where('name', 'like', "%{$request->name}%");
+        }
+
+        if ($request->filled('email')) {
+            $query->where('email', 'like', "%{$request->email}%");
+        }
+
+        if ($request->filled('company')) {
+            $query->where('company_name', 'like', "%{$request->company}%");
+        }
+
+        if ($request->filled('phone')) {
+            $query->where('phone_number', 'like', "%{$request->phone}%");
+        }
+
+        if ($request->filled('start_date')) {
+            $query->whereDate('created_at', '>=', $request->start_date);
+        }
+
+        if ($request->filled('end_date')) {
+            $query->whereDate('created_at', '<=', $request->end_date);
+        }
+
+        if ($request->filled('date')) {
+            $query->whereDate('created_at', $request->date);
+        }
+
+        $admins = $query->paginate(10)->appends($request->except('page'));
         return view('super_admin.admins.index', compact('admins'));
     }
 
@@ -163,19 +193,28 @@ class AdminController extends Controller
         ];
 
         if ($request->hasFile('profile_photo')) {
-            $path = $request->file('profile_photo')->store('profiles/admins', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'profiles/admins');
             $data['profile_photo'] = $path;
             $data['image'] = $path;
         }
 
         $admin = Admin::create($data);
+        \App\Services\AdminAccessService::grantFullAccess($admin);
+
+        $notice = \App\Services\AccountNotifier::registered(
+            $request->email,
+            $request->name,
+            $request->password,
+            'Admin',
+            $admin->company_name
+        );
         
         \App\Models\Log::create([
             'action' => "Created Admin: " . $admin->name,
             'user_id' => Auth::guard('super_admin')->id(),
         ]);
 
-        return redirect()->route('super_admin.admins.index')->with('success', 'Admin created successfully.');
+        return redirect()->route('super_admin.admins.index')->with('success', 'Admin created successfully.' . $notice);
     }
 
     public function edit(Admin $admin)
@@ -206,10 +245,8 @@ class AdminController extends Controller
 
         if ($request->hasFile('profile_photo')) {
             // Delete old photo
-            if ($admin->profile_photo) {
-                Storage::disk('public')->delete($admin->profile_photo);
-            }
-            $path = $request->file('profile_photo')->store('profiles/admins', 'public');
+            \App\Support\ProfilePhoto::delete($admin->profile_photo);
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'profiles/admins');
             $data['profile_photo'] = $path;
             $data['image'] = $path;
         }
@@ -235,6 +272,101 @@ class AdminController extends Controller
         ]);
 
         return redirect()->route('super_admin.admins.index')->with('success', 'Admin deleted successfully.');
+    }
+
+    public function bulkDestroy(Request $request)
+    {
+        $ids = array_filter((array) $request->input('ids', []));
+        if (empty($ids)) {
+            return redirect()->route('super_admin.admins.index')->with('error', 'No admins selected.');
+        }
+
+        $admins = Admin::whereIn('id', $ids)->get();
+        $count = $admins->count();
+        foreach ($admins as $admin) {
+            $admin->delete();
+        }
+
+        \App\Models\Log::create([
+            'action' => "Bulk Deleted {$count} Admin(s)",
+            'user_id' => Auth::guard('super_admin')->id(),
+        ]);
+
+        return redirect()->route('super_admin.admins.index')->with('success', "{$count} admin(s) deleted successfully.");
+    }
+
+    public function bulkExport(Request $request)
+    {
+        $ids = array_filter(explode(',', (string) $request->query('ids', '')));
+        if (empty($ids)) {
+            return redirect()->route('super_admin.admins.index')->with('error', 'No admins selected for download.');
+        }
+
+        $admins = Admin::whereIn('id', $ids)->orderBy('created_at', 'desc')->get();
+        $type = $request->query('type', 'pdf');
+
+        if ($type === 'pdf') {
+            if ($admins->count() === 1) {
+                $admin = $admins->first();
+                $pdf = \PDF::loadView('super_admin.admins.pdf', compact('admin'));
+                return $pdf->download('admin_details_' . $admin->id . '.pdf');
+            }
+
+            $rows = '';
+            foreach ($admins as $i => $admin) {
+                $rows .= '<tr>
+                    <td>' . ($i + 1) . '</td>
+                    <td>' . e($admin->name) . '</td>
+                    <td>' . e($admin->email) . '</td>
+                    <td>' . e($admin->phone_number ?? '-') . '</td>
+                    <td>' . e($admin->company_name ?? 'N/A') . '</td>
+                    <td>' . $admin->created_at->format('d M Y') . '</td>
+                </tr>';
+            }
+
+            $html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Selected Admins</title>
+                <style>
+                    body { font-family: sans-serif; font-size: 12px; color: #0f172a; }
+                    h2 { text-align: center; margin-bottom: 4px; }
+                    p.sub { text-align: center; color: #64748b; margin-top: 0; margin-bottom: 18px; font-size: 11px; }
+                    table { width: 100%; border-collapse: collapse; }
+                    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+                    th { background: #1e293b; color: #facc15; font-size: 11px; text-transform: uppercase; }
+                    tr:nth-child(even) { background: #f8fafc; }
+                </style></head><body>
+                <h2>Vehicle Management System</h2>
+                <p class="sub">Selected Administrators Report (' . $admins->count() . ' records)</p>
+                <table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Bureau</th><th>Created Date</th></tr></thead>
+                <tbody>' . $rows . '</tbody></table></body></html>';
+
+            $pdf = \PDF::loadHTML($html);
+            return $pdf->download('selected_admins_' . now()->format('Ymd_His') . '.pdf');
+        }
+
+        if ($type === 'csv') {
+            $filename = 'selected_admins_' . now()->format('Ymd_His') . '.csv';
+            $headers = [
+                'Content-type' => 'text/csv',
+                'Content-Disposition' => "attachment; filename=$filename",
+            ];
+            return response()->stream(function () use ($admins) {
+                $handle = fopen('php://output', 'w');
+                fputcsv($handle, ['#', 'Name', 'Email', 'Phone', 'Bureau', 'Created Date']);
+                foreach ($admins as $i => $admin) {
+                    fputcsv($handle, [
+                        $i + 1,
+                        $admin->name,
+                        $admin->email,
+                        $admin->phone_number ?? '-',
+                        $admin->company_name ?? 'N/A',
+                        $admin->created_at->format('d M Y'),
+                    ]);
+                }
+                fclose($handle);
+            }, 200, $headers);
+        }
+
+        return redirect()->back()->with('error', 'Invalid export format.');
     }
 
     public function show(Admin $admin)
@@ -303,18 +435,17 @@ class AdminController extends Controller
         if ($request->hasFile('profile_photo')) {
             $file = $request->file('profile_photo');
 
-            // Store new photo
-            $path = $file->store('profile_photos', 'public');
-            
-            // Delete old photos physical files
-            if ($admin->profile_photo && Storage::disk('public')->exists($admin->profile_photo)) {
-                Storage::disk('public')->delete($admin->profile_photo);
-            }
+            try {
+                $path = \App\Support\ProfilePhoto::store($file, 'profile_photos');
+                \App\Support\ProfilePhoto::delete($admin->profile_photo);
 
-            $admin->profile_photo = $path;
-            // Also update 'image' field if it exists to keep in sync
-            if (isset($admin->image)) {
-                $admin->image = $path;
+                $admin->profile_photo = $path;
+                // Also update 'image' field if it exists to keep in sync
+                if (isset($admin->image)) {
+                    $admin->image = $path;
+                }
+            } catch (\Exception $e) {
+                return back()->with('error', 'Profile photo upload failed: ' . $e->getMessage())->withInput();
             }
         }
 

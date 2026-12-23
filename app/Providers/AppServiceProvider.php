@@ -39,7 +39,7 @@ class AppServiceProvider extends ServiceProvider
                 
                 // CRITICAL FIX: If we are at /login, /locale, or /localization
                 // we need to determine if we should use the Global or Company session based on where the user came from.
-                if (in_array($first, ['login', 'locale', 'localization'])) {
+                if (in_array($first, ['login', 'locale', 'localization', 'logout'])) {
                     if ($first === 'login' && $request->input('login_type') === 'staff') {
                         $isGlobal = false;
                     } else {
@@ -132,8 +132,21 @@ class AppServiceProvider extends ServiceProvider
                     // that is handled within the admin-specific controllers/views.
                     $setting = $global_setting;
                 } else {
-                    // COMPANY CONTEXT: Branded Staff/Public Pages
-                    $setting = Setting::where('company_name', $companyNameFromRoute)->first() ?? $global_setting;
+                    // COMPANY CONTEXT: only this bureau's record. Never another bureau's branding.
+                    $setting = Setting::whereRaw('LOWER(company_name) = ?', [mb_strtolower($companyNameFromRoute)])->first();
+                    if (!$setting) {
+                        $setting = (object) [
+                            'company_name' => $companyNameFromRoute,
+                            'siteTitle' => $companyNameFromRoute,
+                            'SiteMoto' => '',
+                            'sitedescription' => '',
+                            'primary_color' => '#1a1a2e',
+                            'secondary_color' => '#f59e0b',
+                            'header_color' => '#1a1a2e',
+                            'footer_color' => '#1a1a2e',
+                            'font_color' => '#334155',
+                        ];
+                    }
                 }
                 
                 // If still null, create a dummy object to prevent errors

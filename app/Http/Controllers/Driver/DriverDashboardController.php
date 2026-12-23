@@ -88,6 +88,10 @@ class DriverDashboardController extends Controller
         
         $vRequests = VehicleRequest::where('driver_id', $driverId)
             ->where('status', 'approved')
+            ->where(function($query) {
+                $query->whereIn('trip_status', ['not_started', 'started', 'scheduled', 'pending'])
+                      ->orWhereNull('trip_status');
+            })
             ->with(['departmentHead', 'employee', 'vehicle'])
             ->latest()
             ->get();
@@ -101,6 +105,10 @@ class DriverDashboardController extends Controller
 
         $eRequests = \App\Models\EmployeeRequest::where('driver_id', $driverId)
             ->where('status', 'approved')
+            ->where(function($query) {
+                $query->whereIn('trip_status', ['not_started', 'started', 'scheduled', 'pending'])
+                      ->orWhereNull('trip_status');
+            })
             ->with(['employee', 'vehicle'])
             ->latest()
             ->get();
@@ -449,10 +457,10 @@ class DriverDashboardController extends Controller
         if ($request->hasFile('profile_photo')) {
             // Delete old photo if exists
             if ($driver->profile_photo) {
-                \Illuminate\Support\Facades\Storage::disk('public')->delete($driver->profile_photo);
+                \App\Support\ProfilePhoto::delete($driver->profile_photo);
             }
             
-            $path = $request->file('profile_photo')->store('drivers', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'drivers');
             $driver->profile_photo = $path;
             $changed = true;
         }
@@ -724,6 +732,10 @@ class DriverDashboardController extends Controller
 
         $vRequests = VehicleRequest::where('driver_id', $driverId)
             ->where('status', 'approved')
+            ->where(function($query) {
+                $query->whereIn('trip_status', ['not_started', 'started', 'scheduled', 'pending'])
+                      ->orWhereNull('trip_status');
+            })
             ->with(['departmentHead', 'employee', 'vehicle'])
             ->latest()
             ->get();
@@ -734,6 +746,10 @@ class DriverDashboardController extends Controller
 
         $eRequests = \App\Models\EmployeeRequest::where('driver_id', $driverId)
             ->where('status', 'approved')
+            ->where(function($query) {
+                $query->whereIn('trip_status', ['not_started', 'started', 'scheduled', 'pending'])
+                      ->orWhereNull('trip_status');
+            })
             ->with(['employee', 'vehicle'])
             ->latest()
             ->get();

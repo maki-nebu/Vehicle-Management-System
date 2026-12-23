@@ -39,7 +39,7 @@
                         <div class="vms-empty-notif">No new notifications</div>
                     @endif
                 </div>
-                <a href="{{ route('driver.dashboard') }}" class="vms-dropdown-footer">View All</a>
+                <a href="{{ route('notifications.inbox') }}" class="vms-dropdown-footer">View All</a>
             </div>
         </div>
 

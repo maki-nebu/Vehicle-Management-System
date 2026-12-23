@@ -25,7 +25,7 @@
     <!-- Google Fonts for Font Style Options -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Ubuntu:wght@400;500;700&display=block" rel="stylesheet">
     
     @yield('styles')
     @yield('css')
@@ -33,11 +33,11 @@
     <style>
         /* Global Content Layout Spacing - Matching Super Admin */
         section.content {
-            margin-left: 280px !important; /* Sidebar Width */
-            margin-top: 0 !important;
-            padding: 30px !important;       /* Uniform padding all around */
-            background: #f4f7f6;            /* Ensure light gray background for contrast */
-            min-height: 100vh;
+            margin-left: 280px !important;
+            margin-top: 70px !important;
+            padding: 0 !important;
+            background: #f8fafc !important;
+            min-height: calc(100vh - 70px);
             border-top: none !important;
             transition: margin-left 0.3s ease;
         }
@@ -95,9 +95,11 @@
             font-size: 20px;
         }
     </style>
+    @include('layouts.partials._theme_boot', ['themeRole' => 'driver'])
 </head>
 
 <body class="theme-blush" data-role="driver">
+<script>window.__vmsPaint && window.__vmsPaint();</script>
     
     <!-- Overlay For Sidebars -->
     <div class="overlay" style="display: none;"></div>
@@ -113,7 +115,10 @@
 
     <!-- Main Content Wrapped in Section -->
     <section class="content">
+        <div class="vms-page-container">
         @yield('content')
+        </div>
+        @include('layouts.partials._shell_footer')
     </section>
 
     <!-- JavaScript Libraries -->
@@ -170,5 +175,6 @@
             height: auto !important;
         }
     </style>
+@include('layouts.partials._prevent_back_after_logout')
 </body>
 </html>

@@ -106,20 +106,8 @@
                 <div class="header-profile-box dropdown">
                     @php
                         $userImage = $adminUser->profile_photo ?? $adminUser->image ?? null;
-                        $imageUrl = "https://ui-avatars.com/api/?name=".urlencode($adminUser->name ?? 'User')."&background=facc15&color=1e293b&size=128";
-                        if ($userImage) {
-                            if (strlen($userImage) > 500) {
-                                $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage);
-                            } else {
-                                if (Str::startsWith($userImage, ['http://', 'https://'])) {
-                                    $imageUrl = $userImage;
-                                } elseif (Str::startsWith($userImage, ['img/', 'assets/', 'uploads/'])) {
-                                    $imageUrl = asset($userImage);
-                                } else {
-                                    $imageUrl = asset(Str::startsWith($userImage, 'storage/') ? $userImage : 'storage/'.$userImage);
-                                }
-                            }
-                        }
+                        $imageUrl = \App\Support\ProfilePhoto::url($userImage)
+                            ?: "https://ui-avatars.com/api/?name=".urlencode($adminUser->name ?? 'User')."&background=facc15&color=1e293b&size=128";
                     @endphp
                     <a href="javascript:void(0);" class="header-profile-toggle" id="profileDropdownToggle">
                         <img src="{{ $imageUrl }}" class="header-profile-img">
@@ -154,7 +142,7 @@
                                 <span>{{ __('message.settings') }}</span>
                             </a>
                             <div class="vms-pd-divider"></div>
-                            <form action="{{ route('logout') }}" method="POST" id="logout-form-dropdown" style="display: none;">
+                            <form action="{{ !empty($adminUser->company_name) ? route('company.logout', ['company_name' => $adminUser->company_name]) : route('logout') }}" method="POST" id="logout-form-dropdown" style="display: none;">
                                 @csrf
                             </form>
                             <a href="javascript:void(0);" onclick="event.preventDefault(); document.getElementById('logout-form-dropdown').submit();" class="vms-pd-item text-danger">

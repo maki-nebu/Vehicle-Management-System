@@ -122,7 +122,15 @@ class UserController extends Controller
         if ($company_name) {
             $company_name = trim($company_name);
             // Return company specific setting or default Setting (for company context)
-            return Setting::where('company_name', $company_name)->first() ?? Setting::whereNull('company_name')->first();
+            return Setting::whereRaw('LOWER(company_name) = ?', [mb_strtolower($company_name)])->first()
+                ?? new Setting([
+                    'company_name' => $company_name,
+                    'siteTitle' => $company_name,
+                    'primary_color' => '#1a1a2e',
+                    'secondary_color' => '#f59e0b',
+                    'header_color' => '#1a1a2e',
+                    'footer_color' => '#1a1a2e',
+                ]);
         }
         
         // Return Super Admin global setting (or create default)

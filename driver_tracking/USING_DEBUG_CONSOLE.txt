@@ -1,0 +1,276 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  USING THE DEBUG CONSOLE - QUICK START                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+STEP 1: LOCATE THE DEBUG BUTTON
+─────────────────────────────────────────────────────────────────────────────
+┌─────────────────────────────────────────────┐
+│ LOGIN SCREEN                                │
+│                                             │
+│              Top Right Corner               │
+│         🟢 "></>" button [GREEN]           │  ← DEBUG CONSOLE
+│         🔵 "⚙️" button [CYAN]             │  ← SETTINGS
+│                                             │
+│            Welcome Back                     │
+│         Sign in to your account             │
+│                                             │
+│    ┌────────────────────────────────────┐  │
+│    │ Email: _______________________    │  │
+│    └────────────────────────────────────┘  │
+│                                             │
+│    ┌────────────────────────────────────┐  │
+│    │ Password: __________________      │  │
+│    └────────────────────────────────────┘  │
+│                                             │
+│           [ LOGIN BUTTON ]                  │
+│                                             │
+└─────────────────────────────────────────────┘
+
+
+STEP 2: TAP THE GREEN BUTTON
+─────────────────────────────────────────────────────────────────────────────
+After tapping green </> button, you'll see:
+
+┌──────────────────────────────────────────────────┐
+│ API DEBUG CONSOLE                          [←]  │
+├──────────────────────────────────────────────────┤
+│                                                  │
+│ ▼ SERVER CONFIGURATION                         │
+│   http://192.168.246.201:8000/api              │
+│                                                  │
+│ ▼ TEST CREDENTIALS                             │
+│   Email: [driver@example.com          ]        │
+│   Password: [password                 ]        │
+│                                                  │
+│ [  Send Login Request  ]                        │
+│ [  Show cURL Command   ]                        │
+│                                                  │
+└──────────────────────────────────────────────────┘
+
+
+STEP 3: SEND LOGIN REQUEST
+─────────────────────────────────────────────────────────────────────────────
+Click the "Send Login Request" button and wait for response...
+
+
+STEP 4: CHECK THE RESPONSE
+─────────────────────────────────────────────────────────────────────────────
+After response arrives, scroll down to see:
+
+┌──────────────────────────────────────────────────────────────┐
+│ ✓ LOGIN SUCCESSFUL                                          │
+│ Status Code: 200                                             │
+└──────────────────────────────────────────────────────────────┘
+                            ↓
+┌──────────────────────────────────────────────────────────────┐
+│ 🖼️  PROFILE PHOTO URL                                        │
+│ ─────────────────────────────────────────────────────────────│
+│ https://ui-avatars.com/api/?name=John+Doe&...              │
+│                                                              │
+│ ┌────────────────────────────────────────────────────────┐  │
+│ │                                                        │  │
+│ │           [PREVIEW OF PROFILE IMAGE]                 │  │
+│ │                                                        │  │
+│ └────────────────────────────────────────────────────────┘  │
+└──────────────────────────────────────────────────────────────┘
+                            ↓
+┌──────────────────────────────────────────────────────────────┐
+│ FULL RESPONSE (JSON)                                         │
+│ {                                                            │
+│   "id": 1,                                                   │
+│   "name": "John Doe",                                        │
+│   "email": "driver@example.com",                             │
+│   "profile_photo": "https://ui-avatars.com/...",            │
+│   "phone": "+1234567890",                                    │
+│   "license_number": "DL-987654321",                          │
+│   "token": "eyJ0eXAiOiJKV1QiLC...",                          │
+│   ...more fields...                                          │
+│ }                                                            │
+└──────────────────────────────────────────────────────────────┘
+
+
+INTERPRETING THE RESPONSE
+─────────────────────────────────────────────────────────────────────────────
+
+✅ If you see GREEN checkmark:
+   • Login successful (HTTP 200/201)
+   • Profile photo URL is visible
+   • Image preview shows the photo
+   → Backend is working correctly!
+
+❌ If you see RED X:
+   • Login failed
+   • Check the error message
+   • Verify credentials are correct
+
+⚠️  If profile_photo is NULL:
+   • Backend didn't return profile photo
+   • Check backend database
+   • Verify backend code includes this field
+
+🔴 If image shows broken icon:
+   • URL is invalid or unreachable
+   • Check URL format
+   • Verify image file exists on server
+
+
+COPY cURL COMMAND FOR TERMINAL TESTING
+─────────────────────────────────────────────────────────────────────────────
+1. Click "Show cURL Command" button
+2. You'll see:
+
+┌──────────────────────────────────────────────────────────────┐
+│ cURL Command:                                                │
+│ ──────────────────────────────────────────────────────────── │
+│ curl -X POST "http://192.168.246.201:8000/api/mobile/login" │
+│   -H "Content-Type: application/json" \                      │
+│   -H "Accept: application/json" \                            │
+│   -d "{\"email\":\"driver@example.com\",\"password\":...}"   │
+└──────────────────────────────────────────────────────────────┘
+
+3. Copy entire command
+4. Open Terminal/Command Prompt
+5. Paste and press Enter
+6. You'll see same response as the app
+
+
+STATUS CODES EXPLAINED
+─────────────────────────────────────────────────────────────────────────────
+
+✅ 200 OK
+   Meaning: Login successful
+   Action: Check profile_photo in Full Response
+
+✅ 201 Created
+   Meaning: Request processed successfully
+   Action: Same as 200
+
+❌ 401 Unauthorized
+   Meaning: Wrong credentials or auth failed
+   Action: 
+   • Check email/password
+   • Try test account: driver@example.com / password
+   • Check if backend is running
+
+❌ 422 Unprocessable Entity
+   Meaning: Invalid data format
+   Action:
+   • Check email format (must have @)
+   • Look at error message in Raw Response Body
+   • Verify all required fields
+
+❌ 500 Internal Server Error
+   Meaning: Backend server error
+   Action:
+   • Check backend logs
+   • Make sure server is running
+   • Restart server if needed
+
+
+COMMON SCENARIOS
+─────────────────────────────────────────────────────────────────────────────
+
+SCENARIO 1: Everything works!
+┌──────────────────────────┐
+│ ✓ Login Successful       │
+│ Status: 200              │
+│ profile_photo URL: [OK]  │
+│ Image shows: ✓           │
+└──────────────────────────┘
+→ Your backend is configured correctly!
+
+
+SCENARIO 2: profile_photo is missing
+┌──────────────────────────────────────┐
+│ ✓ Login Successful                   │
+│ Status: 200                          │
+│ profile_photo: null                  │
+│                                      │
+│ Action:                              │
+│ 1. Check backend code                │
+│ 2. Add profile_photo field            │
+│ 3. Update database to include photo  │
+└──────────────────────────────────────┘
+
+
+SCENARIO 3: Image URL is broken
+┌──────────────────────────────────────┐
+│ ✓ Login Successful                   │
+│ Status: 200                          │
+│ profile_photo: [Shows URL]           │
+│ Image preview: [Broken icon]         │
+│                                      │
+│ Action:                              │
+│ 1. Copy URL from console             │
+│ 2. Try opening in browser            │
+│ 3. Check if file exists on server    │
+│ 4. Verify file permissions           │
+└──────────────────────────────────────┘
+
+
+SCENARIO 4: Cannot connect to server
+┌──────────────────────────────────────┐
+│ ✗ Request Failed                     │
+│ Error: Connection timeout            │
+│                                      │
+│ Action:                              │
+│ 1. Check Settings (gear button)      │
+│ 2. Verify server URL is correct      │
+│ 3. Make sure backend is running      │
+│ 4. Check network/WiFi connection     │
+│ 5. Try "Test Server Connection"      │
+└──────────────────────────────────────┘
+
+
+SHARING DEBUG INFORMATION
+─────────────────────────────────────────────────────────────────────────────
+When you need to report an issue, share:
+
+1. Screenshot of STATUS CARD (success/failure + code)
+2. Screenshot of PROFILE PHOTO URL section (the URL itself)
+3. Screenshot of FULL RESPONSE (JSON)
+4. What you expected vs what you got
+5. Credentials used (don't share passwords!)
+
+Example report:
+───────────────
+"Login returns 200 OK, but profile_photo is null.
+Full Response shows:
+{
+  "id": 1,
+  "name": "John Doe",
+  "profile_photo": null,
+  ...
+}
+Backend needs to return profile_photo field."
+
+
+QUICK CHECKLIST
+─────────────────────────────────────────────────────────────────────────────
+□ Can access debug console (green button on login)
+□ Server URL shows in debug console
+□ Can enter credentials (defaults: driver@example.com / password)
+□ Can click "Send Login Request"
+□ Response appears (success or error)
+□ Can see profile_photo URL in response
+□ Can see Full Response (JSON)
+□ Can copy cURL command
+□ Can run cURL in terminal
+
+If any of these don't work, note which one and share screenshot.
+
+
+NEED HELP?
+─────────────────────────────────────────────────────────────────────────────
+1. Read: DEBUG_SCREEN_GUIDE.md (detailed guide)
+2. Read: DEBUG_CONSOLE_QUICK_REF.txt (one-page reference)
+3. Try: cURL command from debug console
+4. Check: Backend logs
+5. Verify: Server is running at configured URL
+6. Share: Screenshot of debug console response
+
+
+═════════════════════════════════════════════════════════════════════════════
+Happy debugging! 🐛 The debug console is your best friend for troubleshooting.
+═════════════════════════════════════════════════════════════════════════════

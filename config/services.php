@@ -31,4 +31,9 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'smsethiopia' => [
+        'key' => env('SMSETHIOPIA_API_KEY'),
+        'url' => 'https://smsethiopia.com/api/sms/send',
+    ],
+
 ];

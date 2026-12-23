@@ -2,70 +2,137 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\NotificationHelper;
+use App\Models\Notification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
 
 class NotificationRedirectController extends Controller
 {
-    public function open($notificationId)
+    public function index()
     {
-        // 1. Identify Role
-        // We check all guards to see which one is logged in
-        $role = null;
-        if (Auth::guard('driver')->check()) $role = 'driver';
-        elseif (Auth::guard('employee')->check()) $role = 'employee';
-        elseif (Auth::guard('fuel_actor')->check()) $role = 'fuel_actor';
-        elseif (Auth::guard('vehicle_manager')->check()) $role = 'vehicle_manager';
-        elseif (Auth::guard('director')->check()) $role = 'director';
-        elseif (Auth::guard('department_head')->check()) $role = 'department_head';
-        elseif (Auth::guard('admin')->check()) $role = 'admin';
-        elseif (Auth::guard('super_admin')->check()) $role = 'super_admin';
-        
-        if (!$role) {
+        $user = NotificationHelper::currentUser();
+        $role = NotificationHelper::currentRole();
+        if (!$user || !$role) {
             abort(403, 'Unauthorized');
         }
 
-        // 2. Fetch Link Logic
+        $types = array_values(array_unique(array_filter([
+            $user->getMorphClass(),
+            get_class($user),
+        ])));
+
+        $notifications = Notification::where('user_id', $user->id)
+            ->whereIn('user_type', $types)
+            ->latest()
+            ->paginate(15);
+
+        $layouts = [
+            'super_admin' => 'layouts.super',
+            'admin' => 'layouts.admin',
+            'vehicle_manager' => 'layouts.vehicle_manager',
+            'department_head' => 'layouts.department_head',
+            'driver' => 'layouts.driver',
+            'employee' => 'layouts.employee',
+            'director' => 'layouts.director',
+            'fuel_actor' => 'layouts.fuel_actor',
+        ];
+
+        $layout = $layouts[$role] ?? 'layouts.app';
+
+        return view('notifications.inbox', compact('notifications', 'layout'));
+    }
+
+    public function markAllRead()
+    {
+        $user = NotificationHelper::currentUser();
+        if (!$user) {
+            abort(403, 'Unauthorized');
+        }
+
+        $types = array_values(array_unique(array_filter([
+            $user->getMorphClass(),
+            get_class($user),
+        ])));
+
+        Notification::where('user_id', $user->id)
+            ->whereIn('user_type', $types)
+            ->where('is_read', false)
+            ->update(['is_read' => true]);
+
+        return back()->with('success', 'All notifications marked as read.');
+    }
+
+    public function open($notificationId)
+    {
+        $role = NotificationHelper::currentRole();
+        $user = NotificationHelper::currentUser();
+
+        if (!$role || !$user) {
+            abort(403, 'Unauthorized');
+        }
+
+        $types = array_values(array_unique(array_filter([
+            $user->getMorphClass(),
+            get_class($user),
+        ])));
+
+        $notification = Notification::where('id', $notificationId)
+            ->where('user_id', $user->id)
+            ->whereIn('user_type', $types)
+            ->first();
+
+        if (!$notification) {
+            abort(404);
+        }
+
+        $notification->update(['is_read' => true]);
+
         $link = DB::table('notification_links')
             ->where('notification_id', $notificationId)
             ->where('receiver_role', $role)
             ->first();
 
-        // 3. Mark Notification as Read
-        // Use 'app_notifications' table as define in App\Models\Notification
-        DB::table('app_notifications')
-            ->where('id', $notificationId)
-            ->update(['is_read' => 1, 'updated_at' => now()]);
-
-        // 4. Fallback if no specific link logic exists
-        if (!$link) {
-            // Retain original behavior: use the link column from notification if available
-            $notification = DB::table('app_notifications')->where('id', $notificationId)->first();
-            if ($notification && isset($notification->link)) {
-                return redirect($notification->link);
+        if ($link && $link->route_name && \Illuminate\Support\Facades\Route::has($link->route_name)) {
+            try {
+                $route = app('router')->getRoutes()->getByName($link->route_name);
+                $params = [];
+                $parameter = $link->vehicle_request_id ?: $link->fuel_request_id;
+                if ($route) {
+                    preg_match_all('/\{([^}]+)\}/', $route->uri(), $names);
+                    foreach ($names[1] as $name) {
+                        $optional = str_ends_with($name, '?');
+                        $name = rtrim($name, '?');
+                        if ($name === 'company_name') {
+                            $company = $user->company_name ?? null;
+                            if ($company) {
+                                $params['company_name'] = $company;
+                            }
+                            continue;
+                        }
+                        if ($parameter && !isset($params[$name])) {
+                            $params[$name] = $parameter;
+                            $parameter = null;
+                            continue;
+                        }
+                        if (!$optional && !isset($params[$name])) {
+                            $params = [];
+                            break;
+                        }
+                    }
+                }
+                if ($params !== [] || ($route && !str_contains($route->uri(), '{'))) {
+                    return redirect()->route($link->route_name, $params);
+                }
+            } catch (\Throwable $e) {
+                // Fall through to the stored URL.
             }
-            // Default fallbacks per role
-             if ($role == 'driver') return redirect()->route('driver.dashboard');
-             if ($role == 'employee') return redirect()->route('employee.dashboard');
-             return redirect('/');
         }
 
-        // 5. Redirect based on ID
-        if ($link->vehicle_request_id) {
-            return redirect()->route($link->route_name, $link->vehicle_request_id);
+        if (!empty($notification->link)) {
+            return redirect($notification->link);
         }
 
-        if ($link->fuel_request_id) {
-            return redirect()->route($link->route_name, $link->fuel_request_id);
-        }
-        
-        // If route_name exists but IDs are null (e.g. static page)
-        if ($link->route_name) {
-             // Check if route requires parameters, if not, redirect
-             return redirect()->route($link->route_name);
-        }
-
-        abort(404);
+        return redirect()->route('notifications.inbox');
     }
 }

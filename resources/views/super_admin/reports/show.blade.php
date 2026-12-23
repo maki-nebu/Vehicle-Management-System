@@ -1,153 +1,329 @@
 @extends('layouts.super')
 
-@section('title', $company_name . ' - Reports')
+@section('title', ($companyName ?? $company_name) . ' - Reports')
+
+@section('breadcrumb')
+    <a href="{{ route('super_admin.reports.index') }}" class="bc-home">{{ __('Reports') }}</a>
+    <i class="fas fa-chevron-right bc-sep"></i>
+    <span class="bc-active">{{ $companyName ?? $company_name }}</span>
+@endsection
 
 @section('javascript')
 <script>
 $(document).ready(function() {
-    // Auto-submit filter form on change
     $('#filterForm select, #filterForm input').on('change', function() {
         $('#filterForm').submit();
     });
 
-    // Remove empty inputs before submitting logic to keep URL clean (optional but good practice)
     $('#filterForm').on('submit', function() {
         $(this).find('input, select').each(function() {
             if (!$(this).val()) {
-               $(this).prop('name', ''); // Remove from query string
+               $(this).prop('name', '');
             }
         });
     });
+
+    const selectAll = document.getElementById('selectAllRows');
+    const bar = document.getElementById('bulkActionBar');
+    const countEl = document.getElementById('selectedCount');
+    const clearBtn = document.getElementById('clearSelectionBtn');
+    const deleteBtn = document.getElementById('bulkDeleteBtn');
+
+    const checkboxes = () => Array.from(document.querySelectorAll('.row-select-checkbox'));
+
+    function updateBulkBar() {
+        const all = checkboxes();
+        const checked = all.filter(cb => cb.checked);
+
+        all.forEach(cb => {
+            const tr = cb.closest('tr');
+            if (tr) tr.classList.toggle('row-selected', cb.checked);
+        });
+
+        if (selectAll) {
+            selectAll.checked = all.length > 0 && checked.length === all.length;
+            selectAll.indeterminate = checked.length > 0 && checked.length < all.length;
+        }
+
+        if (checked.length > 0) {
+            bar.classList.add('show');
+            countEl.textContent = checked.length;
+        } else {
+            bar.classList.remove('show');
+            countEl.textContent = '0';
+        }
+    }
+
+    if (selectAll) {
+        selectAll.addEventListener('change', function() {
+            checkboxes().forEach(cb => { cb.checked = selectAll.checked; });
+            updateBulkBar();
+        });
+    }
+
+    document.addEventListener('change', function(e) {
+        if (e.target.classList.contains('row-select-checkbox')) {
+            updateBulkBar();
+        }
+    });
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function() {
+            checkboxes().forEach(cb => { cb.checked = false; });
+            updateBulkBar();
+        });
+    }
+
+    document.querySelectorAll('.bulk-download-trigger').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const checked = checkboxes().filter(cb => cb.checked);
+            if (!checked.length) return;
+            const ids = checked.map(cb => cb.value).join(',');
+            const type = this.dataset.type || 'pdf';
+            window.location.href = "{{ route('super_admin.reports.bulk_export') }}?type=" + encodeURIComponent(type) + "&ids=" + encodeURIComponent(ids);
+        });
+    });
+
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', function() {
+            const checked = checkboxes().filter(cb => cb.checked);
+            if (!checked.length) return;
+            if (!confirm('Are you sure you want to delete ' + checked.length + ' selected report(s)?')) return;
+
+            const container = document.getElementById('bulkDeleteInputs');
+            container.innerHTML = '';
+            checked.forEach(cb => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'ids[]';
+                input.value = cb.value;
+                container.appendChild(input);
+            });
+            document.getElementById('bulkDeleteForm').submit();
+        });
+    }
 });
 </script>
 @endsection
 
+@section('css')
+<style>
+    .card { overflow: visible !important; }
+    .reports-list-table tbody tr:hover { transform: none !important; }
+
+    .bulk-checkbox {
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+        accent-color: #6366f1;
+        vertical-align: middle;
+    }
+
+    tr.row-selected td {
+        background-color: #eef2ff !important;
+    }
+
+    .bulk-action-bar {
+        display: none;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        padding: 12px 18px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+        border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .bulk-action-bar.show {
+        display: flex;
+    }
+
+    .bulk-count-badge {
+        background: rgba(250, 204, 21, 0.18);
+        color: #facc15;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 800;
+        border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .btn-bulk {
+        padding: 8px 15px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        border-radius: 9px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    .btn-bulk-download {
+        background: rgba(99, 102, 241, 0.22) !important;
+        color: #c7d2fe !important;
+        border: 1px solid rgba(99, 102, 241, 0.45) !important;
+    }
+
+    .btn-bulk-download:hover {
+        background: #6366f1 !important;
+        color: #ffffff !important;
+    }
+
+    .btn-bulk-delete {
+        background: rgba(239, 68, 68, 0.2) !important;
+        color: #fca5a5 !important;
+        border: 1px solid rgba(239, 68, 68, 0.45) !important;
+    }
+
+    .btn-bulk-delete:hover {
+        background: #ef4444 !important;
+        color: #ffffff !important;
+    }
+
+    .btn-bulk-clear {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #cbd5e1 !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+
+    .btn-bulk-clear:hover {
+        background: rgba(255, 255, 255, 0.2) !important;
+        color: #ffffff !important;
+    }
+</style>
+@endsection
+
 @section('content')
-<div class="content">
-    <div class="block-header">
-        <div class="row">
-            <div class="col-lg-7 col-md-6 col-sm-12">
-                <h2>{{ $company_name }}</h2>
-                <ul class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('super_admin.dashboard') }}"><i class="zmdi zmdi-home"></i> {{ __('message.home') }}</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('super_admin.reports.index') }}">{{ __('Reports') }}</a></li>
-                    <li class="breadcrumb-item active">{{ $company_name }}</li>
-                </ul>
-            </div>
-            <div class="col-lg-5 col-md-6 col-sm-12 d-flex align-items-center justify-content-md-end mt-3 mt-md-0">
-                <!-- Export Dropdown -->
-                <div class="dropdown mr-2">
-                    <button class="btn btn-info btn-round dropdown-toggle" type="button" data-toggle="dropdown">
-                        <i class="zmdi zmdi-download mr-1"></i> Export List
-                    </button>
-                    <div class="dropdown-menu">
-                        <a class="dropdown-item" href="{{ route('super_admin.reports.export_list', array_merge(['company_name' => $company_name, 'type' => 'excel'], request()->all())) }}">
-                            <i class="fas fa-file-excel text-success mr-2"></i> Excel
-                        </a>
-                        <a class="dropdown-item" href="{{ route('super_admin.reports.export_list', array_merge(['company_name' => $company_name, 'type' => 'csv'], request()->all())) }}">
-                            <i class="fas fa-file-csv text-info mr-2"></i> CSV
-                        </a>
-                        <a class="dropdown-item" href="{{ route('super_admin.reports.export_list', array_merge(['company_name' => $company_name, 'type' => 'pdf'], request()->all())) }}">
-                            <i class="fas fa-file-pdf text-danger mr-2"></i> PDF
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="{{ route('super_admin.reports.export_list', array_merge(['company_name' => $company_name, 'type' => 'html'], request()->all())) }}" target="_blank">
-                            <i class="fas fa-eye text-secondary mr-2"></i> HTML View
-                        </a>
-                        <a class="dropdown-item" href="{{ route('super_admin.reports.export_list', array_merge(['company_name' => $company_name, 'type' => 'print'], request()->all())) }}" target="_blank">
-                            <i class="fas fa-print text-dark mr-2"></i> Print List
-                        </a>
-                    </div>
-                </div>
-
-                <a href="{{ route('super_admin.reports.index') }}" class="btn btn-premium">
-                    <i class="zmdi zmdi-arrow-left"></i> {{ __('message.back') }}
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="container-fluid">
+    <div class="container-fluid" style="padding-top: 10px;">
         <div class="row clearfix">
             <div class="col-lg-12">
                 @if(session('success'))
-                    <div class="alert alert-success">{{ session('success') }}</div>
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+                    </div>
                 @endif
 
-                <div class="card bg-light mb-3">
-                    <div class="body pb-0 pt-3">
-                        <form id="filterForm" action="{{ route('super_admin.reports.show', $company_name) }}" method="GET">
-                            <div class="row align-items-end">
-                                <div class="col-lg-4 col-md-6">
-                                    <div class="form-group mb-3">
-                                        <label class="small font-weight-bold text-muted ml-1 mb-1 text-uppercase">Report Category</label>
-                                        <select class="form-control" name="report_type">
-                                            <option value="">All Report Types</option>
-                                            @foreach($report_types as $type)
-                                                <option value="{{ $type }}" {{ request('report_type') == $type ? 'selected' : '' }}>
-                                                    {{ ucwords(str_replace('_', ' ', $type)) }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-lg-2 col-md-4">
-                                    <div class="form-group mb-3">
-                                        <label class="small font-weight-bold text-muted ml-1 mb-1 text-uppercase">Start Date</label>
-                                        <input type="text" name="start_date" class="form-control datepicker" placeholder="Start Date" value="{{ request('start_date') }}" onfocus="(this.type='date')" onblur="(this.type='text')">
-                                    </div>
-                                </div>
-                                <div class="col-lg-2 col-md-4">
-                                    <div class="form-group mb-3">
-                                        <label class="small font-weight-bold text-muted ml-1 mb-1 text-uppercase">End Date</label>
-                                        <input type="text" name="end_date" class="form-control datepicker" placeholder="End Date" value="{{ request('end_date') }}" onfocus="(this.type='date')" onblur="(this.type='text')">
-                                    </div>
-                                </div>
-                                <div class="col-lg-2 col-md-4">
-                                    <div class="form-group mb-3">
-                                        <label class="small font-weight-bold text-muted ml-1 mb-1 text-uppercase">Priority</label>
-                                        <select class="form-control" name="priority">
-                                            <option value="">All Priorities</option>
-                                            <option value="high" {{ request('priority') == 'high' ? 'selected' : '' }}>🔴 High</option>
-                                            <option value="medium" {{ request('priority') == 'medium' ? 'selected' : '' }}>🟡 Medium</option>
-                                            <option value="low" {{ request('priority') == 'low' ? 'selected' : '' }}>🟢 Low</option>
-                                        </select>
-                                    </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>
+                            <div class="header-icon"><i class="fas fa-file-alt"></i></div>
+                            <div>
+                                <strong>{{ $companyName ?? $company_name }}</strong> Reports
+                                <small>Submitted reports and system records for {{ $companyName ?? $company_name }}</small>
+                            </div>
+                        </h2>
+                        <div class="d-flex align-items-center" style="gap: 8px;">
+                            <div class="dropdown">
+                                <button class="btn btn-premium btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="fas fa-download"></i> {{ __('message.export') }}
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right shadow border-0" style="min-width: 170px; border-radius: 12px;">
+                                    <a class="dropdown-item" href="{{ route('super_admin.reports.export_list', array_merge(['company_name' => $companyName ?? $company_name, 'type' => 'pdf'], request()->all())) }}">
+                                        <i class="fas fa-file-pdf text-danger mr-2"></i> PDF
+                                    </a>
+                                    <a class="dropdown-item" href="{{ route('super_admin.reports.export_list', array_merge(['company_name' => $companyName ?? $company_name, 'type' => 'csv'], request()->all())) }}">
+                                        <i class="fas fa-file-csv text-info mr-2"></i> CSV
+                                    </a>
+                                    <a class="dropdown-item" href="{{ route('super_admin.reports.export_list', array_merge(['company_name' => $companyName ?? $company_name, 'type' => 'excel'], request()->all())) }}">
+                                        <i class="fas fa-file-excel text-success mr-2"></i> Excel
+                                    </a>
                                 </div>
                             </div>
-                            <div class="row align-items-end mt-2">
-                                <div class="col-lg-3 col-md-6">
-                                    <div class="form-group mb-3">
-                                        <label class="small font-weight-bold text-muted ml-1 mb-1 text-uppercase">Status</label>
-                                        <select class="form-control" name="status">
-                                            <option value="">All Statuses</option>
-                                            <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
-                                            <option value="replied" {{ request('status') == 'replied' ? 'selected' : '' }}>Replied</option>
-                                        </select>
-                                    </div>
+                            <a href="{{ route('super_admin.reports.index') }}" class="btn btn-default btn-sm">
+                                <i class="fas fa-arrow-left"></i> {{ __('message.back') }}
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Column-Specific Filters -->
+                    <div class="body pb-2">
+                        <form id="filterForm" action="{{ route('super_admin.reports.show', $companyName ?? $company_name) }}" method="GET">
+                            <div class="row">
+                                <div class="col-md-3 mb-2">
+                                    <label class="font-weight-bold small text-muted">REPORT TYPE</label>
+                                    <select class="form-control form-control-sm" name="report_type">
+                                        <option value="">All Report Types</option>
+                                        @foreach($report_types as $type)
+                                            <option value="{{ $type }}" {{ request('report_type') == $type ? 'selected' : '' }}>
+                                                {{ ucwords(str_replace('_', ' ', $type)) }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
-                                <div class="col-lg-6 col-md-12 text-right">
-                                    <div class="form-group mb-3 pt-4">
-                                        <button type="button" class="btn btn-default btn-round" onclick="window.location.href='{{ route('super_admin.reports.show', $company_name) }}'">
-                                            <i class="zmdi zmdi-refresh-alt"></i> Reset
-                                        </button>
-                                        <button type="submit" class="btn btn-primary btn-round px-5 shadow-sm">
-                                            <i class="zmdi zmdi-search mr-1"></i> Apply Filters
-                                        </button>
-                                    </div>
+                                <div class="col-md-3 mb-2">
+                                    <label class="font-weight-bold small text-muted">START DATE</label>
+                                    <input type="date" name="start_date" class="form-control form-control-sm" value="{{ request('start_date') }}">
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <label class="font-weight-bold small text-muted">END DATE</label>
+                                    <input type="date" name="end_date" class="form-control form-control-sm" value="{{ request('end_date') }}">
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <label class="font-weight-bold small text-muted">STATUS</label>
+                                    <select class="form-control form-control-sm" name="status">
+                                        <option value="">All Statuses</option>
+                                        <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
+                                        <option value="replied" {{ request('status') == 'replied' ? 'selected' : '' }}>Replied</option>
+                                    </select>
                                 </div>
                             </div>
                         </form>
                     </div>
-                </div>
 
-                <div class="card projects_v2">
                     <div class="body">
+                        <!-- Bulk Selection Action Bar -->
+                        <div class="bulk-action-bar" id="bulkActionBar">
+                            <div class="d-flex align-items-center" style="gap: 10px;">
+                                <span class="bulk-count-badge">
+                                    <i class="fas fa-check-square mr-1"></i> <span id="selectedCount">0</span> Selected
+                                </span>
+                                <button type="button" class="btn btn-bulk btn-bulk-clear" id="clearSelectionBtn">
+                                    <i class="fas fa-times"></i> Clear
+                                </button>
+                            </div>
+                            <div class="d-flex align-items-center flex-wrap" style="gap: 8px;">
+                                <div class="dropdown d-inline-block">
+                                    <button type="button" class="btn btn-bulk btn-bulk-download dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-right shadow border-0" style="border-radius: 10px; min-width: 170px;">
+                                        <a href="#" class="dropdown-item bulk-download-trigger" data-type="pdf">
+                                            <i class="fas fa-file-pdf text-danger mr-2"></i> Download PDF
+                                        </a>
+                                        <a href="#" class="dropdown-item bulk-download-trigger" data-type="csv">
+                                            <i class="fas fa-file-csv text-info mr-2"></i> Download CSV
+                                        </a>
+                                        <a href="#" class="dropdown-item bulk-download-trigger" data-type="excel">
+                                            <i class="fas fa-file-excel text-success mr-2"></i> Download Excel
+                                        </a>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-bulk btn-bulk-delete" id="bulkDeleteBtn">
+                                    <i class="fas fa-trash-alt"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+
+                        <form id="bulkDeleteForm" action="{{ route('super_admin.reports.bulk_destroy') }}" method="POST" style="display: none;">
+                            @csrf
+                            <div id="bulkDeleteInputs"></div>
+                        </form>
+
                         <div class="table-responsive">
-                            <table class="table table-hover table-striped js-basic-example dataTable">
+                            <table class="table table-bordered table-striped table-hover js-exportable reports-list-table">
                                 <thead>
                                     <tr>
+                                        <th style="width: 45px; text-align: center;" data-orderable="false">
+                                            <input type="checkbox" id="selectAllRows" class="bulk-checkbox" title="Select All">
+                                        </th>
                                         <th>Report Name</th>
+                                        <th>Reference No</th>
                                         <th>Submission Date</th>
                                         <th>Status</th>
                                         <th>Action</th>
@@ -156,24 +332,37 @@ $(document).ready(function() {
                                 <tbody>
                                     @forelse($reports as $report)
                                     <tr>
+                                        <td class="text-center">
+                                            <input type="checkbox" class="bulk-checkbox row-select-checkbox" value="{{ $report->id }}">
+                                        </td>
                                         <td>
                                             <span class="font-weight-bold">{{ ucwords(str_replace('_', ' ', $report->report_type)) }} Report</span>
                                         </td>
+                                        <td>#{{ $report->reference_no }}</td>
                                         <td>{{ $report->created_at->format('M d, Y') }} <small class="text-muted">{{ $report->created_at->format('h:i A') }}</small></td>
                                         <td>
-                                            <span class="badge {{ $report->reply ? 'badge-success' : 'badge-warning' }}">
+                                            <span class="status-pill-admin {{ $report->reply ? 'spa-approved' : 'spa-pending' }}">
                                                 {{ $report->reply ? 'Replied' : 'Pending' }}
                                             </span>
                                         </td>
                                         <td>
-                                            <a href="{{ route('super_admin.reports.detail', $report->id) }}" class="btn-icon-view" title="View Detail">
-                                                <i class="zmdi zmdi-eye"></i>
-                                            </a>
+                                            <div class="d-flex justify-content-center align-items-center" style="gap: 5px;">
+                                                <a href="{{ route('super_admin.reports.detail', $report->id) }}" class="btn-action-admin btn-admin-view" title="Detail">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <button type="button" class="btn-action-admin btn-admin-danger" title="Delete" onclick="if(confirm('Are you sure you want to delete report #{{ $report->reference_no }}?')) { document.getElementById('delete-report-{{ $report->id }}').submit(); }">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                                <form id="delete-report-{{ $report->id }}" action="{{ route('super_admin.reports.destroy', $report->id) }}" method="POST" style="display: none;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                </form>
+                                            </div>
                                         </td>
                                     </tr>
                                     @empty
                                     <tr>
-                                        <td colspan="5" class="text-center">No reports found for this bureau.</td>
+                                        <td colspan="6" class="text-center py-4 text-muted">No reports found for this bureau.</td>
                                     </tr>
                                     @endforelse
                                 </tbody>
@@ -184,41 +373,4 @@ $(document).ready(function() {
             </div>
         </div>
     </div>
-</div>
 @endsection
-
-@push('css')
-<style>
-    .badge {
-        font-size: 11px;
-        padding: 5px 10px;
-    }
-
-    .btn-icon-view {
-        background-color: #f1f5f9;
-        color: #475569;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        width: 36px;
-        height: 36px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
-        transition: all 0.3s ease;
-    }
-
-    .btn-icon-view:hover {
-        background-color: #1e293b;
-        color: #ffffff;
-        border-color: #1e293b;
-        transform: scale(1.1);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        text-decoration: none;
-    }
-
-    .btn-icon-view i {
-        font-size: 18px;
-    }
-</style>
-@endpush

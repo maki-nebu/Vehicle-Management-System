@@ -114,7 +114,7 @@ class ComplaintController extends Controller
 
         $user = Auth::guard('employee')->user();
 
-        $complaint = Complaint::create([
+        Complaint::create([
             'complainer_id' => $user->id,
             'complainer_type' => get_class($user),
             'department_id' => $user->department_id,
@@ -123,9 +123,6 @@ class ComplaintController extends Controller
             'priority' => $request->priority,
             'status' => 'pending',
         ]);
-
-        // Create notification for super admins
-        \App\Helpers\NotificationManager::createComplaintNotification($complaint);
 
         // Notify Vehicle Manager
         try {
@@ -141,6 +138,27 @@ class ComplaintController extends Controller
                         route('vehicle_manager.complaints.index')
                     );
                 }
+            }
+        } catch (\Exception $e) {}
+
+        // Notify Super Admins about new complaint
+        try {
+            $superAdmins = \App\Models\SuperAdmin::all();
+            foreach ($superAdmins as $superAdmin) {
+                \App\Helpers\NotificationHelper::create(
+                    $superAdmin->id,
+                    'App\Models\SuperAdmin',
+                    'complaint',
+                    "New complaint from {$user->name} at {$company_name}: " . \Illuminate\Support\Str::limit($request->subject, 40),
+                    route('super_admin.complaints.index'),
+                    'New Complaint Filed',
+                    [
+                        'employee_name' => $user->name,
+                        'company_name' => $company_name,
+                        'subject' => $request->subject,
+                        'priority' => $request->priority
+                    ]
+                );
             }
         } catch (\Exception $e) {}
 

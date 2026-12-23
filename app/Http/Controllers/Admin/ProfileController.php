@@ -32,10 +32,10 @@ class ProfileController extends Controller
         if ($request->hasFile('profile_photo')) {
             // Delete old photo if it exists
             if ($user->profile_photo) {
-                Storage::disk('public')->delete($user->profile_photo);
+                \App\Support\ProfilePhoto::delete($user->profile_photo);
             }
             // Store new photo
-            $path = $request->file('profile_photo')->store('profiles/admins', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'profiles/admins');
             $user->profile_photo = $path;
         }
 

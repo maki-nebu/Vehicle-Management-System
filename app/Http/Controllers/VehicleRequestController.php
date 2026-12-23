@@ -75,7 +75,28 @@ class VehicleRequestController extends Controller {
 
     public function store(Request $r){
         $r->validate(['employee_id'=>'required','purpose'=>'required','start_at'=>'required']);
-        VehicleRequest::create($r->only(['employee_id','purpose','start_at','end_at','notes']));
+        $vehicleRequest = VehicleRequest::create($r->only(['employee_id','purpose','start_at','end_at','notes']));
+        
+        // Notify Super Admins about new vehicle request
+        $superAdmins = \App\Models\SuperAdmin::all();
+        $employee = \App\Models\Employee::find($r->employee_id);
+        
+        foreach ($superAdmins as $superAdmin) {
+            \App\Helpers\NotificationHelper::create(
+                $superAdmin->id,
+                'App\Models\SuperAdmin',
+                'request',
+                "New vehicle request from {$employee->name} at {$employee->company_name}. Purpose: {$r->purpose}",
+                route('super_admin.requests.index'),
+                'Vehicle Request Submitted',
+                [
+                    'employee_name' => $employee->name,
+                    'company_name' => $employee->company_name,
+                    'purpose' => $r->purpose
+                ]
+            );
+        }
+        
         return redirect()->route('requests.index')->with('success','Request submitted.');
     }
 
@@ -124,7 +145,24 @@ class VehicleRequestController extends Controller {
             'is_read' => false,
         ]);
 
-        return redirect()->route('requests.index')->with('success', 'Request approved and assigned.');
+        // ✅ SEND SMS TO DRIVER
+        $smsStatus = '';
+        try {
+            $smsService = new \App\Services\SmsService();
+            $driverPhone = $smsService->resolvePhone($driver);
+            if ($driverPhone) {
+                $smsService->sendTripAssignmentNotification($driver, $request);
+                $smsStatus = ' SMS notification sent to driver ' . $driver->name . ' (' . $driverPhone . ').';
+            } else {
+                $smsStatus = ' Warning: Driver ' . $driver->name . ' has no phone number. SMS not sent.';
+                \Log::warning('Driver has no phone number', ['driver_id' => $driver->id, 'driver_name' => $driver->name]);
+            }
+        } catch (\Exception $e) {
+            \Log::error('SMS send failed: ' . $e->getMessage());
+            $smsStatus = ' SMS sending failed. Check logs for details.';
+        }
+
+        return redirect()->route('requests.index')->with('success', 'Request approved and assigned to driver ' . $driver->name . '.' . $smsStatus);
     }
 
     public function reject(VehicleRequest $request){

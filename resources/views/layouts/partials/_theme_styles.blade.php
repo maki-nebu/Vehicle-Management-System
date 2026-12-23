@@ -19,11 +19,12 @@
         --system-header: {{ $sys->header_color ?? '#1a1a2e' }};
         --system-footer: {{ $sys->footer_color ?? '#1a1a2e' }};
         
-        /* Brand Specifics (Buttons, Highlights, Public Pages) */
-        --brand-primary: {{ $brand->primary_color ?? ($sys->primary_color ?? '#1a1a2e') }};
-        --brand-secondary: {{ $brand->secondary_color ?? ($sys->secondary_color ?? '#f59e0b') }};
-        --brand-header: {{ $brand->header_color ?? ($sys->header_color ?? '#1a1a2e') }};
-        --brand-footer: {{ $brand->footer_color ?? ($sys->footer_color ?? '#1a1a2e') }};
+        /* Brand Specifics (Buttons, Highlights, Public Pages).
+           A bureau page uses only that bureau's colors. */
+        --brand-primary: {{ $is_branded ? ($brand->primary_color ?? '#1a1a2e') : ($sys->primary_color ?? '#1a1a2e') }};
+        --brand-secondary: {{ $is_branded ? ($brand->secondary_color ?? '#f59e0b') : ($sys->secondary_color ?? '#f59e0b') }};
+        --brand-header: {{ $is_branded ? ($brand->header_color ?? '#1a1a2e') : ($sys->header_color ?? '#1a1a2e') }};
+        --brand-footer: {{ $is_branded ? ($brand->footer_color ?? '#1a1a2e') : ($sys->footer_color ?? '#1a1a2e') }};
         --brand-font: #000000;
         
         --brand-green: var(--brand-primary);

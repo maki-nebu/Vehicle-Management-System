@@ -59,6 +59,24 @@ class RequestController extends Controller
             'status' => 'Pending'
         ]);
 
+        // Notify Super Admins about new company registration request
+        $superAdmins = \App\Models\SuperAdmin::all();
+        foreach ($superAdmins as $superAdmin) {
+            \App\Helpers\NotificationHelper::create(
+                $superAdmin->id,
+                'App\Models\SuperAdmin',
+                'bureau_request',
+                "New bureau registration request from {$request->admin_name} for {$request->company_name}",
+                route('super_admin.requests.index'),
+                'Bureau Registration Request',
+                [
+                    'company_name' => $request->company_name,
+                    'admin_name' => $request->admin_name,
+                    'company_email' => $request->company_email
+                ]
+            );
+        }
+
         \App\Models\Log::create([
             'action' => "New Company Request: " . $request->company_name,
             'user_id' => null, // Public action

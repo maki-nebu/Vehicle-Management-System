@@ -1,39 +1,27 @@
 <div class="sidebar">
-    <!-- Header -->
-    <div class="sidebar-header">
-        <div class="avatar-wrapper">
-            @php
-                $user = Auth::guard('fuel_actor')->user();
-            @endphp
-            <a href="{{ route('fuel.profile') }}">
-                @if($user->profile_photo || $user->image)
-                    @php
-                        $userImage = $user->profile_photo ?: $user->image;
-                        $imageUrl = null;
-                        if (strlen($userImage) > 500) {
-                             $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage);
-                        } else {
-                            if (Str::startsWith($userImage, ['http://', 'https://'])) {
-                                $imageUrl = $userImage;
-                            } elseif (Str::startsWith($userImage, ['img/', 'assets/', 'uploads/'])) {
-                                $imageUrl = asset($userImage);
-                            } elseif (Str::startsWith($userImage, 'storage/')) {
-                                $imageUrl = asset($userImage);
-                            } else {
-                                $imageUrl = asset('storage/' . $userImage);
-                            }
-                        }
-                    @endphp
-                    <img src="{{ $imageUrl }}" 
-                         onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=facc15&color=1e293b&size=128';"
-                         alt="Profile Photo" class="profile-photo">
-                @else
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=facc15&color=1e293b&size=128" alt="Profile Photo" class="profile-photo">
-                @endif
-            </a>
+    @php $user = Auth::guard('fuel_actor')->user(); @endphp
+    <div class="sidebar-user-panel">
+        <div class="user-panel-content">
+            <div class="user-avatar-box">
+                @php
+                    $userImage = $user->profile_photo ?? $user->image ?? null;
+                    $imageUrl = 'https://ui-avatars.com/api/?name='.urlencode($user->name ?? 'Fuel').'&background=facc15&color=1e293b&size=128';
+                    if ($userImage) {
+                        if (strlen($userImage) > 500) { $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage); }
+                        elseif (Str::startsWith($userImage, ['http://', 'https://'])) { $imageUrl = $userImage; }
+                        else { $imageUrl = asset(Str::startsWith($userImage, 'storage/') ? $userImage : 'storage/'.$userImage); }
+                    }
+                @endphp
+                <a href="{{ route('fuel.profile') }}">
+                    <img src="{{ $imageUrl }}" class="user-avatar-img" alt="Fuel">
+                    <span class="status-dot"></span>
+                </a>
+            </div>
+            <div class="user-info-box">
+                <h4 class="user-name-text">{{ $user->name }}</h4>
+                <p class="user-role-text">{{ __('message.fuel_manager') }}</p>
+            </div>
         </div>
-        <h2 class="employee-name">{{ Auth::guard('fuel_actor')->user()->name }}</h2>
-        <p class="employee-role">{{ __('message.fuel_manager') }}</p>
     </div>
 
     <!-- Navigation Menu -->

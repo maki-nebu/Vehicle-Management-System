@@ -6,36 +6,29 @@
 @endphp
 
 <div class="sidebar">
-    <!-- Header -->
-    <div class="sidebar-header">
-        <div class="avatar-wrapper">
-            <a href="{{ route('director.profile') }}">
-                @if(Auth::guard('director')->user()->profile_photo)
-                    @php
-                        $userImage = Auth::guard('director')->user()->profile_photo;
-                        $imageUrl = null;
-                        if (strlen($userImage) > 500) {
-                             $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage);
-                        } else {
-                            if (Str::startsWith($userImage, ['http://', 'https://'])) {
-                                $imageUrl = $userImage;
-                            } elseif (Str::startsWith($userImage, ['img/', 'assets/', 'uploads/'])) {
-                                $imageUrl = asset($userImage);
-                            } elseif (Str::startsWith($userImage, 'storage/')) {
-                                $imageUrl = asset($userImage);
-                            } else {
-                                $imageUrl = asset('storage/' . $userImage);
-                            }
-                        }
-                    @endphp
-                    <img src="{{ $imageUrl }}" alt="Profile Photo" class="profile-photo">
-                @else
-                    <img src="{{ asset('images/default-user.png') }}" alt="Profile Photo" class="profile-photo">
-                @endif
-            </a>
+    <div class="sidebar-user-panel">
+        <div class="user-panel-content">
+            <div class="user-avatar-box">
+                @php
+                    $directorUser = Auth::guard('director')->user();
+                    $userImage = $directorUser->profile_photo ?? null;
+                    $imageUrl = 'https://ui-avatars.com/api/?name='.urlencode($directorUser->director_name ?? 'Director').'&background=facc15&color=1e293b&size=128';
+                    if ($userImage) {
+                        if (strlen($userImage) > 500) { $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage); }
+                        elseif (Str::startsWith($userImage, ['http://', 'https://'])) { $imageUrl = $userImage; }
+                        else { $imageUrl = asset(Str::startsWith($userImage, 'storage/') ? $userImage : 'storage/'.$userImage); }
+                    }
+                @endphp
+                <a href="{{ route('director.profile') }}">
+                    <img src="{{ $imageUrl }}" class="user-avatar-img" alt="Director">
+                    <span class="status-dot"></span>
+                </a>
+            </div>
+            <div class="user-info-box">
+                <h4 class="user-name-text">{{ $directorUser->director_name }}</h4>
+                <p class="user-role-text">{{ __('message.director') }}</p>
+            </div>
         </div>
-        <h2 class="employee-name">{{ Auth::guard('director')->user()->director_name }}</h2>
-        <p class="employee-role">{{ __('message.director') }}</p>
     </div>
 
     <!-- Navigation Menu -->

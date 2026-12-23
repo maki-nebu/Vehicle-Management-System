@@ -2,35 +2,31 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Services\JsonTranslation;
 use Illuminate\Support\Facades\Session;
 
 class LocaleController extends Controller
 {
     /**
-     * Switch the application locale
-     *
-     * @param string $locale
-     * @return \Illuminate\Http\RedirectResponse
+     * Switch the application locale for every page.
+     * A shared cookie is used because admin and company portals
+     * keep separate session cookies.
      */
     public function switch($locale)
     {
-        // Validate locale
-        if (!in_array($locale, ['en', 'am'])) {
+        if (!in_array($locale, JsonTranslation::supportedLocales(), true)) {
             abort(400, 'Invalid locale');
         }
 
-        // Store locale in session (supported by both middlewares)
         Session::put('locale', $locale);
         Session::put('lang_code', $locale);
-
-        // Set the locale for this request
         app()->setLocale($locale);
 
-        // Get language name for message
         $languageName = $locale === 'en' ? 'English' : 'አማርኛ';
 
-        // Redirect back with success message
-        return redirect()->back()->with('success', __('message.language_switched') . ' ' . $languageName);
+        return redirect()
+            ->back()
+            ->withCookie(cookie('vms_locale', $locale, 60 * 24 * 365, '/'))
+            ->with('success', __('message.language_switched') . ' ' . $languageName);
     }
 }

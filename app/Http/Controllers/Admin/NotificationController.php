@@ -14,7 +14,12 @@ class NotificationController extends Controller
      */
     public function index()
     {
-        $notifications = Notification::where('user_id', Auth::id())
+        $admin = Auth::guard('admin')->user();
+        if (!$admin) {
+            abort(403);
+        }
+
+        $notifications = Notification::where('user_id', $admin->id)
             ->where('user_type', 'App\Models\Admin')
             ->latest()
             ->paginate(15);
@@ -47,7 +52,12 @@ class NotificationController extends Controller
      */
     public function markAllRead()
     {
-        Notification::where('user_id', Auth::id())
+        $admin = Auth::guard('admin')->user();
+        if (!$admin) {
+            abort(403);
+        }
+
+        Notification::where('user_id', $admin->id)
             ->where('user_type', 'App\Models\Admin')
             ->where('is_read', false)
             ->update(['is_read' => true]);

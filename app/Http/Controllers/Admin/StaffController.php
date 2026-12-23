@@ -69,7 +69,15 @@ class StaffController extends Controller
         $role = Role::findById($request->role_id, 'admin');
         $staff->assignRole($role);
 
-        return redirect()->route('admin.staff.index')->with('success', 'Staff member added successfully.');
+        $notice = \App\Services\AccountNotifier::registered(
+            $request->email,
+            $request->name,
+            $request->password,
+            'Admin Staff',
+            $admin->company_name
+        );
+
+        return redirect()->route('admin.staff.index')->with('success', 'Staff member added successfully.' . $notice);
     }
 
     public function edit(Admin $staff)

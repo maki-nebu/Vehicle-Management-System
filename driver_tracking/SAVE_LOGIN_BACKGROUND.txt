@@ -1,0 +1,34 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║          SAVE LOGIN BACKGROUND IMAGE                        ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+QUICK STEPS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Save the background image you showed me as:
+   
+   📁 Location: assets/images/login_background.jpg
+   
+   (The night road scene with car and city)
+
+
+2. After saving, type: go
+
+
+THAT'S IT!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+I'll update the login screen to match your design with:
+✅ Dark blue background with road image
+✅ VMS logo at top
+✅ "Welcome Back" title (white + yellow)
+✅ Dark input fields
+✅ Yellow login button
+✅ Yellow striped accents
+✅ Professional look
+
+╔══════════════════════════════════════════════════════════════╗
+║  Save the image, then type "go" !                           ║
+╚══════════════════════════════════════════════════════════════╝

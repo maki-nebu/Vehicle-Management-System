@@ -1,144 +1,347 @@
-import 'package:dio/dio.dart';
-import 'dart:io' show Platform;
-import 'package:flutter/foundation.dart' show kIsWeb;
-
-String get defaultBaseUrl {
-  if (kIsWeb) {
-    return 'http://127.0.0.1:8000/api';
-  }
-  try {
-    if (Platform.isAndroid) {
-      // 10.0.2.2 maps directly to the host machine localhost (127.0.0.1:8000) inside Android Emulator
-      return 'http://10.0.2.2:8000/api';
-    }
-  } catch (_) {}
-  return 'http://127.0.0.1:8000/api';
-}
+import 'dart:convert';
+import 'dart:async';
+import 'package:http/http.dart' as http;
+import 'package:connectivity_plus/connectivity_plus.dart';
+import '../models/driver_model.dart';
+import '../models/dashboard_model.dart';
+import '../utils/constants.dart';
+import 'auth_service.dart';
 
 class ApiService {
-  late final Dio _dio;
-
-  ApiService() {
-    _dio = Dio(BaseOptions(
-      baseUrl: defaultBaseUrl,
-      headers: {
-        'Accept': 'application/json',
-      },
-    ));
-  }
-
-  String? _authToken;
-
-  void setToken(String token) {
-    _authToken = token;
-    _dio.options.headers['Authorization'] = 'Bearer $_authToken';
-  }
-
-  Future<Map<String, dynamic>> login(String email, String password) async {
+  final AuthService _authService = AuthService();
+  
+  // Login driver
+  Future<ApiResponse<LoginResponse>> login(String email, String password) async {
     try {
-      final response = await _dio.post('/driver/login', data: {
-        'email': email,
-        'password': password,
-      });
+      // Check internet connectivity
+      final connectivityResult = await Connectivity().checkConnectivity();
+      if (connectivityResult == ConnectivityResult.none) {
+        return ApiResponse.error(AppStrings.noInternetConnection);
+      }
+
+      final response = await http.post(
+        Uri.parse(AppConstants.loginEndpoint),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'email': email,
+          'password': password,
+        }),
+      ).timeout(AppConstants.apiTimeout);
 
       if (response.statusCode == 200) {
-        final data = response.data;
-        setToken(data['token']);
-        return data; // returns the driver data and token
+        final data = jsonDecode(response.body);
+        final loginResponse = LoginResponse.fromJson(data);
+        return ApiResponse.success(loginResponse);
+      } else if (response.statusCode == 401) {
+        return ApiResponse.error(AppStrings.invalidCredentials);
+      } else {
+        final errorData = jsonDecode(response.body);
+        return ApiResponse.error(errorData['message'] ?? AppStrings.serverError);
       }
-    } on DioException catch (e) {
-      if (e.response != null && e.response?.statusCode == 401) {
-        throw Exception('Invalid email or password');
-      }
-      throw Exception('Failed to connect: ${e.message}');
+    } on TimeoutException {
+      return ApiResponse.error(AppStrings.requestTimeout);
+    } catch (e) {
+      return ApiResponse.error('${AppStrings.networkError}: $e');
     }
-    throw Exception('Unknown error occurred');
   }
 
-  Future<Map<String, dynamic>> getDashboard() async {
-    final response = await _dio.get('/driver/dashboard');
-    return response.data;
+  // Get dashboard data
+  Future<ApiResponse<DashboardData>> getDashboardData() async {
+    try {
+      final connectivityResult = await Connectivity().checkConnectivity();
+      if (connectivityResult == ConnectivityResult.none) {
+        return ApiResponse.error(AppStrings.noInternetConnection);
+      }
+
+      final headers = await _authService.getAuthHeaders();
+      final response = await http.get(
+        Uri.parse(AppConstants.dashboardEndpoint),
+        headers: headers,
+      ).timeout(AppConstants.apiTimeout);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        final dashboardData = DashboardData.fromJson(data);
+        return ApiResponse.success(dashboardData);
+      } else if (response.statusCode == 401) {
+        return ApiResponse.error('Authentication failed');
+      } else {
+        return ApiResponse.error('Failed to load dashboard data');
+      }
+    } on TimeoutException {
+      return ApiResponse.error(AppStrings.requestTimeout);
+    } catch (e) {
+      return ApiResponse.error('${AppStrings.networkError}: $e');
+    }
   }
 
-  Future<void> startJob(String id) async {
-    await _dio.post('/driver/jobs/$id/start');
+  // Start a job
+  Future<ApiResponse<String>> startJob(String jobId) async {
+    try {
+      final headers = await _authService.getAuthHeaders();
+      final response = await http.post(
+        Uri.parse('${AppConstants.apiUrl}/driver/jobs/$jobId/start'),
+        headers: headers,
+      ).timeout(AppConstants.apiTimeout);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return ApiResponse.success(data['message'] ?? AppStrings.jobStarted);
+      } else if (response.statusCode == 403) {
+        return ApiResponse.error('Unauthorized to start this job');
+      } else {
+        final errorData = jsonDecode(response.body);
+        return ApiResponse.error(errorData['message'] ?? 'Failed to start job');
+      }
+    } on TimeoutException {
+      return ApiResponse.error(AppStrings.requestTimeout);
+    } catch (e) {
+      return ApiResponse.error('${AppStrings.networkError}: $e');
+    }
   }
 
-  Future<void> stopJob(String id) async {
-    await _dio.post('/driver/jobs/$id/stop');
+  // Stop a job
+  Future<ApiResponse<String>> stopJob(String jobId) async {
+    try {
+      final headers = await _authService.getAuthHeaders();
+      final response = await http.post(
+        Uri.parse('${AppConstants.apiUrl}/driver/jobs/$jobId/stop'),
+        headers: headers,
+      ).timeout(AppConstants.apiTimeout);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return ApiResponse.success(data['message'] ?? AppStrings.jobStopped);
+      } else if (response.statusCode == 403) {
+        return ApiResponse.error('Unauthorized to stop this job');
+      } else {
+        final errorData = jsonDecode(response.body);
+        return ApiResponse.error(errorData['message'] ?? 'Failed to stop job');
+      }
+    } on TimeoutException {
+      return ApiResponse.error(AppStrings.requestTimeout);
+    } catch (e) {
+      return ApiResponse.error('${AppStrings.networkError}: $e');
+    }
   }
 
-  Future<void> updateLocation(String requestId, double lat, double lng) async {
-    await _dio.post('/driver/location', data: {
-      'vehicle_request_id': requestId,
-      'latitude': lat,
-      'longitude': lng,
-    });
+  // Update driver location
+  Future<ApiResponse<String>> updateLocation(String jobId, double latitude, double longitude) async {
+    try {
+      final headers = await _authService.getAuthHeaders();
+      final response = await http.post(
+        Uri.parse(AppConstants.updateLocationEndpoint),
+        headers: headers,
+        body: jsonEncode({
+          'vehicle_request_id': jobId,
+          'latitude': latitude,
+          'longitude': longitude,
+        }),
+      ).timeout(AppConstants.apiTimeout);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return ApiResponse.success(data['message'] ?? 'Location updated');
+      } else {
+        final errorData = jsonDecode(response.body);
+        return ApiResponse.error(errorData['message'] ?? 'Failed to update location');
+      }
+    } on TimeoutException {
+      return ApiResponse.error(AppStrings.requestTimeout);
+    } catch (e) {
+      return ApiResponse.error('${AppStrings.networkError}: $e');
+    }
   }
 
-  Future<Map<String, dynamic>> getFuelRequests() async {
-    final response = await _dio.get('/driver/fuel-requests');
-    return response.data;
+  // Get driver profile
+  Future<ApiResponse<Driver>> getProfile() async {
+    try {
+      final headers = await _authService.getAuthHeaders();
+      final response = await http.get(
+        Uri.parse(AppConstants.profileEndpoint),
+        headers: headers,
+      ).timeout(AppConstants.apiTimeout);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        final driver = Driver.fromJson(data['driver']);
+        return ApiResponse.success(driver);
+      } else if (response.statusCode == 401) {
+        return ApiResponse.error('Authentication failed');
+      } else {
+        return ApiResponse.error('Failed to load profile');
+      }
+    } on TimeoutException {
+      return ApiResponse.error(AppStrings.requestTimeout);
+    } catch (e) {
+      return ApiResponse.error('${AppStrings.networkError}: $e');
+    }
   }
 
-  Future<void> createFuelRequest({
+  // Update driver profile
+  Future<ApiResponse<Driver>> updateProfile(String name, String? phone, String? password) async {
+    try {
+      final headers = await _authService.getAuthHeaders();
+      final body = <String, dynamic>{
+        'name': name,
+      };
+      
+      if (phone != null && phone.isNotEmpty) {
+        body['phone'] = phone;
+      }
+      
+      if (password != null && password.isNotEmpty) {
+        body['password'] = password;
+      }
+
+      final response = await http.put(
+        Uri.parse(AppConstants.profileEndpoint),
+        headers: headers,
+        body: jsonEncode(body),
+      ).timeout(AppConstants.apiTimeout);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        final driver = Driver.fromJson(data['driver']);
+        return ApiResponse.success(driver);
+      } else {
+        final errorData = jsonDecode(response.body);
+        return ApiResponse.error(errorData['message'] ?? 'Failed to update profile');
+      }
+    } on TimeoutException {
+      return ApiResponse.error(AppStrings.requestTimeout);
+    } catch (e) {
+      return ApiResponse.error('${AppStrings.networkError}: $e');
+    }
+  }
+
+  // Submit fuel request
+  Future<ApiResponse<String>> submitFuelRequest({
     required int carId,
-    required double liters,
+    required double litersRequested,
     required double pricePerLiter,
-    required double fuelLevel,
+    required double currentFuelLevel,
     String? reason,
   }) async {
-    await _dio.post('/driver/fuel-requests', data: {
-      'car_id': carId,
-      'liters_requested': liters,
-      'price_per_liter': pricePerLiter,
-      'current_fuel_level': fuelLevel,
-      'reason': reason,
-    });
-  }
-
-  Future<Map<String, dynamic>> getTrips() async {
-    final response = await _dio.get('/driver/trips');
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> getComplaints() async {
-    final response = await _dio.get('/driver/complaints');
-    return response.data;
-  }
-
-  Future<void> createComplaint(String title, String description) async {
-    await _dio.post('/driver/complaints', data: {
-      'title': title,
-      'description': description,
-    });
-  }
-
-  Future<Map<String, dynamic>> getReports() async {
-    final response = await _dio.get('/driver/reports');
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> getProfile() async {
-    final response = await _dio.get('/driver/profile');
-    return response.data;
-  }
-
-  Future<void> updateProfile({required String name, String? phone, String? password}) async {
-    await _dio.put('/driver/profile', data: {
-      'name': name,
-      if (phone != null && phone.isNotEmpty) 'phone': phone,
-      if (password != null && password.isNotEmpty) 'password': password,
-    });
-  }
-
-  Future<void> logout() async {
     try {
-      await _dio.post('/driver/logout');
-    } catch (_) {}
-    setToken('');
+      final headers = await _authService.getAuthHeaders();
+      final response = await http.post(
+        Uri.parse(AppConstants.fuelRequestsEndpoint),
+        headers: headers,
+        body: jsonEncode({
+          'car_id': carId,
+          'liters_requested': litersRequested,
+          'price_per_liter': pricePerLiter,
+          'current_fuel_level': currentFuelLevel,
+          'reason': reason ?? 'Fuel refill request from mobile app',
+        }),
+      ).timeout(AppConstants.apiTimeout);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return ApiResponse.success(data['message'] ?? AppStrings.fuelRequestSubmitted);
+      } else {
+        final errorData = jsonDecode(response.body);
+        return ApiResponse.error(errorData['message'] ?? 'Failed to submit fuel request');
+      }
+    } on TimeoutException {
+      return ApiResponse.error(AppStrings.requestTimeout);
+    } catch (e) {
+      return ApiResponse.error('${AppStrings.networkError}: $e');
+    }
+  }
+
+  // Submit complaint
+  Future<ApiResponse<String>> submitComplaint(String title, String description) async {
+    try {
+      final headers = await _authService.getAuthHeaders();
+      final response = await http.post(
+        Uri.parse(AppConstants.complaintsEndpoint),
+        headers: headers,
+        body: jsonEncode({
+          'title': title,
+          'description': description,
+        }),
+      ).timeout(AppConstants.apiTimeout);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return ApiResponse.success(data['message'] ?? AppStrings.complaintSubmitted);
+      } else {
+        final errorData = jsonDecode(response.body);
+        return ApiResponse.error(errorData['message'] ?? 'Failed to submit complaint');
+      }
+    } on TimeoutException {
+      return ApiResponse.error(AppStrings.requestTimeout);
+    } catch (e) {
+      return ApiResponse.error('${AppStrings.networkError}: $e');
+    }
+  }
+
+  // Logout
+  Future<ApiResponse<String>> logout() async {
+    try {
+      final headers = await _authService.getAuthHeaders();
+      final response = await http.post(
+        Uri.parse(AppConstants.logoutEndpoint),
+        headers: headers,
+      ).timeout(AppConstants.apiTimeout);
+
+      if (response.statusCode == 200) {
+        await _authService.clearAuthData();
+        return ApiResponse.success('Logged out successfully');
+      } else {
+        // Even if server logout fails, clear local data
+        await _authService.clearAuthData();
+        return ApiResponse.success('Logged out locally');
+      }
+    } on TimeoutException {
+      await _authService.clearAuthData();
+      return ApiResponse.success('Logged out locally');
+    } catch (e) {
+      await _authService.clearAuthData();
+      return ApiResponse.success('Logged out locally');
+    }
+  }
+
+  // Check internet connectivity
+  Future<bool> isConnected() async {
+    try {
+      final connectivityResult = await Connectivity().checkConnectivity();
+      return connectivityResult != ConnectivityResult.none;
+    } catch (e) {
+      return false;
+    }
   }
 }
 
-// Global instance for now
-final apiService = ApiService();
+// Generic API Response class
+class ApiResponse<T> {
+  final bool success;
+  final T? data;
+  final String? error;
+
+  ApiResponse.success(this.data) : success = true, error = null;
+  ApiResponse.error(this.error) : success = false, data = null;
+
+  bool get isSuccess => success;
+  bool get isError => !success;
+}
+
+// Login response model
+class LoginResponse {
+  final String token;
+  final Driver driver;
+
+  LoginResponse({
+    required this.token,
+    required this.driver,
+  });
+
+  factory LoginResponse.fromJson(Map<String, dynamic> json) {
+    return LoginResponse(
+      token: json['token'] ?? '',
+      driver: Driver.fromJson(json['driver'] ?? {}),
+    );
+  }
+}

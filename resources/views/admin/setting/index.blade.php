@@ -1,756 +1,206 @@
-@extends('layouts.admin')
-@section('title','Site Settings')
+@extends(Auth::guard('vehicle_manager')->check() ? 'layouts.vehicle_manager' : 'layouts.admin')
+
+@php
+    $routePrefix = Auth::guard('vehicle_manager')->check() ? 'vehicle_manager' : 'admin';
+@endphp
+
+@section('title', 'Website Settings')
+
+@section('breadcrumb')
+    <span class="bc-active">Website Settings</span>
+@endsection
+
+@section('css')
 <style>
-    #image-preview {
-        max-width: 100%;
-        max-height: 300px;
+    :root {
+        --bg-dark: #0f172a;
+        --card-dark: #1e293b;
+        --text-main: #ffffff;
+        --text-muted: #e2e8f0;
+        --accent-gold: #facc15;
     }
 
-    /* The switch - the box around the slider */
-    .switch {
+    /* Modern Unified Cards */
+    .modern-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 30px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        height: 100%;
         position: relative;
-        display: inline-block;
-        width: 60px;
-        height: 34px;
+        overflow: hidden;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
-    /* Hide default HTML checkbox */
-    .switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
+    .modern-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
     }
 
-    /* The slider */
-    .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #ccc;
-        -webkit-transition: .4s;
-        transition: .4s;
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     }
 
-    .slider:before {
-        position: absolute;
-        content: "";
-        height: 26px;
-        width: 26px;
-        left: 4px;
-        bottom: 4px;
-        background-color: white;
-        -webkit-transition: .4s;
-        transition: .4s;
+    /* Gradients */
+    .bg-gradient-purple { background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%); color: white; }
+    .bg-gradient-blue { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; }
+    .bg-gradient-green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; }
+    .bg-gradient-orange { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; }
+    .bg-gradient-pink { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); color: white; }
+    .bg-gradient-indigo { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color: white; }
+
+    .modern-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 12px;
     }
 
-    input:checked+.slider {
-        background-color: #2196F3;
+    .modern-card p {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 25px;
+        line-height: 1.6;
+        flex-grow: 1; /* Pushes button to bottom */
     }
 
-    input:focus+.slider {
-        box-shadow: 0 0 1px #2196F3;
+    .btn-action {
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        transition: all 0.3s;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    .btn-soft-blue { background: #eff6ff; color: #2563eb; }
+    .btn-soft-blue:hover { background: #2563eb; color: #fff; }
+
+    .btn-soft-green { background: #ecfdf5; color: #059669; }
+    .btn-soft-green:hover { background: #059669; color: #fff; }
+
+    .btn-soft-orange { background: #fffbeb; color: #d97706; }
+    .btn-soft-orange:hover { background: #d97706; color: #fff; }
+
+    .btn-soft-pink { background: #fdf2f8; color: #db2777; }
+    .btn-soft-pink:hover { background: #db2777; color: #fff; }
+
+    .btn-soft-purple { background: #f5f3ff; color: #7c3aed; }
+    .btn-soft-purple:hover { background: #7c3aed; color: #fff; }
+
+    .section-header h2 {
+        font-weight: 800;
+        color: #1e293b;
+        font-size: 28px;
+    }
+    .section-header p {
+        color: #64748b;
+        font-size: 15px;
     }
 
-    input:checked+.slider:before {
-        -webkit-transform: translateX(26px);
-        -ms-transform: translateX(26px);
-        transform: translateX(26px);
-    }
+    /* Premium Spacing Extension */
 
-    /* Rounded sliders */
-    .slider.round {
-        border-radius: 34px;
-    }
-
-    .slider.round:before {
-        border-radius: 50%;
+    .block-header {
+        margin-bottom: 45px;
+        padding-left: 0;
     }
 </style>
-<?php
-$tab = '';
-?>
+@endsection
+
 @section('content')
+    <div class="container-fluid" style="padding-top: 10px;">
 
-
-<section class="content">
-    <div class="body_scroll">
-        <div class="block-header">
-            <div class="row">
-                <div class="col-lg-7 col-md-6 col-sm-12">
-                    <h2>Settings</h2>
-                </div>
-                <div class="col-lg-5 col-md-6 col-sm-12">
-                    <button class="btn btn-primary btn-icon float-right right_icon_toggle_btn" type="button">
-                        <i class="zmdi zmdi-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="container-fluid">
-
-            <!-- Tabs With Icon Title -->
-            <div class="row clearfix">
-                <div class="col-sm-12">
-                    <div class="card">
-                        <div class="body">
-                            <!-- Nav tabs -->
-                            <ul class="nav nav-tabs p-0 mb-3 nav-tabs-success" role="tablist">
-                                <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#home_with_icon_title"> <i class="zmdi zmdi-home"></i> General</a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#profile_with_icon_title"><i class="zmdi zmdi-translate"></i> English </a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#messages_with_icon_title"><i class="zmdi zmdi-translate"></i> Amharic </a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#settings_with_icon_title"><i class="zmdi zmdi-translate"></i> Oromic </a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#contact_with_icon_title"><i class="zmdi zmdi-info-outline"></i> Contact </a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#head_message"><i class="zmdi zmdi-info-outline"></i> Head </a></li>
-                                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#visibility"><i class="zmdi zmdi-eye"></i> Home </a></li>
-                            </ul>
-
-                            <!-- Tab panes -->
-                            <div class="tab-content">
-                                <div role="tabpanel" class="tab-pane in active" id="home_with_icon_title"> <b>General Settings</b>
-                                    @include('layouts.msg')
-                                    <form action="{{ route('admin.set.settings') }}" method="POST" enctype="multipart/form-data">
-                                        @csrf
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Site Title</label>
-                                                    <input type="text" class="form-control" placeholder="Site Title" name="siteTitle" required value="{{ $setting->siteTitle }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Site Moto</label>
-                                                    <input type="text" class="form-control" placeholder="Site Moto" name="SiteMoto" required value="{{ $setting->SiteMoto }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Logo transparent</label>
-                                                    <input type="file" class="form-control" id="imgInp" name="logo_transparent" accept="image/jpeg, image/jpg, image/bmp, image/png, image/svg+xml, image/webp">
-                                                </div>
-                                                <div id="image-preview-container">
-                                                    <img id="blah" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg" style="max-width: 100px;" alt="your image" />
-                                                </div>
-                                                <br>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Logo Big</label>
-                                                    <input type="file" class="form-control" id="imgInp1" name="logo_white" accept="image/jpeg, image/jpg, image/bmp, image/png, image/svg+xml, image/webp">
-                                                </div>
-                                                <div id="image-preview-container">
-                                                    <img id="blah1" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg" style="max-width: 100px;" alt="your image" />
-                                                </div>
-                                                <br>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Logo Footer</label>
-                                                    <input type="file" class="form-control" id="imgInp2" name="logo_footer" accept="image/jpeg, image/jpg, image/bmp, image/png, image/svg+xml, image/webp">
-                                                </div>
-                                                <div id="image-preview-container">
-                                                    <img id="blah2" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg" style="max-width: 100px;" alt="your image" />
-                                                </div>
-                                                <br>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Favicon</label>
-                                                    <input type="file" class="form-control" id="imgInp3" name="favicon" accept="image/jpeg, image/jpg, image/bmp, image/png, image/svg+xml, image/webp">
-                                                </div>
-                                                <div id="image-preview-container">
-                                                    <img id="blah3" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg" style="max-width: 100px;" alt="your image" />
-                                                </div>
-                                                <br>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label>Site keywords</label>
-                                                    <textarea name="keywords" required class="form-control">{{ $setting->keywords }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label>Site Description</label>
-                                                    <textarea name="sitedescription" required class="form-control">{{ $setting->sitedescription }}</textarea>
-                                                </div>
-                                            </div>
-                                            <!--  -->
-                                            <div class="col-md-3">
-                                                <div class="form-group form-float">
-                                                    <label>Number of livers</label>
-                                                    <input type="number" class="form-control" placeholder="no_livers" name="no_livers" required value="{{ $setting->no_livers}}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-float">
-                                                    <label>Number of projects</label>
-                                                    <input type="number" class="form-control" placeholder="no_projects" name="no_projects" required value="{{ $setting->no_projects}}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-float">
-                                                    <label>Number of services</label>
-                                                    <input type="number" class="form-control" placeholder="no_services" name="no_services" required value="{{ $setting->no_services}}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-float">
-                                                    <label>Number of service hours</label>
-                                                    <input type="number" class="form-control" placeholder="no_hours" name="no_hours" required value="{{ $setting->no_hours}}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-float">
-                                                    <label>Number of social media reaches</label>
-                                                    <input type="number" class="form-control" placeholder="no_social" name="no_social" required value="{{ $setting->no_social}}">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
-                                    </form>
-                                </div>
-                                <div role="tabpanel" class="tab-pane" id="profile_with_icon_title"> <b>English Settings</b>
-                                    <form action="{{ route('admin.seten.settings') }}" method="POST" enctype="multipart/form-data">
-                                        @csrf
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Footer Note</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Footer Note" name="footer_note" required>{{ $setting->footer_note }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Contact Note</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Contact Note" name="contact_note" required>{{ $setting->contact_note }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">About Note</label>
-                                                    <textarea class="form-control ckeditor" placeholder="About Note" name="about_note" required>{{ $setting->about_note }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Vision</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Vision" name="vision" required>{{ $setting->vision }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Mission</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Mission" name="mission" required>{{ $setting->mission }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Objectives</label>
-                                                    <textarea class="form-control ckeditor" placeholder="objectives" name="objectives" required>{{ $setting->objectives }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Values</label>
-                                                    <textarea class="form-control ckeditor" placeholder="values" name="values" required>{{ $setting->values }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Focuses</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Focuses" name="focuses" required>{{ $setting->focuses }}</textarea>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
-                                    </form>
-                                </div>
-                                <div role="tabpanel" class="tab-pane" id="messages_with_icon_title"> <b>Amharic Settings</b>
-                                    <form action="{{ route('admin.setam.settings') }}" method="POST" enctype="multipart/form-data">
-                                        @csrf
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Footer Note Am</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Footer Note" name="footer_note_am" required>{{ $setting->footer_note_am }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Contact Note Am</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Contact Note" name="contact_note_am" required>{{ $setting->contact_note_am }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">About Note Am</label>
-                                                    <textarea class="form-control ckeditor" placeholder="About Note" name="about_note_am" required>{{ $setting->about_note_am }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Vision Am</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Vision" name="vision_am" required>{{ $setting->vision_am }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Mission Am</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Mission" name="mission_am" required>{{ $setting->mission_am }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Objectives Am</label>
-                                                    <textarea class="form-control ckeditor" placeholder="objectives" name="objectives_am" required>{{ $setting->objectives_am }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Values Am</label>
-                                                    <textarea class="form-control ckeditor" placeholder="values" name="values_am" required>{{ $setting->values_am }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Focuses Am</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Focuses" name="focuses_am" required>{{ $setting->focuses_am }}</textarea>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
-                                    </form>
-                                </div>
-                                <div role="tabpanel" class="tab-pane" id="settings_with_icon_title"> <b>Oromic Settings</b>
-                                    <form action="{{ route('admin.setor.settings') }}" method="POST" enctype="multipart/form-data">
-                                        @csrf
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Footer Note Or</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Footer Note" name="footer_note_or" required>{{ $setting->footer_note_or }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Contact Note Or</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Contact Note" name="contact_note_or" required>{{ $setting->contact_note_or }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">About Note Or</label>
-                                                    <textarea class="form-control ckeditor" placeholder="About Note" name="about_note_or" required>{{ $setting->about_note_or }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Vision Or</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Vision" name="vision_or" required>{{ $setting->vision_or }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Mission Or</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Mission" name="mission_or" required>{{ $setting->mission_or }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Objectives Or</label>
-                                                    <textarea class="form-control ckeditor" placeholder="objectives" name="objectives_or" required>{{ $setting->objectives_or }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Values Or</label>
-                                                    <textarea class="form-control ckeditor" placeholder="values" name="values_or" required>{{ $setting->values_or }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label class="clearfix">Focuses Or</label>
-                                                    <textarea class="form-control ckeditor" placeholder="Focuses" name="focuses_or" required>{{ $setting->focuses_or }}</textarea>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
-                                    </form>
-                                </div>
-                                <div role="tabpanel" class="tab-pane" id="contact_with_icon_title"> <b>Contact Settings</b>
-                                    <form action="{{ route('admin.set.contactsettings') }}" method="POST" enctype="multipart/form-data">
-                                        @csrf
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Phone</label>
-                                                    <input type="text" class="form-control" placeholder="Phone" name="phone" required value="{{ $setting->phone }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Email No Reply</label>
-                                                    <input type="text" class="form-control" placeholder="Email No Reply" name="emailNoReply" required value="{{ $setting->emailNoReply }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Email Info</label>
-                                                    <input type="text" class="form-control" placeholder="Email Info" name="emailInfo" required value="{{ $setting->emailInfo }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Google Maps Iframe Code</label>
-                                                    <input type="text" class="form-control" placeholder="Google Maps Iframe Code" name="google_map" required value="{{ $setting->google_map }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Facebook</label>
-                                                    <input type="text" class="form-control" placeholder="Facebook" name="facebook" required value="{{ $setting->facebook }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Instagram</label>
-                                                    <input type="text" class="form-control" placeholder="Instagram" name="instagram" required value="{{ $setting->instagram }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>YouTube</label>
-                                                    <input type="text" class="form-control" placeholder="YouTube" name="youtube" required value="{{ $setting->youtube }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Telegram</label>
-                                                    <input type="text" class="form-control" placeholder="telegram" name="telegram" required value="{{ $setting->telegram }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Twitter</label>
-                                                    <input type="text" class="form-control" placeholder="Twitter" name="twitter" required value="{{ $setting->twitter }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>WhatsApp</label>
-                                                    <input type="text" class="form-control" placeholder="WhatsApp" name="whatsapp" required>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
-                                    </form>
-                                </div>
-                                <div role="tabpanel" class="tab-pane" id="head_message"> <b>Head Message</b>
-                                    <form action="{{ route('admin.setmessage.settings') }}" method="POST" enctype="multipart/form-data">
-                                        @csrf
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Full Name in En</label>
-                                                    <input type="text" class="form-control" placeholder="Head's Full Name in En" name="full_name" required value="{{ $head_message->full_name }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Full Name in Am</label>
-                                                    <input type="text" class="form-control" placeholder="Head's Full Name in Am" name="full_name_am" required value="{{ $head_message->full_name_am }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Full Name in Or</label>
-                                                    <input type="text" class="form-control" placeholder="Head's Full Name in Or" name="full_name_or" required value="{{ $head_message->full_name_or }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6"></div>
-
-                                            <!-- ///////// -->
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Introduction in En</label>
-                                                    <input type="text" class="form-control" placeholder="Head's Introduction in En" name="intro" required value="{{ $head_message->intro }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Introduction in Am</label>
-                                                    <input type="text" class="form-control" placeholder="Head's Introduction in Am" name="intro_am" required value="{{ $head_message->intro_am }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Introduction in Or</label>
-                                                    <input type="text" class="form-control" placeholder="Head's Introduction in Or" name="intro_or" required value="{{ $head_message->intro_or }}">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6"></div>
-                                            <!-- ////////////////////////////////////////////////////////////////// -->
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Message in En</label>
-                                                    <textarea class="form-control" placeholder="Head's Message in En" name="message" required>{{ $head_message->message }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Message in Am</label>
-                                                    <textarea class="form-control" placeholder="Head's Message in Am" name="message_am" required>{{ $head_message->message_am }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-12">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Message in Or</label>
-                                                    <textarea class="form-control" placeholder="Head's Message in Or" name="message_or" required>{{ $head_message->message_or }}</textarea>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6"></div>
-
-                                            <div class="col-md-6">
-                                                <div class="form-group form-float">
-                                                    <label>Head's Photo</label>
-                                                    <input type="file" class="form-control" id="imgInppp" name="photo" accept="image/jpeg, image/jpg, image/bmp, image/png, image/svg+xml, image/webp">
-                                                </div>
-                                                <div id="image-preview-container">
-                                                    <img id="blah" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg" style="max-width: 100px;" alt="your image" />
-                                                </div>
-                                                <br>
-                                            </div>
-
-                                        </div>
-                                        <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
-                                    </form>
-                                </div>
-                                <div role="tabpanel" class="tab-pane" id="visibility"> <b>Visibility</b>
-                                    <form action="{{ route('admin.visibility.settings') }}" method="POST" enctype="multipart/form-data">
-                                        @csrf
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home counters</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_counters" {{ $visible->home_counters == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home departments</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_departments" {{ $visible->home_departments == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home directorates</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_directorates" {{ $visible->home_directorates == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home events</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_events" {{ $visible->home_events == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home services</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_services" {{ $visible->home_services == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home head</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_head" {{ $visible->home_head == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home testimony</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_testimony" {{ $visible->home_testimony == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home news</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_news" {{ $visible->home_news == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home popup</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_popup" {{ $visible->home_popup == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home gallery</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_gallery" {{ $visible->home_gallery == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home mission</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_mission" {{ $visible->home_mission == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home app</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_app" {{ $visible->home_app == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-3">Display Home address</div>
-                                            <div class="col-md-6">
-                                                <label class="switch">
-                                                    <input type="checkbox" name="home_address" {{ $visible->home_address == 1 ? 'checked' : '' }}>
-                                                    <span class="slider round"></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <button class="btn btn-raised btn-primary waves-effect" onclick="this.form.submit()" type="submit">SUBMIT</button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
+        <div class="row clearfix">
+            
+            <!-- General Settings -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="modern-card">
+                    <div class="icon-box bg-gradient-blue">
+                        <i class="zmdi zmdi-settings"></i>
                     </div>
+                    <h3>Global Identification</h3>
+                    <p>Configure site title, logos, favicon, and primary business counters for the platform.</p>
+                    <a href="{{ route($routePrefix . '.setting.general') }}" class="btn-action btn-soft-blue">
+                        Manage General
+                    </a>
                 </div>
             </div>
+            
+            <!-- English Settings -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="modern-card">
+                    <div class="icon-box bg-gradient-green">
+                        <i class="zmdi zmdi-format-align-left"></i>
+                    </div>
+                    <h3>English Content</h3>
+                    <p>Manage English localization for footer notes, about statements, and corporate values.</p>
+                    <a href="{{ route($routePrefix . '.setting.english') }}" class="btn-action btn-soft-green">
+                        Translate English
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Amharic Settings -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="modern-card">
+                    <div class="icon-box bg-gradient-orange">
+                        <i class="zmdi zmdi-translate"></i>
+                    </div>
+                    <h3>Amharic Content</h3>
+                    <p>Configure Amharic language content blocks including vision, mission, and footer data.</p>
+                    <a href="{{ route($routePrefix . '.setting.amharic') }}" class="btn-action btn-soft-orange">
+                        Translate Amharic
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Contact Settings -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="modern-card">
+                    <div class="icon-box bg-gradient-pink">
+                        <i class="zmdi zmdi-share"></i>
+                    </div>
+                    <h3>Digital Presence</h3>
+                    <p>Update phone numbers, official emails, social media links, and interactive location maps.</p>
+                    <a href="{{ route($routePrefix . '.setting.contact') }}" class="btn-action btn-soft-pink">
+                        Connectivity Hub
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Home Visibility -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="modern-card">
+                    <div class="icon-box bg-gradient-purple">
+                        <i class="zmdi zmdi-view-web"></i>
+                    </div>
+                    <h3>Layout Visibility</h3>
+                    <p>Toggle section visibility on the public landing page to control user experience.</p>
+                    <a href="{{ route($routePrefix . '.setting.home') }}" class="btn-action btn-soft-purple">
+                        Section Controller
+                    </a>
+                </div>
+            </div>
+
         </div>
     </div>
-</section>
+
 @endsection
-@section('javascript')
-
-<!-- Jquery Core Js -->
-<script src="/Smart/Admin/assets/bundles/libscripts.bundle.js"></script>
-<script src="/Smart/Admin/assets/bundles/vendorscripts.bundle.js"></script>
-<!-- <script src="/Smart/Admin/assets/bundles/jvectormap.bundle.js"></script> -->
-<script src="/Smart/Admin/assets/bundles/sparkline.bundle.js"></script>
-<script src="/Smart/Admin/assets/bundles/c3.bundle.js"></script>
-<script src="/Smart/Admin/assets/bundles/mainscripts.bundle.js"></script>
-<script src="/Smart/Admin/assets/js/pages/index.js"></script>
-<script src="//cdn.ckeditor.com/4.14.1/standard/ckeditor.js"></script>
-<script type="text/javascript">
-    $(document).ready(function() {
-        $('.ckeditor').ckeditor();
-    });
-</script>
-<script>
-    function readURL(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#blah').attr('src', e.target.result);
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    function readURL1(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#blah1').attr('src', e.target.result);
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    function readURL2(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#blah2').attr('src', e.target.result);
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    function readURL3(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#blah3').attr('src', e.target.result);
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    function readURLpp(input) {
-        if (input.files && input.files[0]) {
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                $('#imgInppp').attr('src', e.target.result);
-            }
-            reader.readAsDataURL(input.files[0]);
-        }
-    }
-
-    $("#imgInp").change(function() {
-        readURL(this);
-    });
-    $("#imgInp1").change(function() {
-        readURL1(this);
-    });
-    $("#imgInp2").change(function() {
-        readURL2(this);
-    });
-    $("#imgInp3").change(function() {
-        readURL3(this);
-    });
-    $("#imgInppp").change(function() {
-        readURLpp(this);
-    });
-</script>
-
-<script>
-    //redirect to specific tab
-    $(document).ready(function() {
-        $('#{{$tab}}').tab('show')
-    });
-</script>
-@stop

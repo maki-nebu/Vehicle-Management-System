@@ -4,7 +4,7 @@
 
 @section('content')
 <style>
-    .recovery-section {
+    .login-page-wrapper {
         min-height: 100vh;
         display: flex;
         align-items: center;
@@ -12,312 +12,200 @@
         position: relative;
         padding: 60px 20px;
         overflow: hidden;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     }
-    .recovery-section::before {
+    .login-page-wrapper::before {
         content: "";
         position: absolute;
         top: 0; left: 0; right: 0; bottom: 0;
-        background-image: url('{{ isset($setting) && $setting->carousel_bg_1 ? asset("uploads/Setting/".$setting->carousel_bg_1) : asset("img/carousel-bg-1.jpg") }}');
+        background-image: url('{{ $setting->carousel_bg_1 ? asset("uploads/Setting/".$setting->carousel_bg_1) : asset("img/carousel-bg-1.jpg") }}');
         background-size: cover;
         background-position: center;
         filter: blur(10px) brightness(0.7);
         z-index: 1;
         transform: scale(1.1);
     }
-    
-    /* SUPER ADMIN - BLACK THEME */
-    .recovery-card.super-admin {
-        background: rgba(18, 18, 18, 0.98);
-        border: 1px solid rgba(241, 196, 15, 0.3);
-    }
-    .recovery-card.super-admin .recovery-card-header {
-        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-    }
-    .recovery-card.super-admin .icon-box-recovery {
-        background: rgba(241, 196, 15, 0.15);
-        border: 3px solid #f1c40f;
-        color: #f1c40f;
-    }
-    .recovery-card.super-admin .recovery-card-body {
-        background: rgba(18, 18, 18, 0.98);
-    }
-    .recovery-card.super-admin .form-label-recovery {
-        color: #f1c40f;
-    }
-    .recovery-card.super-admin .input-icon-recovery {
-        color: #f1c40f;
-    }
-    .recovery-card.super-admin .form-control-recovery {
-        border: 2px solid #444;
-        background: rgba(40, 40, 40, 0.8);
-        color: #fff;
-    }
-    .recovery-card.super-admin .form-control-recovery::placeholder {
-        color: #999;
-    }
-    .recovery-card.super-admin .form-control-recovery:focus {
-        border-color: #f1c40f;
-        box-shadow: 0 0 0 0.2rem rgba(241, 196, 15, 0.25);
-        background: rgba(50, 50, 50, 0.9);
-        color: #fff;
-    }
-    .recovery-card.super-admin .btn-recovery {
-        background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
-        color: #000;
-    }
-    .recovery-card.super-admin .btn-recovery:hover {
-        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
-    }
-    .recovery-card.super-admin .recovery-footer {
-        background: rgba(30, 30, 30, 0.95);
-        border-top: 1px solid #444;
-    }
-    .recovery-card.super-admin .helper-text {
-        color: #ccc;
-    }
-    .recovery-card.super-admin .recovery-link {
-        color: #f1c40f;
-    }
-    .recovery-card.super-admin .recovery-link:hover {
-        color: #fff;
-    }
-    .recovery-card.super-admin .alert-custom-recovery {
-        border: 1px solid rgba(231, 76, 60, 0.5);
-        background: rgba(231, 76, 60, 0.2);
-        color: #ff6b6b;
-    }
-    
-    /* ADMIN/COMPANY - CREAM THEME */
-    .recovery-card.company-admin {
-        background: #faf8f3;
-        border: 2px solid #e8dcc8;
-    }
-    .recovery-card.company-admin .recovery-card-header {
-        background: linear-gradient(135deg, #275449 0%, #1e4038 100%);
-    }
-    .recovery-card.company-admin .icon-box-recovery {
-        background: rgba(241, 196, 15, 0.2);
-        border: 3px solid #f1c40f;
-        color: #f1c40f;
-    }
-    .recovery-card.company-admin .recovery-card-body {
-        background: #faf8f3;
-    }
-    .recovery-card.company-admin .form-label-recovery {
-        color: #5a4a3a;
-    }
-    .recovery-card.company-admin .input-icon-recovery {
-        color: #275449;
-    }
-    .recovery-card.company-admin .form-control-recovery {
-        border: 2px solid #e8dcc8;
-        background-color: #fff;
-        color: #2c3e50;
-    }
-    .recovery-card.company-admin .form-control-recovery:focus {
-        border-color: #275449;
-        box-shadow: 0 0 0 0.2rem rgba(39, 84, 73, 0.15);
-        background-color: #fff;
-    }
-    .recovery-card.company-admin .btn-recovery {
-        background: #275449;
-        color: #fff;
-    }
-    .recovery-card.company-admin .btn-recovery:hover {
-        background: #1e4038;
-    }
-    .recovery-card.company-admin .recovery-footer {
-        background: #faf8f3;
-        border-top: 1px solid #e8dcc8;
-    }
-    .recovery-card.company-admin .helper-text {
-        color: #6a5a4a;
-    }
-    .recovery-card.company-admin .recovery-link {
-        color: #275449;
-    }
-    .recovery-card.company-admin .recovery-link:hover {
-        color: #f1c40f;
-    }
-    .recovery-card.company-admin .alert-custom-recovery {
-        border: 2px solid rgba(231, 76, 60, 0.3);
-        background: rgba(231, 76, 60, 0.1);
-        color: #c0392b;
-    }
-    
-    /* BASE STYLES */
-    .recovery-card {
-        border-radius: 16px;
-        box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    .login-card {
+        background: rgba(0, 0, 0, 0.95);
+        border-radius: 12px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.5);
         overflow: hidden;
+        max-width: 450px;
         width: 100%;
-        max-width: 480px;
+        border: 1px solid rgba(212, 175, 55, 0.3);
         position: relative;
         z-index: 2;
+        backdrop-filter: blur(10px);
     }
-    .recovery-card-header {
-        padding: 50px 40px;
+    .card-header-custom {
+        background: #000;
+        padding: 40px;
         text-align: center;
-        position: relative;
+        border-bottom: 3px solid #d4af37;
     }
-    .recovery-card-header::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 6px;
-        background: linear-gradient(90deg, #f1c40f 0%, #f39c12 100%);
-    }
-    .icon-box-recovery {
+    .icon-box {
         width: 80px;
         height: 80px;
+        background: #d4af37;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
         margin: 0 auto 20px;
-        font-size: 36px;
-        box-shadow: 0 8px 20px rgba(241, 196, 15, 0.3);
     }
-    .recovery-card-header h3 {
+    .icon-box i {
+        font-size: 35px;
+        color: #000;
+    }
+    .card-header-custom h3 {
         color: #fff;
-        font-size: 28px;
-        font-weight: 800;
+        font-size: 24px;
+        font-weight: 700;
         margin: 0 0 10px 0;
         text-transform: uppercase;
         letter-spacing: 1px;
     }
-    .recovery-card-header p {
-        color: rgba(255, 255, 255, 0.8);
+    .card-header-custom p {
+        color: #aaa;
         margin: 0;
-        font-size: 15px;
+        font-size: 14px;
     }
-    .recovery-card-body {
+    .card-body-custom {
         padding: 40px;
+        background: #000;
     }
-    .form-label-recovery {
+    .form-label {
         font-weight: 700;
         text-transform: uppercase;
         font-size: 13px;
+        color: #d4af37;
         letter-spacing: 0.5px;
         margin-bottom: 10px;
-        display: block;
     }
-    .input-group-recovery {
+    .input-group-custom {
         position: relative;
-        margin-bottom: 25px;
     }
-    .input-icon-recovery {
+    .input-icon {
         position: absolute;
         left: 20px;
         top: 50%;
         transform: translateY(-50%);
-        font-size: 18px;
+        color: #666;
         z-index: 10;
     }
-    .form-control-recovery {
-        height: 60px;
-        padding-left: 55px;
-        padding-right: 20px;
-        border-radius: 12px;
-        font-size: 16px;
-        transition: all 0.3s;
-        width: 100%;
+    .form-control {
+        height: 55px;
+        border: 2px solid #333;
+        border-radius: 8px;
+        padding-left: 50px;
+        font-size: 15px;
+        transition: 0.3s;
+        background: #111;
+        color: #fff;
     }
-    .form-control-recovery:focus {
-        outline: none;
+    .form-control:focus {
+        border-color: #d4af37;
+        box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+        background: #111;
+        color: #fff;
     }
-    .btn-recovery {
-        height: 60px;
-        border-radius: 12px;
+    .form-control::placeholder {
+        color: #666;
+    }
+    .btn-login {
+        background: #d4af37;
+        color: #000;
+        height: 55px;
+        border-radius: 8px;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 1.5px;
-        font-size: 16px;
+        letter-spacing: 1px;
+        font-size: 15px;
         border: none;
-        transition: all 0.3s;
-        width: 100%;
-        box-shadow: 0 6px 20px rgba(39, 84, 73, 0.3);
+        transition: 0.3s;
     }
-    .btn-recovery:hover {
+    .btn-login:hover {
+        background: #f1c40f;
+        color: #000;
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(39, 84, 73, 0.4);
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.5);
     }
-    .recovery-footer {
-        padding: 25px;
-        text-align: center;
+    .card-footer-custom {
+        padding: 20px 40px;
+        background: #000;
+        border-top: 1px solid #333;
     }
     .helper-text {
-        font-size: 15px;
-    }
-    .recovery-link {
-        font-weight: 700;
-        text-decoration: none;
-        transition: color 0.2s;
-    }
-    .recovery-link:hover {
-        text-decoration: underline;
-    }
-    .alert-custom-recovery {
-        border-radius: 12px;
+        color: #aaa;
         font-size: 14px;
-        padding: 15px 20px;
-        margin-bottom: 25px;
-        display: flex;
-        align-items: center;
     }
-    .alert-custom-recovery i {
-        margin-right: 10px;
-        font-size: 16px;
+    .forgot-link {
+        color: #d4af37;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .forgot-link:hover {
+        color: #f1c40f;
+    }
+    .custom-alert {
+        background: rgba(220, 53, 69, 0.1);
+        border: 1px solid #dc3545;
+        border-radius: 8px;
+        color: #ff6b6b;
+        padding: 15px;
+        margin-bottom: 20px;
     }
 </style>
 
-<div class="recovery-section animated fadeIn">
-    <!-- DEBUG: Remove this after fixing -->
-    <div style="position: fixed; top: 10px; right: 10px; background: yellow; padding: 10px; z-index: 9999; border: 2px solid red;">
-        DEBUG: company_name = "{{ $company_name ?? 'NULL' }}" | is_company_site = "{{ $is_company_site ? 'TRUE' : 'FALSE' }}"
-    </div>
-    <!-- END DEBUG -->
-    
-    <div class="recovery-card {{ $is_company_site ? 'company-admin' : 'super-admin' }}">
-        <div class="recovery-card-header">
-            <div class="icon-box-recovery">
-                <i class="fa fa-key"></i>
-            </div>
-            <h3>Recover Password</h3>
-            <p>Enter your email to find your account</p>
-        </div>
-        
-        <div class="recovery-card-body">
-            @if(session('error'))
-                <div class="alert-custom-recovery">
-                    <i class="fa fa-exclamation-circle"></i>
-                    <span>{{ session('error') }}</span>
-                </div>
-            @endif
+<div class="login-page-wrapper">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5 col-xl-4">
+                <div class="login-card">
+                    <div class="card-header-custom">
+                        <div class="icon-box">
+                            <i class="fa fa-key"></i>
+                        </div>
+                        <h3>{{ __('message.recover_password') }}</h3>
+                        <p class="text-muted">{{ __('message.enter_email_desc') }}</p>
+                    </div>
+                    
+                    <div class="card-body-custom">
+                        @if(session('error'))
+                            <div class="alert alert-danger custom-alert">
+                                <i class="fa fa-exclamation-circle me-2"></i> {{ session('error') }}
+                            </div>
+                        @endif
 
-            <form action="{{ $company_name ? route('company.security.identify.submit', ['company_name' => $company_name]) : route('security.identify.submit') }}" method="POST">
-                @csrf
-                <div class="form-group">
-                    <label class="form-label-recovery">Email Address</label>
-                    <div class="input-group-recovery">
-                        <span class="input-icon-recovery"><i class="fa fa-envelope"></i></span>
-                        <input type="email" class="form-control-recovery" name="email" placeholder="name@example.com" required autofocus>
+                        @if(session('success'))
+                            <div class="alert alert-success" style="background: rgba(40, 167, 69, 0.1); border: 1px solid #28a745; border-radius: 8px; color: #4caf50; padding: 15px; margin-bottom: 20px;">
+                                <i class="fa fa-check-circle me-2"></i> {{ session('success') }}
+                            </div>
+                        @endif
+
+                        <form action="{{ $company_name ? route('company.security.identify.submit', ['company_name' => $company_name]) : route('security.identify.submit') }}" method="POST">
+                            @csrf
+                            <div class="form-group mb-4">
+                                <label class="form-label">{{ __('message.email_address') }}</label>
+                                <div class="input-group-custom">
+                                    <span class="input-icon"><i class="fa fa-envelope"></i></span>
+                                    <input type="email" class="form-control" name="email" placeholder="{{ __('message.enter_email_placeholder') }}" required autofocus>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-login w-100">
+                                {{ __('message.send_reset_link') }} <i class="fa fa-paper-plane ms-2"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card-footer-custom text-center">
+                        <span class="helper-text">{{ __('message.back_to_login') }} 
+                            <a href="{{ $company_name ? route('company.login', ['company_name' => $company_name]) : route('login') }}" class="forgot-link">{{ __('message.login') }}</a>
+                        </span>
                     </div>
                 </div>
-                
-                <button type="submit" class="btn btn-recovery">
-                    Find Account <i class="fa fa-arrow-right ms-2"></i>
-                </button>
-            </form>
-        </div>
-
-        <div class="recovery-footer">
-            <span class="helper-text">Know your password? 
-                <a href="{{ $company_name ? route('company.login', ['company_name' => $company_name]) : route('login') }}" class="recovery-link">Login</a>
-            </span>
+            </div>
         </div>
     </div>
 </div>

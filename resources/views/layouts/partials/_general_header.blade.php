@@ -44,8 +44,8 @@
     elseif ($activeGuard == 'fuel_actor') $profileRoute = route('fuel.profile');
 
     $logoutUrl = route('logout');
-    if (in_array($activeGuard, ['driver', 'employee', 'fuel_actor', 'director', 'department_head', 'vehicle_manager'])) {
-        $logoutUrl = route('company.logout');
+    if (in_array($activeGuard, ['admin', 'driver', 'employee', 'fuel_actor', 'director', 'department_head', 'vehicle_manager']) && !empty($user->company_name)) {
+        $logoutUrl = route('company.logout', ['company_name' => $user->company_name]);
     }
 @endphp
 
@@ -106,7 +106,7 @@
                                     <div class="vms-h-empty">No new notifications</div>
                                 @endif
                             </div>
-                            <a href="javascript:void(0);" class="vms-h-dropdown-footer">View All</a>
+                            <a href="{{ route('notifications.inbox') }}" class="vms-h-dropdown-footer">View All</a>
                         </div>
                     </div>
 
@@ -134,14 +134,8 @@
 
                 <div class="header-profile-box dropdown">
                     @php
-                        $imageUrl = "https://ui-avatars.com/api/?name=".urlencode($userName)."&background=facc15&color=1e293b&size=128";
-                        if ($userImage) {
-                            if (strlen($userImage) > 500) {
-                                $imageUrl = 'data:image/jpeg;base64,' . base64_encode($userImage);
-                            } else {
-                                $imageUrl = asset(Str::startsWith($userImage, 'storage/') ? $userImage : 'storage/'.$userImage);
-                            }
-                        }
+                        $imageUrl = \App\Support\ProfilePhoto::url($userImage)
+                            ?: "https://ui-avatars.com/api/?name=".urlencode($userName)."&background=facc15&color=1e293b&size=128";
                     @endphp
                     <a href="javascript:void(0);" class="header-profile-toggle" id="profileDropdownToggle">
                         <img src="{{ $imageUrl }}" class="header-profile-img">

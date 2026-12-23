@@ -17,13 +17,16 @@
     <link rel="stylesheet" href="{{ asset('css/admin_custom.css') }}?v={{ time() }}" />
     <link rel="stylesheet" href="{{ asset('css/datatable_custom.css') }}?v=1" />
     
+    <!-- Modern Vehicle Manager Styles -->
+    <link rel="stylesheet" href="{{ asset('css/vehicle_manager_modern.css') }}?v={{ time() }}" />
+    
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Ubuntu:wght@400;500;700&display=block" rel="stylesheet">
     
     @yield('css')
     @stack('css')
@@ -66,9 +69,11 @@
             box-sizing: border-box !important;
         }
     </style>
+    @include('layouts.partials._theme_boot', ['themeRole' => 'vehicle-manager'])
 </head>
 
 <body class="theme-blush" data-role="vehicle-manager">
+<script>window.__vmsPaint && window.__vmsPaint();</script>
 
     <!-- Mobile Menu Toggle Button Removed for Header Redesign -->
 
@@ -104,7 +109,10 @@
             </div>
 
             <!-- Page Content -->
+            <div class="vms-page-container">
             @yield('content')
+            </div>
+            @include('layouts.partials._shell_footer')
         </section>
     </div>
 
@@ -139,6 +147,7 @@
 
     @include('admin.partials._datatable_export')
     @include('layouts.partials.trip_alarm')
+@include('layouts.partials._prevent_back_after_logout')
 </body>
 
 </html>

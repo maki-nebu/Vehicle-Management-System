@@ -328,6 +328,19 @@
                                          </div>
                                      </div>
                                  </div>
+                                <div class="col-md-3 mt-3">
+                                     <div class="form-group">
+                                         <label class="small font-weight-bold text-primary">Official Bureau Stamp</label>
+                                         <input type="file" class="form-control-file mb-2" name="official_stamp" accept="image/*">
+                                         <div class="asset-preview-wrapper">
+                                             @if($setting->official_stamp)
+                                                 <img src="{{ asset('uploads/Setting/'.$setting->official_stamp) }}" class="preview-img" />
+                                             @else
+                                                 <div class="py-3 text-muted small"><i class="zmdi zmdi-image-o mr-1"></i> No official stamp</div>
+                                             @endif
+                                         </div>
+                                     </div>
+                                 </div>
                              </div>
 
                              <!-- Theme Appearance Section -->

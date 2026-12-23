@@ -7,10 +7,10 @@
 */
 
 :root {
-    --admin-primary: #6366f1;
-    --admin-sidebar: #0f172a;
-    --admin-accent: #ffb300;
-    --admin-bg: #f9fafc;
+    --admin-primary: #4f6ef7;
+    --admin-sidebar: #16162c;
+    --admin-accent: #4f6ef7;
+    --admin-bg: #f4f6fb;
     --sidebar-width: 280px;
     --nav-height: 70px;
     
@@ -38,7 +38,8 @@ body.theme-blush {
     width: 100% !important;
     height: var(--nav-height) !important;
     z-index: 1060 !important;
-    background: #1e222d !important;
+    background: #16162c !important;
+    border-bottom: 3px solid #4f6ef7 !important;
 }
 
 /* Fixed left sidebar */
@@ -48,39 +49,6 @@ body.theme-blush {
     left: 0 !important;
     bottom: 0 !important;
     width: var(--sidebar-width) !important;
-    z-index: 1000 !important;
-}
-
-/* Main content area - adjusted for fixed header and sidebar */
-section.content {
-    margin-top: var(--nav-height) !important;
-    margin-left: var(--sidebar-width) !important;
-    padding: 20px !important;
-    min-height: calc(100vh - var(--nav-height)) !important;
-    background: var(--admin-bg) !important;
-    position: relative !important;
-    z-index: 1 !important;
-}
-
-/* Page container reset */
-.page-container {
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
-/* Responsive adjustments */
-@media (max-width: 1199px) {
-    section.content {
-        margin-left: 0 !important;
-    }
-    .sidebar {
-        transform: translateX(-100%);
-        transition: transform 0.3s ease;
-    }
-    .sidebar.open {
-        transform: translateX(0);
-    }
-}
     background: var(--admin-sidebar) !important;
     z-index: 1055 !important;
     overflow-y: auto !important;
@@ -186,13 +154,6 @@ section.content .container-fluid {
 .bg-soft-red    { background: #fef2f2; color: #ef4444; }
 .bg-soft-yellow { background: #fefce8; color: #eab308; }
 
-/* ROLE-SPECIFIC TWEAKS: Hide Breadcrumb Bar when not needed */
-body[data-role="super"] .sub-header-bar,
-body[data-role="super-admin"] .sub-header-bar,
-body[data-role="department_head"] .sub-header-bar,
-body[data-role="employee"] .sub-header-bar {
-    display: none !important;
-}
 
 /* Super Admin Right-Sidebar Compensation */
 body[data-role="super"] .page-container,
@@ -239,12 +200,12 @@ table thead th {
 table tbody tr {
     background: #ffffff !important;
     box-shadow: 0 2px 10px rgba(0,0,0,0.02) !important;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 table tbody tr:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important;
+    background: #f8fafc !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05) !important;
 }
 
 /* 11. SIDEBAR NAVIGATION SYSTEM (PREMIUM) */
@@ -816,4 +777,268 @@ td .btn-success:hover, .btn-admin-success:hover { background: rgba(249, 115, 22,
 
 /* Hide legacy mobile menu toggle from old theme */
 .mobile_menu { display: none !important; }
+
+/* Shared shell: every role uses the same header and left sidebar as super admin */
+.top-navbar.dark-header,
+.top-navbar.dark-header-premium {
+    background: #0f172a !important;
+    height: 70px !important;
+    border-bottom: 1px solid rgba(250, 204, 21, 0.18) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18) !important;
+}
+.header-container,
+.header-content-vms {
+    height: 70px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 22px !important;
+    gap: 18px !important;
+}
+.company-name-text,
+.vms-title {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+}
+.header-search-box,
+.search-bar-premium {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    min-width: 280px;
+}
+.header-search-input,
+.search-input-p {
+    color: #ffffff !important;
+    background: transparent !important;
+}
+.vms-header-link,
+.action-link-premium {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.72) !important;
+    border-radius: 12px;
+}
+.vms-header-link:hover,
+.action-link-premium:hover {
+    color: #facc15 !important;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 22px 18px !important;
+    margin: 0 !important;
+    text-align: left !important;
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+.sidebar-header .avatar-wrapper,
+.sidebar-header .profile-photo,
+.sidebar-header img {
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 50% !important;
+    object-fit: cover;
+    border: 2px solid #facc15 !important;
+}
+.sidebar-header .employee-name,
+.sidebar-header h2 {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+}
+.sidebar-header .employee-role,
+.sidebar-header p {
+    color: #94a3b8 !important;
+    font-size: 11px !important;
+    letter-spacing: 0.6px !important;
+    text-transform: uppercase !important;
+    margin: 2px 0 0 !important;
+}
+
+section.content {
+    filter: brightness(var(--ui-brightness, 1));
+}
+
+body.font-roboto .menu-link span,
+body.font-roboto h1, body.font-roboto h2, body.font-roboto h3, body.font-roboto h4,
+body.font-roboto p, body.font-roboto td, body.font-roboto th, body.font-roboto label,
+body.font-roboto input, body.font-roboto button, body.font-roboto a, body.font-roboto li,
+body.font-roboto .page-title-main { font-family: 'Roboto', sans-serif !important; }
+body.font-poppins .menu-link span,
+body.font-poppins h1, body.font-poppins h2, body.font-poppins h3, body.font-poppins h4,
+body.font-poppins p, body.font-poppins td, body.font-poppins th, body.font-poppins label,
+body.font-poppins input, body.font-poppins button, body.font-poppins a, body.font-poppins li,
+body.font-poppins .page-title-main { font-family: 'Poppins', sans-serif !important; }
+body.font-inter .menu-link span,
+body.font-inter h1, body.font-inter h2, body.font-inter h3, body.font-inter h4,
+body.font-inter p, body.font-inter td, body.font-inter th, body.font-inter label,
+body.font-inter input, body.font-inter button, body.font-inter a, body.font-inter li,
+body.font-inter .page-title-main { font-family: 'Inter', sans-serif !important; }
+body.font-opensans .menu-link span,
+body.font-opensans h1, body.font-opensans h2, body.font-opensans h3, body.font-opensans h4,
+body.font-opensans p, body.font-opensans td, body.font-opensans th, body.font-opensans label,
+body.font-opensans input, body.font-opensans button, body.font-opensans a, body.font-opensans li,
+body.font-opensans .page-title-main { font-family: 'Open Sans', sans-serif !important; }
+body.font-montserrat .menu-link span,
+body.font-montserrat h1, body.font-montserrat h2, body.font-montserrat h3, body.font-montserrat h4,
+body.font-montserrat p, body.font-montserrat td, body.font-montserrat th, body.font-montserrat label,
+body.font-montserrat input, body.font-montserrat button, body.font-montserrat a, body.font-montserrat li,
+body.font-montserrat .page-title-main { font-family: 'Montserrat', sans-serif !important; }
+body.font-ubuntu .menu-link span,
+body.font-ubuntu h1, body.font-ubuntu h2, body.font-ubuntu h3, body.font-ubuntu h4,
+body.font-ubuntu p, body.font-ubuntu td, body.font-ubuntu th, body.font-ubuntu label,
+body.font-ubuntu input, body.font-ubuntu button, body.font-ubuntu a, body.font-ubuntu li,
+body.font-ubuntu .page-title-main { font-family: 'Ubuntu', sans-serif !important; }
+body.font-raleway .menu-link span,
+body.font-raleway h1, body.font-raleway h2, body.font-raleway h3, body.font-raleway h4,
+body.font-raleway p, body.font-raleway td, body.font-raleway th, body.font-raleway label,
+body.font-raleway input, body.font-raleway button, body.font-raleway a, body.font-raleway li,
+body.font-raleway .page-title-main { font-family: 'Raleway', sans-serif !important; }
+body.font-lato .menu-link span,
+body.font-lato h1, body.font-lato h2, body.font-lato h3, body.font-lato h4,
+body.font-lato p, body.font-lato td, body.font-lato th, body.font-lato label,
+body.font-lato input, body.font-lato button, body.font-lato a, body.font-lato li,
+body.font-lato .page-title-main { font-family: 'Lato', sans-serif !important; }
+body.font-oswald .menu-link span,
+body.font-oswald h1, body.font-oswald h2, body.font-oswald h3, body.font-oswald h4,
+body.font-oswald p, body.font-oswald td, body.font-oswald th, body.font-oswald label,
+body.font-oswald input, body.font-oswald button, body.font-oswald a, body.font-oswald li,
+body.font-oswald .page-title-main { font-family: 'Oswald', sans-serif !important; }
+
+body section.content,
+body section.content p,
+body section.content td,
+body section.content th,
+body section.content label,
+body section.content h1,
+body section.content h2,
+body section.content h3,
+body section.content h4,
+body .page-title-main,
+body .bc-active,
+body .bc-home {
+    color: var(--ui-font-color, #1e293b);
+}
+
+body.dark-mode,
+body.dark-mode section.content,
+body.dark-mode .sub-header-bar,
+body.dark-mode .card,
+body.dark-mode .card .body,
+body.dark-mode .container-fluid > .card,
+body.dark-mode table tbody tr {
+    background: #0b1220 !important;
+    color: var(--ui-font-color, #e5e7eb) !important;
+}
+body.dark-mode .sub-header-bar {
+    border-bottom-color: #1f2937 !important;
+}
+body.dark-mode table thead th {
+    background: #111827 !important;
+    color: var(--admin-accent, #facc15) !important;
+}
+body.dark-mode table tbody td,
+body.dark-mode .page-title-main,
+body.dark-mode .bc-home,
+body.dark-mode .bc-active {
+    color: var(--ui-font-color, #e5e7eb) !important;
+}
+body.dark-mode .sidebar,
+body.dark-mode .top-navbar {
+    filter: none !important;
+}
+
+/* Shared wallet-style shell: white body, navy chrome, blue accent */
+.vms-page-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 8px 22px 10px;
+    box-sizing: border-box;
+}
+.vms-shell-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 28px 22px 0;
+    padding: 18px 22px;
+    background: #ffffff;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -8px 30px rgba(22, 22, 44, 0.04);
+    color: #6b7280;
+}
+.vms-shell-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.vms-shell-footer-brand strong {
+    display: block;
+    color: #16162c;
+    font-size: 14px;
+}
+.vms-shell-footer-brand small,
+.vms-shell-footer-meta {
+    display: block;
+    font-size: 12px;
+}
+.vms-shell-footer-meta {
+    text-align: right;
+}
+.vms-shell-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: #16162c;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+section.content .card,
+section.content .dash-panel,
+section.content .dir-panel,
+section.content .modern-card,
+section.content .premium-dashboard-card {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 30px rgba(22, 22, 44, 0.06) !important;
+}
+.sidebar .menu-link.active,
+.sidebar .menu-link.active i {
+    background: #4f6ef7 !important;
+    color: #ffffff !important;
+}
+html.dark-mode .vms-shell-footer,
+body.dark-mode .vms-shell-footer {
+    background: #111827 !important;
+    color: #94a3b8 !important;
+}
+html.dark-mode .vms-shell-footer-brand strong,
+body.dark-mode .vms-shell-footer-brand strong {
+    color: #f8fafc !important;
+}
+@media (max-width: 767px) {
+    .vms-page-container { padding: 8px 12px; }
+    .vms-shell-footer {
+        margin: 18px 12px 0;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .vms-shell-footer-meta { text-align: left; }
+}
 

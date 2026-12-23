@@ -70,7 +70,7 @@ class StaffController extends Controller
         $data['department'] = $user->department;
 
         if ($request->hasFile('profile_photo')) {
-            $path = $request->file('profile_photo')->store('profile_photos', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'profile_photos');
             $data['profile_photo'] = $path;
         }
 
@@ -79,7 +79,15 @@ class StaffController extends Controller
         $role = Role::findById($request->role_id, 'department_head');
         $staff->assignRole($role);
 
-        return redirect()->route('department.staff.index')->with('success', 'Staff member (Delegate) registered successfully.');
+        $notice = \App\Services\AccountNotifier::registered(
+            $request->email,
+            $request->name,
+            $request->password,
+            'Department Staff',
+            $data['company_name'] ?? null
+        );
+
+        return redirect()->route('department.staff.index')->with('success', 'Staff member (Delegate) registered successfully.' . $notice);
     }
 
     /**
@@ -133,9 +141,9 @@ class StaffController extends Controller
 
         if ($request->hasFile('profile_photo')) {
             if ($staff->profile_photo) {
-                Storage::disk('public')->delete($staff->profile_photo);
+                \App\Support\ProfilePhoto::delete($staff->profile_photo);
             }
-            $path = $request->file('profile_photo')->store('profile_photos', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'profile_photos');
             $data['profile_photo'] = $path;
         }
 
@@ -160,7 +168,7 @@ class StaffController extends Controller
         }
 
         if ($staff->profile_photo) {
-            Storage::disk('public')->delete($staff->profile_photo);
+            \App\Support\ProfilePhoto::delete($staff->profile_photo);
         }
         $staff->delete();
 

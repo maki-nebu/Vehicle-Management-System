@@ -24,7 +24,7 @@ class Authenticate extends Middleware
             $firstSegment = $segments[0];
             
             // If the first segment is not a reserved platform keyword, it's likely a company name
-            $reserved = ['admin', 'super-admin', 'admin-site', 'login', 'logout', 'register', 'api', 'localization', 'locale'];
+            $reserved = ['admin', 'super-admin', 'admin-site', 'home', 'login', 'logout', 'register', 'api', 'localization', 'locale'];
             
             if (!in_array($firstSegment, $reserved)) {
                 return route('company.login', ['company_name' => $firstSegment]);

@@ -130,13 +130,21 @@ class DirectorController extends Controller
             $data['company_name'] = Auth::user()->company_name ?? 'Default Company'; 
 
             if ($request->hasFile('profile_photo')) {
-                $path = $request->file('profile_photo')->store('directors', 'public');
+                $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'directors');
                 $data['profile_photo'] = $path;
             }
 
             Director::create($data);
 
-            return redirect()->route('admin.director.index')->with('success', 'Director added successfully.');
+            $notice = \App\Services\AccountNotifier::registered(
+                $request->email,
+                $request->director_name,
+                $request->password,
+                'Director',
+                $data['company_name'] ?? null
+            );
+
+            return redirect()->route('admin.director.index')->with('success', 'Director added successfully.' . $notice);
         } catch (\Illuminate\Validation\ValidationException $e) {
             throw $e;
         } catch (\Throwable $e) {
@@ -209,9 +217,9 @@ class DirectorController extends Controller
 
         if ($request->hasFile('profile_photo')) {
             if ($director->profile_photo) {
-                Storage::disk('public')->delete($director->profile_photo);
+                \App\Support\ProfilePhoto::delete($director->profile_photo);
             }
-            $path = $request->file('profile_photo')->store('directors', 'public');
+            $path = \App\Support\ProfilePhoto::store($request->file('profile_photo'), 'directors');
             $data['profile_photo'] = $path;
         }
 

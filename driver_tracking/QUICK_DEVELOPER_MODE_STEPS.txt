@@ -1,0 +1,72 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║          ENABLE DEVELOPER MODE - 3 STEPS                    ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+STEP 1: Open Settings
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  I'll open it for you in a moment...
+
+
+STEP 2: Enable Developer Mode
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  In the Settings window:
+  
+  1. Look for: "Developer Mode"
+  2. Click the toggle to turn it ON
+  3. Click "Yes" if prompted
+  4. Wait for installation (1-2 minutes)
+  5. You'll see a progress bar
+
+
+STEP 3: Come Back Here
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  After it says "Developer Mode is on":
+  
+  1. Close Settings window
+  2. Type: go
+  3. I'll rebuild the app with new icon!
+
+
+WHY THIS IS NEEDED:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Flutter needs Developer Mode to work properly on Windows.
+  This is a one-time setup!
+
+
+WHAT IT LOOKS LIKE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Settings Window:
+  ┌─────────────────────────────────────┐
+  │  Privacy & security                 │
+  │    → For developers                 │
+  │                                     │
+  │  Developer Mode                     │
+  │  [ OFF ]  ← Turn this ON!          │
+  │                                     │
+  └─────────────────────────────────────┘
+
+
+TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  
+  ❌ Settings won't open?
+     → Press: Windows Key + I
+     → Go to: Privacy & security → For developers
+  
+  ❌ Can't find Developer Mode?
+     → Search "developer" in Settings search box
+  
+  ❌ Installation fails?
+     → Check Windows Update first
+     → Restart computer
+     → Try again
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║  After enabling, type "go" and I'll build your app! 🚀      ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝

@@ -1,56 +1,68 @@
-@extends('layouts.user')
-@section('title', 'ITDB | Auth')
-@section('description', $setting->sitedescription)
-@section('view', $setting->sitedescription)
-@section('author', $setting->siteTitle)
-@section('keywords', $setting->keywords)
-@section('image', env('APP_URL') . '/uploads/Setting/' . $setting->logo_white)
-@section('content')
+@extends('layouts.app')
 
-<section class="login_section py-8 py-md-15 py-xl-22 fontAlter">
+@section('title', __('message.login'))
+
+@section('content')
+<div class="login-page-wrapper">
     <div class="container">
         <div class="row justify-content-center">
-            <div class="col-12 col-md-6 col-xl-4">
-                <ul class="nav nav-tabs tabset justify-content-center mb-10" id="myTab" role="tablist">
-                    <li class="nav-item">
-                        <a class="nav-link tablink active" id="login-tab" data-toggle="tab" href="#login" role="tab" aria-controls="login" aria-selected="true">Login</a>
-                    </li>
-                    <!-- <li class="nav-item">
-                        <a class="nav-link tablink" id="register-tab" data-toggle="tab" href="#register" role="tab" aria-controls="register" aria-selected="false">Register</a>
-                    </li> -->
-                </ul>
-                <div class="tab-content" id="loginTabContent">
-@include('layouts.msg')
-                    <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
-                        <form action="{{ route('login') }}" method="post">
+            <div class="col-md-6 col-lg-5 col-xl-4">
+                <div class="login-card">
+                    <div class="card-header-custom">
+                        <div class="icon-box">
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <h3>{{ __('message.login') }}</h3>
+
+                    </div>
+
+                    <div class="card-body-custom">
+                        @if(session('error'))
+                            <div class="alert alert-danger custom-alert">
+                                <i class="fa fa-exclamation-circle me-2"></i> {{ session('error') }}
+                            </div>
+                        @endif
+                        
+                        @include('layouts.msg')
+
+                        <form action="{{ route('do.login') }}" method="post">
                             @csrf
-                            <div class="form-group">
-                                <label for="email">Email <span class="text-danger">*</span></label>
-                                <input type="email" name="email" id="email" class="form-control" required>
+                            <div class="form-group mb-4">
+                                <label for="email" class="form-label">{{ __('message.email') ?? 'Email Address' }}</label>
+                                <div class="input-group-custom">
+                                    <span class="input-icon"><i class="fa fa-envelope"></i></span>
+                                    <input type="email" name="email" id="email" class="form-control" placeholder="{{ __('message.enter_email_placeholder') }}" required>
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <label for="pass">Password <span class="text-danger">*</span></label>
-                                <input type="password" id="pass" name="password" required class="form-control">
+
+                            <div class="form-group mb-4">
+                                <label for="pass" class="form-label">{{ __('message.password') ?? 'Password' }}</label>
+                                <div class="input-group-custom">
+                                    <span class="input-icon"><i class="fa fa-lock"></i></span>
+                                    <input type="password" id="pass" name="password" class="form-control" placeholder="{{ __('message.enter_password_placeholder') }}" required>
+                                </div>
                             </div>
-                            <div class="form-check mb-5 p-0">
-                                <span class="customCheckboxLabel">
-                                    <input class="form-check-input fakeInput" type="checkbox" id="save-password">
-                                    <label class="form-check-label cuFakeLabel" for="save-password">Remember Me</label>
-                                </span>
-                                <a href="{{ route('password.request') }}" class="float-right text-body txtLink">Lost your password?</a>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4 text-sm">
+                                <div class="form-check custom-checkbox">
+                                    <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                                    <label class="form-check-label" for="remember">{{ __('message.remember_me') }}</label>
+                                </div>
                             </div>
-                            <button type="submit" class="btn btnTheme fwMedium w-100 d-block text-capitalize position-relative border-0 p-0" data-hover="Login">
-                                <span class="d-block btnText">Login</span>
+
+                            <button type="submit" class="btn btn-primary btn-block w-100 btn-login">
+                                {{ __('message.login') }} <i class="fa fa-arrow-right ms-2"></i>
                             </button>
+
+                            <div class="text-center mt-3">
+                                <a href="{{ route('security.identify') }}" class="forgot-link text-primary">{{ __('message.forgot_password_security') }}</a>
+                            </div>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</section>
-@section('script')
+</div>
 
-@stop
-
-@endsection('section')
+@endsection

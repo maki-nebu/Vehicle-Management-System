@@ -1,0 +1,76 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║              🎨 SAVE YOUR LOGO IMAGE HERE! 🎨               ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+LOCATION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📁 driver_tracking/assets/images/logo.png
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+YOUR LOGO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Shield badge with:
+  • White car
+  • Yellow GPS pin  
+  • Road with traffic cone
+  • "VMS" text (white/yellow)
+  • Dark navy background
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ Filename:  logo.png  (lowercase)
+  ✅ Size:      1024x1024 pixels (square)
+  ✅ Format:    PNG
+  ✅ Location:  assets/images/logo.png
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+AFTER SAVING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. Run:  flutter pub get
+  2. Run:  flutter run
+  3. See your logo in the app! 🎉
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHERE IT WILL APPEAR:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ Login Screen  (120px circular logo at top)
+  ✅ Dashboard     (72px profile picture)
+  ✅ Professional  (Your VMS branding!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SAFETY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  If logo not found → Widget logo shows automatically
+  No crashes! App always works! ✅
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FOLDER STRUCTURE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  driver_tracking/
+    ├── lib/
+    ├── android/
+    ├── ios/
+    └── assets/
+        └── images/
+            ├── logo.png  ← YOUR LOGO HERE! ⭐
+            └── README.txt
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+EASY STEPS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. 📸 Open your logo image
+  2. 💾 Save As → logo.png
+  3. 📁 Move to: driver_tracking/assets/images/
+  4. ⌨️  Run: flutter pub get
+  5. 🚀 Run: flutter run
+  6. 🎉 DONE!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║         Everything is ready! Just save your logo! 🚀         ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝

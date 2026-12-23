@@ -47,7 +47,7 @@
                     </ul>
                 </li>
                 <li class="footer">
-                    <a href="{{ route('driver.dashboard') }}">View All</a>
+                    <a href="{{ route('notifications.inbox') }}">View All</a>
                 </li>
             </ul>
         </li>
@@ -61,13 +61,13 @@
 
         {{-- User Logout --}}
         <li class="nav-item">
-            <a href="{{ route('logout') }}" 
+            <a href="{{ route('company.logout') }}" 
                class="nav-link"
                onclick="event.preventDefault(); document.getElementById('logout-form-nav').submit();" 
                title="Sign Out">
                 <i class="zmdi zmdi-power"></i>
             </a>
-            <form id="logout-form-nav" action="{{ route('logout') }}" method="POST" class="d-none">
+            <form id="logout-form-nav" action="{{ route('company.logout') }}" method="POST" class="d-none">
                 @csrf
             </form>
         </li>
